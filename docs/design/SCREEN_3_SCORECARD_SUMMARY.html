@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#0c1322",
+            "surface-dim": "#0c1322",
+            "surface-bright": "#32394a",
+            "surface-container-lowest": "#070e1d",
+            "surface-container-low": "#141b2b",
+            "surface-container": "#191f2f",
+            "surface-container-high": "#232a3a",
+            "surface-container-highest": "#2e3545",
+            "surface-card": "#111827",
+            "surface-elevated": "#182234",
+            "surface-stadium": "#0b101b",
+            "pitch-void": "#070b12",
+            "neon-lime": "#00ff66",
+            "electric-cyan": "#00f0ff",
+            "boundary-amber": "#ffb300",
+            "wicket-crimson": "#ff1744",
+            "text-glare": "#ffffff",
+            "text-dim": "#8e9bb0",
+            "on-surface": "#dce2f8",
+            "on-surface-variant": "#b9ccb5",
+            "outline": "#849581",
+            "outline-variant": "#3b4b3a",
+            "primary": "#edffe8",
+            "primary-container": "#00ff66",
+            "on-primary": "#003911",
+            "on-primary-container": "#007128"
+          },
+          fontFamily: {
+            "headline": ["Space Grotesk", "sans-serif"],
+            "body": ["Hanken Grotesk", "sans-serif"],
+            "score": ["JetBrains Mono", "Space Grotesk", "monospace"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+        background-color: #070e1d;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-[#070e1d] font-body text-on-surface flex flex-col min-h-screen antialiased selection:bg-neon-lime selection:text-[#003911]">
+<!-- Fixed App Header (Cricket Line X / Dark Pitch Style) -->
+<header class="fixed top-0 w-full z-50 pt-safe bg-[#0c1322]/90 backdrop-blur-xl border-b border-white/[0.07] shadow-lg">
+<div class="h-16 px-4 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00ff66] to-[#00b0ff] flex items-center justify-center shadow-[0_0_16px_rgba(0,255,102,0.4)]">
+<span class="material-symbols-outlined text-[#070e1d] text-[20px] font-black" style="font-variation-settings: 'FILL' 1;">sports_cricket</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline text-[11px] font-bold uppercase tracking-wider text-neon-lime">Cricket Companion</span>
+<div class="inline-flex items-center gap-1 bg-[#141b2b] px-1.5 py-0.5 rounded-full border border-white/10">
+<span class="material-symbols-outlined text-[10px] text-text-dim">cloud_off</span>
+<span class="font-mono text-[9px] text-text-dim font-bold uppercase tracking-widest">Offline</span>
+</div>
+</div>
+<h1 class="font-headline text-[18px] font-bold text-text-glare tracking-tight leading-tight truncate">Match Summary</h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded-full bg-[#141b2b] border border-white/10 flex items-center justify-center text-text-dim hover:text-white transition-colors" id="headerShareBtn">
+<span class="material-symbols-outlined text-[19px]">share</span>
+</button>
+<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#00ff66] to-[#00e5ff] flex items-center justify-center text-[#070e1d] shadow-[0_0_12px_rgba(0,255,102,0.3)] font-headline text-[13px] font-extrabold">
+          GK
+        </div>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex flex-col relative w-full pt-20 pb-24 bg-[#070e1d] flex-grow">
+<div class="flex flex-col w-full px-4 pb-6 gap-3.5 max-w-md mx-auto">
+<!-- 1. Hero Result Celebration Banner (Sleek Midnight Navy Card with Electric Lime / Broadcast Neon Accents) -->
+<div class="w-full relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#141b2b] via-[#0c1322] to-[#070e1d] p-4 text-white shadow-[0_12px_32px_rgba(0,0,0,0.6)] border border-neon-lime/30">
+<!-- Neon Pitch Glow & Watermark -->
+<div class="absolute -right-10 -top-10 w-44 h-44 bg-[#00ff66]/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -right-4 -bottom-6 opacity-10 pointer-events-none select-none text-neon-lime">
+<span class="material-symbols-outlined text-[150px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div class="relative z-10 flex flex-col gap-2.5">
+<!-- Athletic Badges Row -->
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00ff66]/10 backdrop-blur-md border border-[#00ff66]/30 shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-neon-lime" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+<span class="font-mono text-[10.5px] tracking-wider font-bold uppercase text-neon-lime">MATCH RESULT • OFFICIAL</span>
+</div>
+<div class="inline-flex items-center gap-1 bg-[#1e2738]/80 backdrop-blur-md px-2.5 py-1 rounded-full text-text-dim border border-white/10">
+<span class="material-symbols-outlined text-[13px] text-electric-cyan">verified</span>
+<span class="font-headline text-[10px] font-bold tracking-wide uppercase text-zinc-300">Verified Gully Rule</span>
+</div>
+</div>
+<!-- Bold Victory Headline -->
+<div class="flex flex-col mt-0.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[26px] text-neon-lime shrink-0" style="font-variation-settings: 'FILL' 1;">trophy</span>
+<h2 class="font-headline text-[25px] font-bold tracking-tight leading-tight text-text-glare">
+                Gully Kings won by 1 wicket
+              </h2>
+</div>
+<p class="font-body text-[13px] text-text-dim font-medium mt-1.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-neon-lime">bolt</span>
+<span>Thrilling street finish on final ball • 5 Overs Match</span>
+</p>
+</div>
+<!-- Clutch Moment Strip -->
+<div class="flex items-center gap-2 py-1.5 px-3 rounded-xl bg-[#070e1d]/80 backdrop-blur-md border border-neon-lime/20 self-start">
+<span class="material-symbols-outlined text-[15px] text-boundary-amber">local_fire_department</span>
+<span class="font-mono text-[11px] text-text-glare font-bold tracking-wide uppercase">Tension: 3 runs needed off last 2 balls</span>
+</div>
+</div>
+</div>
+<!-- 2. Match Specs & Venue Strip -->
+<div class="w-full bg-[#0c1322] border border-white/[0.08] rounded-xl p-3 shadow-md flex flex-col gap-2">
+<div class="flex flex-wrap items-center gap-1.5 font-headline text-[11px] font-bold uppercase">
+<div class="flex items-center gap-1 bg-[#141b2b] text-text-glare px-2.5 py-1 rounded-lg border border-white/5">
+<span class="material-symbols-outlined text-[14px] text-neon-lime">sports_score</span>
+<span>5 Ov / Side</span>
+</div>
+<div class="flex items-center gap-1 bg-[#141b2b] text-text-glare px-2.5 py-1 rounded-lg border border-white/5">
+<span class="material-symbols-outlined text-[14px] text-electric-cyan">groups</span>
+<span>6 Players (All out at 5)</span>
+</div>
+<div class="flex items-center gap-1 bg-[#141b2b] text-text-glare px-2.5 py-1 rounded-lg border border-white/5">
+<span class="material-symbols-outlined text-[14px] text-boundary-amber">sports_baseball</span>
+<span>Tennis Ball</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-text-dim text-[12px] pt-1 border-t border-white/5 font-body">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[15px] text-neon-lime">location_on</span>
+<span class="truncate">Played at 5th Cross Street</span>
+</div>
+<span class="shrink-0 font-mono text-[11px] font-medium text-text-dim">Dec 14, 2024 • 4:45 PM</span>
+</div>
+</div>
+<!-- 3. INNINGS 2: WINNER CARD (Gully Kings in Electric Lime Highlight) -->
+<div class="w-full bg-[#0c1322] border border-[#00ff66]/40 rounded-2xl shadow-xl p-4 flex flex-col gap-3 relative overflow-hidden">
+<!-- Athletic Top Accent Stripe -->
+<div class="absolute left-0 top-0 right-0 h-1 bg-gradient-to-r from-[#00ff66] via-[#00f0ff] to-[#00ff66]"></div>
+<!-- Header -->
+<div class="flex items-center justify-between pt-0.5">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-[#00ff66] text-[#070e1d] font-headline text-[11px] font-extrabold uppercase tracking-wider shadow-[0_0_10px_rgba(0,255,102,0.3)]">
+              2nd Innings
+            </span>
+<span class="flex items-center gap-1 bg-[#00ff66]/15 border border-[#00ff66]/40 text-neon-lime px-2 py-0.5 rounded-full text-[10px] font-headline font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[13px] text-neon-lime" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+              WINNER
+            </span>
+</div>
+<span class="font-mono text-[11px] text-text-dim uppercase font-bold tracking-widest">CHASED</span>
+</div>
+<!-- Team Score Summary -->
+<div class="flex items-baseline justify-between pt-0.5">
+<div>
+<h3 class="font-headline text-[22px] font-bold text-text-glare tracking-tight leading-none">
+              Gully Kings
+            </h3>
+<p class="font-body text-[12px] text-text-dim mt-1 font-medium">
+              Target 75 • Required RR was 15.00
+            </p>
+</div>
+<div class="text-right">
+<div class="font-score text-[34px] text-text-glare font-bold tracking-tight leading-none">
+              75<span class="text-neon-lime">/5</span>
+</div>
+<div class="font-mono text-[11px] text-text-dim mt-1">
+              4.5 / 5.0 ov <span class="text-neon-lime font-bold">(RR 15.51)</span>
+</div>
+</div>
+</div>
+<!-- Tabular Batting Card -->
+<div class="w-full bg-[#070e1d] rounded-xl p-2.5 border border-white/[0.06] flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-mono text-[10px] text-text-dim uppercase font-bold tracking-wider px-2 pb-1 border-b border-white/[0.06]">
+<span>Batter</span>
+<div class="flex items-center gap-3">
+<span class="w-12 text-right">R (B)</span>
+<span class="w-10 text-right">4s/6s</span>
+<span class="w-11 text-right">SR</span>
+</div>
+</div>
+<!-- Batter 1 -->
+<div class="flex items-center justify-between text-zinc-200 font-body text-[13px] px-2 py-1 rounded hover:bg-white/[0.03] transition-colors">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-bold text-white truncate">Sameer <span class="text-text-dim text-[11px] font-normal">(c)</span></span>
+<span class="text-[11px] text-text-dim truncate hidden xs:inline">c Rahul b Farhan</span>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-mono text-[12.5px]">
+<span class="w-12 text-right text-neon-lime font-bold">28 <span class="text-text-dim font-normal text-[11px]">(11)</span></span>
+<span class="w-10 text-right text-zinc-300">2/3</span>
+<span class="w-11 text-right text-neon-lime font-semibold">254.5</span>
+</div>
+</div>
+<!-- Batter 2 -->
+<div class="flex items-center justify-between text-zinc-200 font-body text-[13px] px-2 py-1 rounded hover:bg-white/[0.03] transition-colors">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-bold text-white truncate">Zubair</span>
+<span class="text-[11px] text-text-dim truncate hidden xs:inline">run out</span>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-mono text-[12.5px]">
+<span class="w-12 text-right text-white font-bold">14 <span class="text-text-dim font-normal text-[11px]">(7)</span></span>
+<span class="w-10 text-right text-zinc-300">1/1</span>
+<span class="w-11 text-right text-zinc-400 font-medium">200.0</span>
+</div>
+</div>
+<!-- Batter 3 -->
+<div class="flex items-center justify-between text-zinc-200 font-body text-[13px] px-2 py-1 rounded hover:bg-white/[0.03] transition-colors">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-bold text-white truncate">Vicky</span>
+<span class="text-[11px] text-text-dim truncate hidden xs:inline">b Bunty</span>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-mono text-[12.5px]">
+<span class="w-12 text-right text-white font-bold">6 <span class="text-text-dim font-normal text-[11px]">(3)</span></span>
+<span class="w-10 text-right text-zinc-300">1/0</span>
+<span class="w-11 text-right text-zinc-400 font-medium">200.0</span>
+</div>
+</div>
+<!-- Batter 4 (Hero Finish Highlighted) -->
+<div class="flex items-center justify-between text-zinc-200 font-body text-[13px] px-2 py-1.5 bg-[#00ff66]/10 border border-[#00ff66]/30 rounded-lg">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[14px] text-neon-lime" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-neon-lime truncate">Arjun *</span>
+<span class="text-[10px] uppercase font-mono tracking-wide px-1.5 py-0.5 rounded bg-neon-lime/20 text-neon-lime font-bold">Winning 4</span>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-mono text-[12.5px]">
+<span class="w-12 text-right text-neon-lime font-bold">24 <span class="text-zinc-300 font-normal text-[11px]">(8)</span></span>
+<span class="w-10 text-right text-white font-bold">3/1</span>
+<span class="w-11 text-right text-neon-lime font-bold">300.0</span>
+</div>
+</div>
+</div>
+<!-- Extras Breakdown Strip -->
+<div class="flex items-center justify-between text-text-dim font-body text-[12px] bg-[#070e1d] px-3 py-2 rounded-lg border border-white/[0.06]">
+<div class="flex items-center gap-1.5">
+<span class="font-mono font-bold text-text-glare">Extras: 3</span>
+<span class="text-[11px] text-text-dim">(2 wd, 1 nb, 0 lb)</span>
+</div>
+<span class="font-mono text-[10.5px] font-bold uppercase text-neon-lime">4.5 Overs Finished</span>
+</div>
+</div>
+<!-- 4. INNINGS 1: RUNNER UP CARD (Street Tigers in Runner-up Dark Slate / Clean Grey-White Style) -->
+<div class="w-full bg-[#0c1322] border border-white/[0.1] rounded-2xl shadow-xl p-4 flex flex-col gap-3 relative overflow-hidden">
+<!-- Subtle Top Stripe -->
+<div class="absolute left-0 top-0 right-0 h-1 bg-gradient-to-r from-slate-600 via-slate-400 to-slate-600"></div>
+<!-- Header -->
+<div class="flex items-center justify-between pt-0.5">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-[#141b2b] text-text-glare font-headline text-[11px] font-bold uppercase tracking-wider border border-white/10 shadow-sm">
+              1st Innings
+            </span>
+<span class="bg-[#141b2b] border border-white/10 text-text-dim px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider">
+              RUNNER UP
+            </span>
+</div>
+<span class="font-mono text-[11px] text-text-dim uppercase font-bold tracking-widest">BATTED FIRST</span>
+</div>
+<!-- Team Score Summary -->
+<div class="flex items-baseline justify-between pt-0.5">
+<div>
+<h3 class="font-headline text-[22px] font-bold text-text-glare tracking-tight leading-none">
+              Street Tigers
+            </h3>
+<p class="font-body text-[12px] text-text-dim mt-1 font-medium">
+              Elected to bat • 5 Wkts down
+            </p>
+</div>
+<div class="text-right">
+<div class="font-score text-[34px] text-text-glare font-bold tracking-tight leading-none">
+              74<span class="text-text-dim">/5</span>
+</div>
+<div class="font-mono text-[11px] text-text-dim mt-1">
+              5.0 / 5.0 ov <span class="text-boundary-amber font-bold">(RR 14.80)</span>
+</div>
+</div>
+</div>
+<!-- Tabular Batting Card -->
+<div class="w-full bg-[#070e1d] rounded-xl p-2.5 border border-white/[0.06] flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-mono text-[10px] text-text-dim uppercase font-bold tracking-wider px-2 pb-1 border-b border-white/[0.06]">
+<span>Batter</span>
+<div class="flex items-center gap-3">
+<span class="w-12 text-right">R (B)</span>
+<span class="w-10 text-right">4s/6s</span>
+<span class="w-11 text-right">SR</span>
+</div>
+</div>
+<!-- Batter 1 -->
+<div class="flex items-center justify-between text-zinc-200 font-body text-[13px] px-2 py-1 rounded hover:bg-white/[0.03] transition-colors">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-bold text-white truncate">Farhan <span class="text-text-dim text-[11px] font-normal">(c)</span></span>
+<span class="text-[11px] text-text-dim truncate hidden xs:inline">c &amp; b Arjun</span>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-mono text-[12.5px]">
+<span class="w-12 text-right text-text-glare font-bold">36 <span class="text-text-dim font-normal text-[11px]">(14)</span></span>
+<span class="w-10 text-right text-zinc-300">3/3</span>
+<span class="w-11 text-right text-zinc-200 font-semibold">257.1</span>
+</div>
+</div>
+<!-- Batter 2 -->
+<div class="flex items-center justify-between text-zinc-200 font-body text-[13px] px-2 py-1 rounded hover:bg-white/[0.03] transition-colors">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-bold text-white truncate">Bunty</span>
+<span class="text-[11px] text-text-dim truncate hidden xs:inline">b Sameer</span>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-mono text-[12.5px]">
+<span class="w-12 text-right text-white font-bold">18 <span class="text-text-dim font-normal text-[11px]">(8)</span></span>
+<span class="w-10 text-right text-zinc-300">2/1</span>
+<span class="w-11 text-right text-zinc-400 font-medium">225.0</span>
+</div>
+</div>
+<!-- Batter 3 -->
+<div class="flex items-center justify-between text-zinc-200 font-body text-[13px] px-2 py-1 rounded hover:bg-white/[0.03] transition-colors">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-bold text-white truncate">Rahul</span>
+<span class="text-[11px] text-text-dim truncate hidden xs:inline">b Arjun</span>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-mono text-[12.5px]">
+<span class="w-12 text-right text-white font-bold">11 <span class="text-text-dim font-normal text-[11px]">(5)</span></span>
+<span class="w-10 text-right text-zinc-300">1/1</span>
+<span class="w-11 text-right text-zinc-400 font-medium">220.0</span>
+</div>
+</div>
+<!-- Batter 4 -->
+<div class="flex items-center justify-between text-zinc-200 font-body text-[13px] px-2 py-1 rounded hover:bg-white/[0.03] transition-colors">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-bold text-white truncate">Dinesh</span>
+<span class="text-[11px] text-text-dim truncate hidden xs:inline">run out</span>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-mono text-[12.5px]">
+<span class="w-12 text-right text-white font-bold">3 <span class="text-text-dim font-normal text-[11px]">(3)</span></span>
+<span class="w-10 text-right text-zinc-300">0/0</span>
+<span class="w-11 text-right text-text-dim font-medium">100.0</span>
+</div>
+</div>
+</div>
+<!-- Extras Breakdown Strip -->
+<div class="flex items-center justify-between text-text-dim font-body text-[12px] bg-[#070e1d] px-3 py-2 rounded-lg border border-white/[0.06]">
+<div class="flex items-center gap-1.5">
+<span class="font-mono font-bold text-text-glare">Extras: 6</span>
+<span class="text-[11px] text-text-dim">(4 wd, 2 nb, 0 b)</span>
+</div>
+<span class="font-mono text-[10.5px] font-bold uppercase text-text-dim">5.0 Overs Inning</span>
+</div>
+</div>
+<!-- 5. Player of the Match Spotlight Card (Glowing Star Badge & Electric Accent Rating) -->
+<div class="w-full bg-gradient-to-r from-[#0c1322] to-[#141b2b] border border-white/[0.1] rounded-2xl p-4 shadow-lg flex items-center justify-between gap-3 relative overflow-hidden">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-13 h-13 rounded-2xl bg-gradient-to-tr from-[#00ff66] to-[#00b0ff] text-[#070e1d] flex items-center justify-center p-3 shadow-[0_0_20px_rgba(0,255,102,0.35)] shrink-0">
+<span class="material-symbols-outlined text-[26px] font-black" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-mono text-[10px] font-bold text-neon-lime uppercase tracking-widest">Player of the Match</span>
+<span class="font-headline text-[17px] font-bold text-text-glare truncate leading-tight">Arjun (Gully Kings)</span>
+<span class="font-body text-[12px] text-text-dim truncate mt-0.5">24*(8) with bat &amp; 2/18 (2.0 ov)</span>
+</div>
+</div>
+<div class="shrink-0 bg-[#070e1d] border border-neon-lime/30 px-3 py-1.5 rounded-xl text-center shadow-inner">
+<div class="font-mono text-[9px] uppercase tracking-wider text-neon-lime font-bold">RATING</div>
+<div class="font-score text-[16px] font-bold text-text-glare leading-tight">9.8</div>
+</div>
+</div>
+<!-- 6. Athletic Action Button Stack (Broadcast Style) -->
+<div class="w-full flex flex-col gap-2.5 pt-1">
+<!-- High-visibility stadium CTA: Electric Lime (#00ff66) with high-contrast dark text -->
+<button class="w-full h-14 bg-gradient-to-r from-[#00ff66] via-[#00e55b] to-[#00ff88] hover:from-[#00ff88] hover:to-[#00ff66] text-[#003911] rounded-xl font-headline text-[15.5px] font-extrabold tracking-wider flex items-center justify-center gap-2 shadow-[0_6px_24px_rgba(0,255,102,0.35)] active:scale-[0.98] transition-all" id="shareScorecardBtn">
+<span class="material-symbols-outlined text-[22px] font-black">share</span>
+<span>SHARE MATCH SCORECARD</span>
+</button>
+<!-- Secondary CTA: Dark pitch surface with Electric Cyan / Lime accent -->
+<button class="w-full h-13 bg-[#141b2b] hover:bg-[#1a2337] text-text-glare rounded-xl font-headline text-[14.5px] font-bold tracking-wide flex items-center justify-center gap-2 border border-white/10 active:scale-[0.98] transition-all" id="startNewMatchBtn">
+<span class="material-symbols-outlined text-[20px] text-neon-lime">add_circle</span>
+<span>START NEW MATCH</span>
+</button>
+<!-- Subtle Modern History Button -->
+<button class="w-full h-11 bg-transparent hover:bg-white/[0.04] text-text-dim hover:text-white rounded-xl font-mono text-[12.5px] font-semibold tracking-wider flex items-center justify-center gap-2 border border-white/[0.06] active:scale-[0.98] transition-colors" id="viewHistoryBtn">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>VIEW MATCH HISTORY</span>
+</button>
+</div>
+<!-- Copy Toast Notification -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-[#141b2b] border border-neon-lime/60 text-text-glare px-4 py-2.5 rounded-full font-body text-[13px] shadow-2xl flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none translate-y-3" id="shareToast">
+<span class="material-symbols-outlined text-[18px] text-neon-lime">check_circle</span>
+<span>Scorecard copied to clipboard! Ready to share.</span>
+</div>
+</div>
+</main>
+<!-- Interactive Script -->
+<script>
+    (function() {
+      const shareBtn = document.getElementById('shareScorecardBtn');
+      const headerShare = document.getElementById('headerShareBtn');
+      const toast = document.getElementById('shareToast');
+      const newMatchBtn = document.getElementById('startNewMatchBtn');
+      const historyBtn = document.getElementById('viewHistoryBtn');
+
+      function triggerShare() {
+        const textSummary = "🏆 Gully Kings won by 1 wicket!\n" +
+          "Street Tigers: 74/5 (5.0 ov)\n" +
+          "Gully Kings: 75/5 (4.5 ov)\n" +
+          "Played at 5th Cross Street • Cricket Companion";
+        
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(textSummary).catch(() => {});
+        }
+
+        if (toast) {
+          toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+          toast.classList.add('opacity-100', 'translate-y-0');
+          
+          setTimeout(() => {
+            toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+            toast.classList.remove('opacity-100', 'translate-y-0');
+          }, 2800);
+        }
+      }
+
+      if (shareBtn) shareBtn.addEventListener('click', triggerShare);
+      if (headerShare) headerShare.addEventListener('click', triggerShare);
+
+      if (newMatchBtn) {
+        newMatchBtn.addEventListener('click', function() {
+          const setupNav = document.querySelector('a[data-path="setup"]');
+          if (setupNav) setupNav.click();
+        });
+      }
+
+      if (historyBtn) {
+        historyBtn.addEventListener('click', function() {
+          const historyNav = document.querySelector('a[data-path="match-history"]');
+          if (historyNav) historyNav.click();
+        });
+      }
+    })();
+  </script>
+<!-- Bottom Navigation Bar in Cricket Line X Midnight Style with Electric Lime Active Accent -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-[#0c1322]/95 backdrop-blur-xl border-t border-white/[0.08] shadow-[0_-8px_24px_rgba(0,0,0,0.6)]" data-active-classes="text-neon-lime font-bold">
+<div class="flex justify-around items-center h-16 max-w-md mx-auto px-2">
+<a class="flex flex-col items-center justify-center min-w-[56px] py-1 text-text-dim hover:text-white transition-colors group" data-path="setup" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform">sports_cricket</span>
+<span class="font-headline text-[10px] uppercase font-bold tracking-wider mt-0.5">Setup</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[56px] py-1 text-text-dim hover:text-white transition-colors group" data-path="live-scorepad" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform">scoreboard</span>
+<span class="font-headline text-[10px] uppercase font-bold tracking-wider mt-0.5">Live</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] py-1 text-neon-lime font-bold relative" data-path="match-summary" href="#">
+<div class="absolute -top-3 w-8 h-1 bg-neon-lime rounded-full shadow-[0_0_10px_#00ff66]"></div>
+<span class="material-symbols-outlined text-[23px]" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-headline text-[10px] uppercase font-bold tracking-wider mt-0.5">Summary</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[56px] py-1 text-text-dim hover:text-white transition-colors group" data-path="match-history" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform">history</span>
+<span class="font-headline text-[10px] uppercase font-bold tracking-wider mt-0.5">History</span>
+</a>
+</div>
+</nav>
+</body></html>

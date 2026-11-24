@@ -1,5 +1,7 @@
 # Android Base App Template
 
+> **Note:** This file describes the original base template. Where it differs from [ENGINEERING_GUIDELINES.md](ENGINEERING_GUIDELINES.md), the guidelines win.
+
 Starter template for Android apps: **Clean Architecture**, multi-module, **Jetpack Compose**, **Hilt**, **Retrofit**, **Room**, **TDD-ready**, **CI/CD ready**. Use this repo as the base for new projects so every team member works from the same structure and practices.
 
 ## What’s included (checklist)

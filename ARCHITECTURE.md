@@ -1,5 +1,7 @@
 # Architecture
 
+> **Note:** This file describes the original base template. Where it differs from [ENGINEERING_GUIDELINES.md](ENGINEERING_GUIDELINES.md), the guidelines win.
+
 ## Clean layers
 
 | Layer   | Module(s)       | Contents                                      | Allowed dependencies        |

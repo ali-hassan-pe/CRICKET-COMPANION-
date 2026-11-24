@@ -1,19 +1,34 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.jetbrains.kotlin.android)
-    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.hilt.kotlin.android)
+    alias(libs.plugins.ktlint)
 }
 
 android {
-    namespace = "com.yourcompany.androidbase.data.local"
+    namespace = "com.gullycricket.data.local"
     compileSdk = 35
+
     defaultConfig {
         minSdk = 24
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        targetSdk = 35
+        warningsAsErrors = true
+        abortOnError = true
+        lintConfig = rootProject.file("lint.xml")
+    }
+
+    testOptions {
+        targetSdk = 35
     }
 }
 
@@ -22,12 +37,14 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
-    kapt(libs.room.compiler)
-    implementation(libs.hilt)
-    kapt(libs.hilt.google.android.compiler)
-    kapt(libs.hilt.androidx.compiler)
-    implementation(project(":models"))
+    implementation(project(":domain"))
+    implementation(libs.androidx.datastore)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
+
+    testImplementation(project(":testing"))
+    testImplementation(libs.junit4)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
 }

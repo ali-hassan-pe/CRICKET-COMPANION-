@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!--
+        These checks compare our versions with the newest ones published online, so their
+        result changes over time even when the code does not. Upgrades are done on purpose.
+    -->
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <issue id="NewerVersionAvailable" severity="ignore" />
+
+    <!--
+        TEMPORARY. Lint compares targetSdk 35 with the newest SDK installed on this machine.
+        Raising it needs a newer Android Gradle Plugin, a separate upgrade still to be decided.
+        Remove this line once targetSdk is raised.
+    -->
+    <issue id="OldTargetApi" severity="ignore" />
+</lint>

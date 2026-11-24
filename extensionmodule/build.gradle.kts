@@ -1,22 +1,36 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.jetbrains.kotlin.android)
+    alias(libs.plugins.ktlint)
 }
 
 android {
-    namespace = "com.yourcompany.androidbase.extensionmodule"
+    namespace = "com.gullycricket.extensionmodule"
     compileSdk = 35
+
     defaultConfig {
         minSdk = 24
-        lint.targetSdk = 35
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
+
+    lint {
+        targetSdk = 35
+        warningsAsErrors = true
+        abortOnError = true
+        lintConfig = rootProject.file("lint.xml")
     }
+
+    testOptions {
+        targetSdk = 35
+    }
+}
+
+kotlin {
+    jvmToolchain(17)
 }
 
 dependencies {

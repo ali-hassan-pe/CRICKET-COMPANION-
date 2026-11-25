@@ -2,22 +2,25 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlin.kapt)
-    alias(libs.plugins.hilt.kotlin.android)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt.kotlin.android)
+    alias(libs.plugins.ktlint)
+    alias(libs.plugins.kover)
 }
 
 android {
-    namespace = "com.yourcompany.androidbase"
+    namespace = "com.gullycricket"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.yourcompany.androidbase"
+        applicationId = "com.gullycricket"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "com.gullycricket.HiltTestRunner"
     }
 
     buildTypes {
@@ -28,15 +31,19 @@ android {
                 "proguard-rules.pro"
             )
         }
+        // Release code (minified, not debuggable) signed with the debug key, so it installs on
+        // any device. Measure performance with this, never with debug: scripts/perf/.
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+            isDebuggable = false
+        }
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
     }
 
     buildFeatures {
@@ -47,6 +54,12 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
         animationsDisabled = true
+    }
+
+    lint {
+        warningsAsErrors = true
+        abortOnError = true
+        lintConfig = rootProject.file("lint.xml")
     }
 
     // Enable 16 KB page size support for native libraries
@@ -66,46 +79,74 @@ android {
     }
 }
 
+kotlin {
+    jvmToolchain(17)
+}
+
+// `-PcomposeReports` writes which composables can skip recomposition, and which classes Compose
+// treats as stable, to app/build/compose_reports.
+composeCompiler {
+    if (providers.gradleProperty("composeReports").isPresent) {
+        reportsDestination = layout.buildDirectory.dir("compose_reports")
+        metricsDestination = layout.buildDirectory.dir("compose_metrics")
+    }
+}
+
+// Guidelines §7.5: at least 80% line coverage on ViewModels.
+kover {
+    reports {
+        filters {
+            includes {
+                classes("*ViewModel")
+            }
+        }
+        verify {
+            rule {
+                minBound(80)
+            }
+        }
+    }
+}
+
 dependencies {
+    implementation(project(":domain"))
+    implementation(project(":data:local"))
+    implementation(project(":core"))
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    implementation(libs.hilt)
-    implementation(libs.androidx.hilt.navigation.compose)
-    kapt(libs.hilt.google.android.compiler)
-    kapt(libs.hilt.androidx.compiler)
+    implementation(libs.kotlinx.collections.immutable)
+    implementation(libs.kotlinx.serialization.core)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
     implementation(libs.timber)
 
-    implementation(project(":domain"))
-    implementation(project(":core"))
-    implementation(project(":data:remote"))
-    implementation(project(":data:local"))
-    implementation(project(":models"))
-    implementation(project(":extensionmodule"))
+    debugImplementation(libs.androidx.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 
+    testImplementation(project(":testing"))
     testImplementation(libs.junit4)
-    testImplementation(libs.mockk)
-    testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.androidx.arch.core.testing)
-    testImplementation(libs.hilt.android.testing)
-    kaptTest(libs.hilt.google.android.compiler)
+    testImplementation(libs.turbine)
 
+    androidTestImplementation(project(":testing"))
     androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test)
-    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.rules)
+    androidTestImplementation(libs.androidx.test.espresso.core)
     androidTestImplementation(libs.hilt.android.testing)
-    kaptAndroidTest(libs.hilt.google.android.compiler)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    kspAndroidTest(libs.hilt.android.compiler)
 }

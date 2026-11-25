@@ -1,5 +1,7 @@
 # Configuration
 
+> **Note:** This file describes the original base template. Where it differs from [ENGINEERING_GUIDELINES.md](ENGINEERING_GUIDELINES.md), the guidelines win.
+
 ## Translations (JSON from assets)
 
 - Add JSON files under `app/src/main/assets/translations/` (e.g. `en.json`, `nl.json`) with key-value strings.

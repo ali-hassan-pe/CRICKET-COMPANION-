@@ -1,4 +1,125 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">Base App</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Cricket Companion</string>
+
+    <!-- App chrome: top bar and bottom tabs -->
+    <string name="brand_name">Cricket Companion</string>
+    <string name="status_offline">Offline</string>
+    <string name="action_profile">Profile</string>
+    <string name="profile_coming_soon">Player profiles are coming soon.</string>
+    <string name="tab_setup">Setup</string>
+    <string name="tab_live">Live</string>
+    <string name="tab_summary">Summary</string>
+    <string name="tab_history">History</string>
+    <string name="tab_live_no_match">No match in progress yet. Start one below.</string>
+    <string name="tab_summary_coming_soon">Match summaries are coming soon.</string>
+    <string name="tab_history_coming_soon">Match history is coming soon.</string>
+
+    <!-- Screen 1: Match Setup -->
+    <string name="setup_title">Match Setup</string>
+
+    <!-- SET-08: unfinished match -->
+    <string name="setup_resume_kicker">Match in progress</string>
+    <string name="setup_resume_teams">%1$s vs %2$s</string>
+    <string name="setup_resume_details">%1$s · %2$s</string>
+    <string name="setup_resume_players">%1$d a side</string>
+    <string name="setup_resume_button">Resume</string>
+    <string name="setup_discard_button">Discard unfinished match</string>
+    <string name="setup_discard_title">Discard this match?</string>
+    <string name="setup_discard_message">%1$s will be deleted for good.</string>
+    <string name="setup_discard_confirm">Discard</string>
+    <string name="setup_discard_cancel">Keep it</string>
+    <string name="setup_discard_done">Unfinished match discarded.</string>
+    <string name="setup_discard_failed">Couldn\'t discard the match. Try again.</string>
+    <string name="setup_replace_title">Start a new match?</string>
+    <string name="setup_replace_message">Your unfinished match will be deleted.</string>
+    <string name="setup_replace_confirm">Start new</string>
+    <string name="setup_replace_cancel">Cancel</string>
+
+    <!-- Hero banner -->
+    <string name="setup_hero_kicker">Pro fixture setup</string>
+    <string name="setup_hero_title">Match Config</string>
+    <string name="setup_hero_chip">Gully rules</string>
+
+    <!-- SET-01 and SET-02: team names -->
+    <string name="setup_section_teams">Team rosters</string>
+    <string name="setup_section_teams_hint">Tap to customize</string>
+    <string name="setup_team_one_label">Team 1</string>
+    <string name="setup_team_two_label">Team 2</string>
+    <string name="setup_team_one_tag">Team 1 · Neon green</string>
+    <string name="setup_team_two_tag">Team 2 · Sky cyan</string>
+    <string name="setup_team_one_placeholder">Gully Boys</string>
+    <string name="setup_team_two_placeholder">Royal Challengers</string>
+    <string name="setup_team_one_field">Team 1 name</string>
+    <string name="setup_team_two_field">Team 2 name</string>
+    <string name="setup_team_one_short">T1</string>
+    <string name="setup_team_two_short">T2</string>
+    <string name="setup_team_name_counter">%1$d/%2$d</string>
+    <plurals name="setup_team_name_counter_spoken">
+        <item quantity="one">%1$d of %2$d character used</item>
+        <item quantity="other">%1$d of %2$d characters used</item>
+    </plurals>
+    <string name="setup_clear_name">Clear %1$s</string>
+    <string name="setup_team_role_home">Home side · %1$s</string>
+    <string name="setup_team_role_away">Away side · %1$s</string>
+    <string name="setup_team_role_bats_first">Bats first</string>
+    <string name="setup_team_role_bowls_first">Bowls first</string>
+    <string name="setup_error_team_name_blank">Enter a team name</string>
+    <plurals name="setup_error_team_name_too_long">
+        <item quantity="one">Use %d character or fewer</item>
+        <item quantity="other">Use %d characters or fewer</item>
+    </plurals>
+    <string name="setup_error_team_names_same">Pick two different team names</string>
+
+    <!-- SET-03 and SET-04: match rules -->
+    <string name="setup_section_rules">Match rules</string>
+    <string name="setup_format_tag">T%1$d · %2$d-a-side</string>
+    <string name="setup_overs_title">Overs per innings</string>
+    <string name="setup_overs_unit">ov</string>
+    <plurals name="setup_overs_value">
+        <item quantity="one">%d over</item>
+        <item quantity="other">%d overs</item>
+    </plurals>
+    <!-- "25 MAX" labels the slider's end; "max" is not a counted noun, so no plural. -->
+    <string name="setup_overs_max" tools:ignore="PluralsCandidate">%1$d max</string>
+    <string name="setup_players_title">Players per side</string>
+    <string name="setup_all_out_rule">All out at %1$s (players − 1)</string>
+    <plurals name="setup_wickets">
+        <item quantity="one">%d wicket</item>
+        <item quantity="other">%d wickets</item>
+    </plurals>
+    <plurals name="setup_players_count">
+        <item quantity="one">%d player</item>
+        <item quantity="other">%d players</item>
+    </plurals>
+    <string name="setup_players_decrease">Remove a player</string>
+    <string name="setup_players_increase">Add a player</string>
+
+    <!-- SET-05 and SET-06: toss and batting first -->
+    <string name="setup_section_toss">The toss</string>
+    <string name="setup_section_toss_hint">Digital coin flip</string>
+    <string name="setup_toss_outcome">Toss outcome</string>
+    <string name="setup_toss_summary_none">Not tossed yet</string>
+    <string name="setup_toss_summary_bat">%1$s won · chose to bat</string>
+    <string name="setup_toss_summary_bowl">%1$s won · chose to bowl</string>
+    <string name="setup_toss_button">Flip</string>
+    <string name="setup_toss_button_description">Toss the coin</string>
+    <string name="setup_toss_result_title">%1$s won the toss!</string>
+    <string name="setup_toss_result_message">Do they bat or bowl first?</string>
+    <string name="setup_toss_bat">Bat</string>
+    <string name="setup_toss_bowl">Bowl</string>
+    <string name="setup_batting_first_label">Opening innings (batting first)</string>
+    <string name="setup_bats_first">Bats 1st</string>
+
+    <!-- SET-07 and SET-10: start -->
+    <string name="setup_start_button">Start match</string>
+    <string name="setup_start_saving">Starting…</string>
+    <string name="setup_start_hint">Enter two different team names to start</string>
+    <string name="setup_start_footer">Saved on this phone · Works offline</string>
+    <string name="setup_error_save_failed">Couldn\'t save the match. Try again.</string>
+    <string name="setup_error_invalid_form">Check the team names and try again.</string>
+
+    <!-- Stand-in for the Live Scorepad until Screen 2 is built -->
+    <string name="scorepad_placeholder_title">Live Scorepad</string>
+    <string name="scorepad_placeholder_message">Ball-by-ball scoring is coming soon.</string>
 </resources>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface": "#0c1322",
+          "surface-dim": "#0c1322",
+          "surface-bright": "#32394a",
+          "surface-container-lowest": "#070e1d",
+          "surface-container-low": "#141b2b",
+          "surface-container": "#191f2f",
+          "surface-container-high": "#232a3a",
+          "surface-container-highest": "#2e3545",
+          "on-surface": "#dce2f8",
+          "on-surface-variant": "#b9ccb5",
+          "primary": "#edffe8",
+          "primary-container": "#00ff66",
+          "neon-lime": "#00ff66",
+          "electric-cyan": "#00f0ff",
+          "wicket-crimson": "#ff1744",
+          "boundary-amber": "#ffb300",
+          "pitch-void": "#070b12",
+          "background": "#0c1322",
+          "outline": "#334155",
+          "outline-variant": "#1f293d",
+          "text-dim": "#8e9bb0",
+          "text-glare": "#ffffff"
+        },
+        "fontFamily": {
+          "headline": ["Space Grotesk", "sans-serif"],
+          "display-score": ["JetBrains Mono", "monospace"],
+          "body": ["Hanken Grotesk", "sans-serif"],
+          "label": ["Space Grotesk", "sans-serif"],
+          "mono": ["JetBrains Mono", "monospace"]
+        }
+      }
+    }
+  };
+</script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+      background-color: #070e1d;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest font-body text-on-surface flex flex-col min-h-screen antialiased select-none">
+<!-- Cricket Line X Broadcast Header -->
+<header class="fixed top-0 w-full z-50 pt-safe bg-[#070e1d]/95 backdrop-blur-xl border-b border-[#1f293d] shadow-lg">
+<div class="h-16 px-4 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00ff66] to-[#00b347] flex items-center justify-center shadow-lg shadow-[#00ff66]/20 flex-shrink-0">
+<span class="material-symbols-outlined text-[#070e1d] text-[24px] font-bold">sports_cricket</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label text-[11px] tracking-widest uppercase font-extrabold text-[#00ff66] flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00ff66] animate-pulse"></span> FAST LINE LIVE
+</span>
+<div class="inline-flex items-center gap-1 bg-[#141b2b] px-2 py-0.5 rounded-full border border-[#2e3545]">
+<span class="material-symbols-outlined text-[11px] text-text-dim">cloud_off</span>
+<span class="font-label text-[9px] text-text-dim font-black uppercase tracking-wider">Offline</span>
+</div>
+</div>
+<h1 class="font-headline text-[18px] font-black text-white tracking-tight truncate flex items-center gap-1.5">
+            Live Fast Scorepad
+            <span class="inline-flex items-center px-1.5 py-0.2 bg-[#00ff66]/15 text-[#00ff66] text-[10px] font-extrabold rounded uppercase tracking-wider border border-[#00ff66]/30">PRO LINE</span>
+</h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded-full bg-[#191f2f] text-[#00ff66] border border-[#00ff66]/30 flex items-center justify-center font-bold text-sm shadow-md shadow-[#00ff66]/10 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[19px]">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-col relative w-full pt-16 pb-24 bg-[#070e1d] flex-grow">
+<div class="flex flex-col w-full pb-4">
+<!-- Toast Notification / Status Strip -->
+<div class="px-3 pt-2 pb-1.5">
+<div class="flex items-center justify-between bg-[#141b2b] border border-[#1f293d] px-3 py-1.5 rounded-xl shadow-md transition-all duration-200" id="statusToast">
+<div class="flex items-center gap-2 min-w-0">
+<span class="inline-block w-2 h-2 rounded-full bg-[#00ff66] shadow-[0_0_8px_#00ff66]"></span>
+<span class="font-body text-xs font-medium text-slate-300 truncate">Ball 4.2 recorded (2 Runs). Tap Undo anytime.</span>
+</div>
+<button class="font-label text-xs uppercase text-[#00ff66] font-black hover:text-[#52ff94] tracking-wider shrink-0 ml-2.5 active:scale-95 transition-transform" onclick="triggerUndo()">
+            Undo
+          </button>
+</div>
+</div>
+<!-- Top Scoreboard Deck -->
+<div class="px-3 flex flex-col gap-2.5">
+<!-- Match Meta Bar -->
+<div class="flex items-center justify-between bg-[#0c1322] border border-[#1f293d] rounded-xl px-3 py-2 shadow-sm">
+<div class="flex items-center gap-2">
+<span class="bg-[#00ff66] text-[#070e1d] font-label text-[10px] px-2 py-0.5 rounded uppercase tracking-wider font-black shadow-sm">Chasing</span>
+<span class="font-headline text-[15px] font-bold text-white tracking-wide">Gully Kings</span>
+</div>
+<div class="flex items-center gap-1.5 text-right">
+<span class="font-mono text-xs font-bold text-[#00ff66]">Tgt 75</span>
+<span class="font-mono text-[11px] font-semibold text-slate-400 bg-[#141b2b] px-2 py-0.5 rounded border border-[#1f293d]">Tigers 74/5 (5.0)</span>
+</div>
+</div>
+<!-- Stadium Hero Scoreboard Card -->
+<div class="bg-gradient-to-b from-[#0c1322] to-[#070e1d] rounded-2xl p-4 shadow-2xl border border-[#1f293d] relative overflow-hidden">
+<!-- Athletic Electric Left Accent -->
+<div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-[#00ff66] via-[#00f0ff] to-[#00ff66] shadow-[0_0_12px_rgba(0,255,102,0.6)]"></div>
+<div class="pl-2 flex items-baseline justify-between">
+<!-- Giant Broadcast Score -->
+<div class="flex items-baseline gap-2.5">
+<span class="font-display-score text-[50px] leading-none font-extrabold text-white tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]" id="scoreDisplay">
+                68<span class="text-[#ff1744] mx-0.5 font-bold">/</span>4
+              </span>
+<span class="font-body text-xs font-medium text-slate-400">
+                in <strong class="font-mono font-bold text-[#00f0ff] text-base" id="oversDisplay">4.2</strong> ov
+              </span>
+</div>
+<!-- Over Limit Badge -->
+<div class="bg-[#141b2b] border border-[#1f293d] px-2.5 py-1 rounded-lg text-right">
+<span class="font-label text-[10px] font-extrabold text-text-dim uppercase tracking-wider">Max 5.0 Ov</span>
+</div>
+</div>
+<!-- High-Stakes Chase Equation Banner (Cricket Line X Neon Style) -->
+<div class="mt-3.5 bg-[#141b2b] border-2 border-[#00ff66]/70 text-white px-3.5 py-2.5 rounded-xl flex items-center justify-between shadow-[0_0_20px_rgba(0,255,102,0.15)] relative overflow-hidden" id="equationBanner">
+<div class="absolute -right-6 -bottom-6 w-20 h-20 bg-[#00ff66]/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center gap-2.5 relative z-10">
+<div class="w-7 h-7 rounded-lg bg-[#00ff66]/20 border border-[#00ff66]/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-[19px] text-[#00ff66]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="font-headline text-[18px] tracking-tight uppercase font-black text-white drop-shadow" id="equationText">
+                Need 7 off 4b
+              </span>
+</div>
+<div class="text-right relative z-10">
+<span class="font-mono text-[11px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/30">REQ 10.50</span>
+</div>
+</div>
+<!-- Live Analytical Rate Micro-Matrix -->
+<div class="grid grid-cols-3 gap-2 mt-3 pt-3 pl-2 border-t border-[#1f293d]">
+<div class="flex flex-col">
+<span class="font-label text-[10px] text-text-dim font-bold uppercase tracking-wider">CRR</span>
+<span class="font-mono text-lg font-black text-white" id="crrDisplay">15.69</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label text-[10px] text-[#00ff66] font-black uppercase tracking-wider">Req. RR</span>
+<span class="font-mono text-lg font-black text-[#00ff66]" id="rrrDisplay">10.50</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label text-[10px] text-text-dim font-bold uppercase tracking-wider">Extras</span>
+<span class="font-mono text-lg font-black text-white">4 <span class="font-body text-xs text-text-dim font-normal">(w2, nb2)</span></span>
+</div>
+</div>
+<!-- Active Striker & Bowler Snapshot -->
+<div class="mt-3 pt-2.5 pl-2.5 pr-2.5 pb-2.5 flex items-center justify-between bg-[#141b2b] rounded-xl border border-[#1f293d]">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#00ff66] shadow-[0_0_8px_#00ff66]"></span>
+<div class="flex flex-col">
+<span class="font-headline text-xs font-bold text-white">Sameer *</span>
+<span class="font-mono text-[11px] text-text-dim">24 (11b) • 2x4 2x6</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-right">
+<span class="material-symbols-outlined text-[18px] text-[#00f0ff]">sports_baseball</span>
+<div class="flex flex-col">
+<span class="font-headline text-xs font-bold text-white">Rohan</span>
+<span class="font-mono text-[11px] text-text-dim">0.2-0-3-1</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Current Over Strip (Req 2.6 - Fast Line Style) -->
+<div class="px-3 mt-3">
+<div class="bg-[#0c1322] rounded-xl p-3 flex flex-col gap-2 border border-[#1f293d] shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label text-[11px] uppercase tracking-wider text-slate-300 font-black flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00ff66] shadow-[0_0_6px_#00ff66]"></span> This Over (5th)
+            </span>
+<span class="font-mono text-xs font-bold text-[#00ff66]">3 runs • 1 wk</span>
+</div>
+<div class="flex items-center justify-between gap-1.5 pt-0.5 overflow-x-auto" id="overStrip">
+<!-- Ball 1: 1 run -->
+<div class="flex flex-col items-center gap-1">
+<span class="w-10 h-10 rounded-full bg-[#141b2b] border border-[#2e3545] text-white font-mono text-[15px] flex items-center justify-center font-bold shadow-sm">1</span>
+<span class="font-mono text-[10px] text-text-dim font-bold">5.1</span>
+</div>
+<!-- Ball 2: Wicket (Crimson Red) -->
+<div class="flex flex-col items-center gap-1">
+<span class="w-10 h-10 rounded-full bg-[#ff1744] text-white font-mono text-[16px] flex items-center justify-center font-black shadow-lg shadow-[#ff1744]/40 ring-1 ring-red-400">W</span>
+<span class="font-mono text-[10px] text-[#ff1744] font-black">5.2</span>
+</div>
+<!-- Ball 3: 2 runs -->
+<div class="flex flex-col items-center gap-1">
+<span class="w-10 h-10 rounded-full bg-[#141b2b] border border-[#00ff66]/50 text-[#00ff66] font-mono text-[15px] flex items-center justify-center font-black shadow-sm ring-1 ring-[#00ff66]/30">2</span>
+<span class="font-mono text-[10px] text-[#00ff66] font-bold">5.3</span>
+</div>
+<!-- Ball 4: Dot ball -->
+<div class="flex flex-col items-center gap-1 opacity-80">
+<span class="w-10 h-10 rounded-full bg-[#141b2b] border border-[#1f293d] text-slate-400 font-mono text-lg flex items-center justify-center font-bold">•</span>
+<span class="font-mono text-[10px] text-text-dim font-semibold">5.4</span>
+</div>
+<!-- Ball 5: Pending -->
+<div class="flex flex-col items-center gap-1 opacity-40">
+<span class="w-10 h-10 rounded-full bg-[#070e1d] border border-dashed border-[#2e3545] text-slate-500 font-mono text-sm flex items-center justify-center">_</span>
+<span class="font-mono text-[10px] text-slate-500 font-medium">5.5</span>
+</div>
+<!-- Ball 6: Pending -->
+<div class="flex flex-col items-center gap-1 opacity-40">
+<span class="w-10 h-10 rounded-full bg-[#070e1d] border border-dashed border-[#2e3545] text-slate-500 font-mono text-sm flex items-center justify-center">_</span>
+<span class="font-mono text-[10px] text-slate-500 font-medium">5.6</span>
+</div>
+</div>
+</div>
+</div>
+<!-- High-Frequency Tactile Keypad (Sleek Dark Stadium Palette) -->
+<div class="px-3 mt-3 flex flex-col gap-2.5">
+<!-- Utility and Quick Modifiers Row -->
+<div class="grid grid-cols-4 gap-2">
+<button class="min-h-[46px] bg-[#141b2b] hover:bg-[#191f2f] border border-[#1f293d] text-[#00ff66] rounded-xl flex items-center justify-center font-mono text-xs uppercase tracking-wider font-extrabold shadow-sm active:scale-95 transition-all" onclick="handleSpecial('Wide')">
+            +1 Wd
+          </button>
+<button class="min-h-[46px] bg-[#141b2b] hover:bg-[#191f2f] border border-[#1f293d] text-[#00ff66] rounded-xl flex items-center justify-center font-mono text-xs uppercase tracking-wider font-extrabold shadow-sm active:scale-95 transition-all" onclick="handleSpecial('NoBall')">
+            +1 Nb
+          </button>
+<button class="min-h-[46px] bg-[#141b2b] hover:bg-[#191f2f] border border-[#1f293d] text-slate-300 rounded-xl flex items-center justify-center font-label text-xs uppercase tracking-wider font-bold shadow-sm active:scale-95 transition-all" onclick="handleSpecial('LegByes')">
+            Byes
+          </button>
+<button class="min-h-[46px] bg-[#141b2b] hover:bg-[#191f2f] border border-[#1f293d] text-slate-300 rounded-xl flex items-center justify-center font-label text-xs uppercase tracking-wider font-bold shadow-sm active:scale-95 transition-all" onclick="toggleMenu()">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- Core Runs Keypad (Touch Target >= 72dp) -->
+<div class="grid grid-cols-3 gap-2.5">
+<!-- 0: Dot Ball -->
+<button class="h-[74px] bg-[#141b2b] hover:bg-[#191f2f] border border-[#1f293d] text-white rounded-2xl shadow-md flex flex-col items-center justify-center active:scale-95 transition-transform" onclick="recordDelivery(0, 'dot')">
+<span class="font-mono text-[26px] font-black leading-none text-slate-300">0</span>
+<span class="font-label text-[10px] text-text-dim uppercase font-extrabold tracking-wider mt-1">Dot</span>
+</button>
+<!-- 1 Single -->
+<button class="h-[74px] bg-[#141b2b] hover:bg-[#191f2f] border border-[#1f293d] text-white rounded-2xl shadow-md flex flex-col items-center justify-center active:scale-95 transition-transform" onclick="recordDelivery(1, 'run')">
+<span class="font-mono text-[26px] font-black leading-none text-white">1</span>
+<span class="font-label text-[10px] text-text-dim uppercase font-extrabold tracking-wider mt-1">Single</span>
+</button>
+<!-- 2 Double -->
+<button class="h-[74px] bg-[#141b2b] hover:bg-[#191f2f] border border-[#1f293d] text-white rounded-2xl shadow-md flex flex-col items-center justify-center active:scale-95 transition-transform" onclick="recordDelivery(2, 'run')">
+<span class="font-mono text-[26px] font-black leading-none text-white">2</span>
+<span class="font-label text-[10px] text-text-dim uppercase font-extrabold tracking-wider mt-1">Double</span>
+</button>
+<!-- 3 Three -->
+<button class="h-[74px] bg-[#141b2b] hover:bg-[#191f2f] border border-[#1f293d] text-white rounded-2xl shadow-md flex flex-col items-center justify-center active:scale-95 transition-transform" onclick="recordDelivery(3, 'run')">
+<span class="font-mono text-[26px] font-black leading-none text-white">3</span>
+<span class="font-label text-[10px] text-text-dim uppercase font-extrabold tracking-wider mt-1">Triple</span>
+</button>
+<!-- 4 Boundary (Electric Broadcast Lime Badge) -->
+<button class="h-[74px] bg-gradient-to-b from-[#00ff66] to-[#00b347] text-[#070e1d] rounded-2xl shadow-lg shadow-[#00ff66]/25 flex flex-col items-center justify-center active:scale-95 transition-transform border border-[#7df4ff]/40" onclick="recordDelivery(4, 'four')">
+<span class="font-mono text-[28px] font-black leading-none drop-shadow-sm">4</span>
+<span class="font-label text-[11px] text-[#070e1d] uppercase tracking-widest font-black mt-0.5">Four!</span>
+</button>
+<!-- 6 Maximum (Vibrant Golden Amber Broadcast Badge) -->
+<button class="h-[74px] bg-gradient-to-b from-[#ffb300] to-[#e69500] text-[#070e1d] rounded-2xl shadow-lg shadow-[#ffb300]/25 flex flex-col items-center justify-center active:scale-95 transition-transform border border-amber-200/50 relative overflow-hidden" onclick="recordDelivery(6, 'six')">
+<div class="absolute inset-x-0 top-0 h-1 bg-white/40"></div>
+<span class="font-mono text-[28px] font-black leading-none drop-shadow-sm">6</span>
+<span class="font-label text-[11px] text-[#070e1d] uppercase tracking-widest font-black mt-0.5">Sixer!</span>
+</button>
+</div>
+<!-- High-Impact Critical Actions: Wicket & Undo -->
+<div class="grid grid-cols-3 gap-2.5 mt-0.5">
+<!-- Critical Warning Action: Wicket (Hazard Warning Stadium Red) -->
+<button class="col-span-2 h-[72px] bg-gradient-to-r from-[#ff1744] to-[#c4002f] text-white rounded-2xl shadow-xl shadow-[#ff1744]/25 border border-red-400/40 flex items-center justify-center gap-3 active:scale-95 transition-transform" onclick="confirmWicket()">
+<div class="w-10 h-10 rounded-xl bg-black/25 flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px] text-white" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-headline text-[21px] uppercase font-black tracking-tight leading-none text-white drop-shadow">WICKET</span>
+<span class="font-label text-[10px] text-red-200 uppercase tracking-widest font-bold mt-0.5">DISMISSAL</span>
+</div>
+</button>
+<!-- Quick Undo Hatch (Refined Slate with Subtle Border) -->
+<button class="h-[72px] bg-[#141b2b] hover:bg-[#191f2f] border border-[#2e3545] text-slate-200 rounded-2xl shadow-md flex flex-col items-center justify-center active:scale-95 transition-transform" onclick="triggerUndo()">
+<span class="material-symbols-outlined text-[24px] text-[#00f0ff]">undo</span>
+<span class="font-label text-[11px] uppercase tracking-wider font-black text-slate-300 mt-1">Undo</span>
+</button>
+</div>
+</div>
+<!-- Interactive Wicket Modal Dialog -->
+<div class="fixed inset-0 z-50 bg-[#070e1d]/85 backdrop-blur-md hidden items-center justify-center p-4" id="matchModal">
+<div class="bg-[#0c1322] border border-[#1f293d] text-on-surface rounded-2xl p-5 shadow-2xl w-full max-w-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-[#ff1744]">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+<h3 class="font-headline text-[18px] font-black text-white">Confirm Dismissal</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#141b2b] flex items-center justify-center text-slate-300 hover:text-white" onclick="closeModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body text-xs text-text-dim">Select dismissal type for <strong class="text-white">Sameer</strong>:</p>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<button class="p-3 bg-[#141b2b] border border-[#1f293d] rounded-xl font-headline text-xs font-bold text-white text-center hover:bg-[#ff1744] hover:border-transparent transition-colors" onclick="executeWicket('Bowled')">Bowled</button>
+<button class="p-3 bg-[#141b2b] border border-[#1f293d] rounded-xl font-headline text-xs font-bold text-white text-center hover:bg-[#ff1744] hover:border-transparent transition-colors" onclick="executeWicket('Caught')">Caught</button>
+<button class="p-3 bg-[#141b2b] border border-[#1f293d] rounded-xl font-headline text-xs font-bold text-white text-center hover:bg-[#ff1744] hover:border-transparent transition-colors" onclick="executeWicket('Run Out')">Run Out</button>
+<button class="p-3 bg-[#141b2b] border border-[#1f293d] rounded-xl font-headline text-xs font-bold text-white text-center hover:bg-[#ff1744] hover:border-transparent transition-colors" onclick="executeWicket('LBW')">LBW / Stumped</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+      let state = {
+        runs: 68,
+        wickets: 4,
+        legalBalls: 26, // 4.2 overs = 26 balls
+        target: 75,
+        maxOvers: 5.0,
+        history: []
+      };
+
+      function updateDisplay() {
+        const runsElem = document.getElementById('scoreDisplay');
+        const oversElem = document.getElementById('oversDisplay');
+        const equationText = document.getElementById('equationText');
+        const rrrElem = document.getElementById('rrrDisplay');
+        const crrElem = document.getElementById('crrDisplay');
+
+        const completedOvers = Math.floor(state.legalBalls / 6);
+        const ballsInOver = state.legalBalls % 6;
+        oversElem.innerText = `${completedOvers}.${ballsInOver}`;
+        runsElem.innerHTML = `${state.runs}<span class="text-[#ff1744] mx-0.5 font-bold">/</span>${state.wickets}`;
+
+        const totalBalls = 30; // 5 overs
+        const ballsLeft = Math.max(0, totalBalls - state.legalBalls);
+        const needed = Math.max(0, state.target - state.runs);
+
+        if (needed === 0) {
+          equationText.innerText = "Gully Kings Won!";
+          document.getElementById('equationBanner').className = "mt-3.5 bg-[#00ff66]/15 border-2 border-[#00ff66] text-[#00ff66] px-3.5 py-2.5 rounded-xl flex items-center justify-between shadow-[0_0_25px_rgba(0,255,102,0.3)]";
+        } else if (ballsLeft === 0 && needed > 0) {
+          equationText.innerText = `Tigers Won by ${needed} runs`;
+          document.getElementById('equationBanner').className = "mt-3.5 bg-[#ff1744]/15 border-2 border-[#ff1744] text-[#ff1744] px-3.5 py-2.5 rounded-xl flex items-center justify-between shadow-[0_0_25px_rgba(255,23,68,0.3)]";
+        } else {
+          equationText.innerText = `Need ${needed} off ${ballsLeft}b`;
+          const rrr = ballsLeft > 0 ? ((needed / ballsLeft) * 6).toFixed(2) : "0.00";
+          rrrElem.innerText = rrr;
+        }
+
+        const totalOversDec = (completedOvers + (ballsInOver / 6));
+        const crr = totalOversDec > 0 ? (state.runs / totalOversDec).toFixed(2) : "0.00";
+        crrElem.innerText = crr;
+      }
+
+      function recordDelivery(runsToAdd, type) {
+        state.history.push({ runs: runsToAdd, type: type, wasWicket: false });
+        state.runs += runsToAdd;
+        state.legalBalls += 1;
+        showToast(`Ball recorded (${runsToAdd === 0 ? 'Dot' : runsToAdd + ' Runs'}).`);
+        updateDisplay();
+      }
+
+      function handleSpecial(extraType) {
+        state.history.push({ runs: 1, type: extraType, wasWicket: false });
+        state.runs += 1;
+        showToast(`${extraType} (+1 Run) logged.`);
+        updateDisplay();
+      }
+
+      function confirmWicket() {
+        document.getElementById('matchModal').classList.remove('hidden');
+        document.getElementById('matchModal').classList.add('flex');
+      }
+
+      function closeModal() {
+        document.getElementById('matchModal').classList.add('hidden');
+        document.getElementById('matchModal').classList.remove('flex');
+      }
+
+      function executeWicket(method) {
+        closeModal();
+        state.history.push({ runs: 0, type: 'wicket', wasWicket: true, method: method });
+        state.wickets += 1;
+        state.legalBalls += 1;
+        showToast(`WICKET (${method}) recorded!`);
+        updateDisplay();
+      }
+
+      function triggerUndo() {
+        if (state.history.length === 0) {
+          showToast('No balls to undo in this session.');
+          return;
+        }
+        const last = state.history.pop();
+        state.runs -= last.runs;
+        if (last.type !== 'Wide' && last.type !== 'NoBall') {
+          state.legalBalls = Math.max(0, state.legalBalls - 1);
+        }
+        if (last.wasWicket) {
+          state.wickets = Math.max(0, state.wickets - 1);
+        }
+        showToast('Last ball reverted successfully.');
+        updateDisplay();
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('statusToast');
+        toast.querySelector('.truncate').innerText = msg;
+        toast.classList.add('scale-[1.02]');
+        setTimeout(() => toast.classList.remove('scale-[1.02]'), 180);
+      }
+
+      function toggleMenu() {
+        showToast('Match Settings & Inning declaration menu.');
+      }
+    </script>
+</main>
+<!-- Modern Cricket Fast Line Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-[#070e1d]/95 backdrop-blur-xl border-t border-[#1f293d] shadow-[0_-4px_20px_rgba(0,0,0,0.6)]" data-active-classes="text-[#00ff66] font-black">
+<div class="flex justify-around items-center h-16 px-1">
+<a class="flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 px-2 text-text-dim transition-colors hover:text-white" data-path="setup" href="#">
+<span class="material-symbols-outlined text-[22px]">sports_cricket</span>
+<span class="font-label text-[10px] uppercase font-bold tracking-wider mt-1">Setup</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 px-2 transition-colors text-[#00ff66] font-black relative" data-path="live-scorepad" href="#">
+<span class="material-symbols-outlined text-[22px]">scoreboard</span>
+<span class="font-label text-[10px] uppercase tracking-wider mt-1 font-extrabold text-[#00ff66]">Live</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#00ff66] shadow-[0_0_8px_#00ff66] absolute bottom-1"></span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 px-2 text-text-dim transition-colors hover:text-white" data-path="match-summary" href="#">
+<span class="material-symbols-outlined text-[22px]">analytics</span>
+<span class="font-label text-[10px] uppercase font-bold tracking-wider mt-1">Summary</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 px-2 text-text-dim transition-colors hover:text-white" data-path="match-history" href="#">
+<span class="material-symbols-outlined text-[22px]">history</span>
+<span class="font-label text-[10px] uppercase font-bold tracking-wider mt-1">History</span>
+</a>
+</div>
+</nav>
+</body></html>

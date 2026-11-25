@@ -11,18 +11,14 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("https://jitpack.io") }
     }
 }
 
-apply(from = "environments.gradle.kts")
+rootProject.name = "CricketCompanion"
 
 include(":app")
 include(":core")
-include(":data:remote")
 include(":data:local")
 include(":domain")
-include(":models")
 include(":extensionmodule")
-
-rootProject.name = "AndroidBaseApp"
+include(":testing")

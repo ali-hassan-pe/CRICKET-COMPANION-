@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#FFF5F5F5</color>
+    <!--
+        Colours the platform draws before Compose starts (window, splash, launcher icon).
+        They are the same tokens as core/designsystem/theme/Color.kt: the app is always dark neon.
+    -->
+    <color name="window_background">#FF0C1322</color>
+    <color name="splash_background">#FF070E1D</color>
+    <color name="brand_ink">#FF070E1D</color>
+    <color name="brand_lime">#FF00FF66</color>
+    <color name="brand_lime_deep">#FF00B047</color>
+    <!-- UI icons are tinted in code; this fill only shows in Android Studio's preview. -->
+    <color name="icon_preview">#FFFFFFFF</color>
 </resources>

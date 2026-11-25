@@ -1,5 +1,7 @@
 # Project Guide — How to Use This Template
 
+> **Note:** This file describes the original base template. Where it differs from [ENGINEERING_GUIDELINES.md](ENGINEERING_GUIDELINES.md), the guidelines win.
+
 This guide explains how to use each part of the stack so you can add features, tests, and configuration without guessing.
 
 ---

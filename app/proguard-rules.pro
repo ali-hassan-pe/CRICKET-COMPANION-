@@ -1,29 +1,10 @@
-# ProGuard rules for Jetpack Compose
--keep class androidx.compose.** { *; }
--dontwarn androidx.compose.**
+# Release shrinking and optimisation (R8).
+#
+# Every library this app uses ships its own rules (Compose, Hilt, DataStore, coroutines,
+# kotlinx.serialization, Navigation), and the app has no reflection of its own, so nothing else
+# needs keeping. Do not add broad rules such as "-keep class androidx.compose.** { *; }": they
+# switch off R8's optimisations and make the release app noticeably slower.
 
-# Hilt (Dagger)
--keep class dagger.hilt.** { *; }
--keep class * extends dagger.hilt.android.internal.lifecycle.HiltViewModelFactory { *; }
-
-# Retrofit / OkHttp / Gson
--keep class retrofit2.** { *; }
--keep class okhttp3.** { *; }
--keep class com.google.gson.** { *; }
-
-# DataStore / Coroutines
--keep class androidx.datastore.** { *; }
--keep class kotlinx.coroutines.** { *; }
-
-# Security Crypto
--keep class androidx.security.crypto.** { *; }
-
-# Template package
--keep class com.yourcompany.androidbase.** { *; }
-
-# ViewModels
--keep class * extends androidx.lifecycle.ViewModel { *; }
-
-# Application / Activities
--keep class * extends android.app.Application { *; }
--keep class * extends android.app.Activity { *; }
+# Readable crash stack traces from release builds.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

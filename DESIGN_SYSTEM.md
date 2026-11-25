@@ -1,5 +1,7 @@
 # Design System
 
+> **Note:** This file describes the original base template. Where it differs from [ENGINEERING_GUIDELINES.md](ENGINEERING_GUIDELINES.md), the guidelines win.
+
 This document describes the template’s design system: colors, typography, and theming so you can keep UI consistent and extend it for your app.
 
 ## Overview

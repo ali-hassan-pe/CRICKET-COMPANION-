@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288"
+    tools:ignore="VectorRaster">
+    <!-- 288dp is the size the splash screen API requires, above lint's 200dp guideline. -->
+    <path android:pathData="M108,84h72a24,24 0 0,1 24,24v72a24,24 0 0,1 -24,24h-72a24,24 0 0,1 -24,-24v-72a24,24 0 0,1 24,-24z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="204"
+                android:endY="204"
+                android:startX="84"
+                android:startY="84"
+                android:type="linear">
+                <item android:color="@color/brand_lime" android:offset="0" />
+                <item android:color="@color/brand_lime_deep" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group
+        android:scaleX="4"
+        android:scaleY="4"
+        android:translateX="96"
+        android:translateY="96">
+        <path
+            android:fillColor="@color/brand_ink"
+            android:pathData="M11.661,9.521L4.591,16.591A2.7,2.7 0,0 0,8.409 20.409L15.479,13.339Z" />
+        <path
+            android:fillColor="@color/brand_ink"
+            android:pathData="M12.863,10.723L17.463,6.123A1,1 0,0 1,18.877 7.537L14.277,12.137Z" />
+        <path
+            android:fillColor="@color/brand_ink"
+            android:pathData="M5.4,6a2.6,2.6 0,1 0,5.2 0a2.6,2.6 0,1 0,-5.2 0Z" />
+    </group>
+</vector>

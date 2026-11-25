@@ -23,8 +23,8 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --no-daemon --stacktrace
+      - name: Lint, format check, unit tests and coverage (guidelines §7.5)
+        run: ./gradlew lint ktlintCheck testDebugUnitTest koverVerify --no-daemon --stacktrace
 
   build:
     name: Assemble Debug

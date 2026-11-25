@@ -1,23 +1,33 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.jetbrains.kotlin.android)
-    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.hilt.kotlin.android)
+    alias(libs.plugins.ktlint)
 }
 
 android {
-    namespace = "com.yourcompany.androidbase.core"
+    namespace = "com.gullycricket.core"
     compileSdk = 35
+
     defaultConfig {
         minSdk = 24
-        lint.targetSdk = 35
     }
-    buildFeatures {
-        buildConfig = true
-    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        targetSdk = 35
+        warningsAsErrors = true
+        abortOnError = true
+        lintConfig = rootProject.file("lint.xml")
+    }
+
+    testOptions {
+        targetSdk = 35
     }
 }
 
@@ -26,13 +36,9 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.kotlinx.coroutines.core)
-    implementation(libs.androidx.datastore.preferences)
-    implementation("androidx.security:security-crypto:1.1.0-alpha06")
-    implementation(libs.hilt)
-    kapt(libs.hilt.google.android.compiler)
-    kapt(libs.hilt.androidx.compiler)
     implementation(project(":extensionmodule"))
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.security.crypto)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
 }

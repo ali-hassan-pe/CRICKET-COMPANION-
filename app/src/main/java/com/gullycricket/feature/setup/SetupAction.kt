@@ -15,6 +15,13 @@ sealed interface SetupAction {
 
     data object DecreasePlayersClicked : SetupAction
 
+    /** A name typed in a squad. [index] is the player's place in the squad: 0 is the first. */
+    data class PlayerNameChanged(val side: TeamSide, val index: Int, val name: String) :
+        SetupAction
+
+    /** Opens or closes a team's squad card. */
+    data class SquadToggled(val side: TeamSide) : SetupAction
+
     data object IncreasePlayersClicked : SetupAction
 
     data class BattingFirstSelected(val side: TeamSide) : SetupAction

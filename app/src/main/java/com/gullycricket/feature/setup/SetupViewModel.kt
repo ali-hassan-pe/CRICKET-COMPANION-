@@ -9,6 +9,7 @@ import com.gullycricket.core.navigation.AppTab
 import com.gullycricket.core.ui.UiText
 import com.gullycricket.domain.common.CricketConstants.MAX_OVERS
 import com.gullycricket.domain.common.CricketConstants.MAX_PLAYERS_PER_SIDE
+import com.gullycricket.domain.common.CricketConstants.MAX_PLAYER_NAME_LENGTH
 import com.gullycricket.domain.common.CricketConstants.MIN_OVERS
 import com.gullycricket.domain.common.CricketConstants.MIN_PLAYERS_PER_SIDE
 import com.gullycricket.domain.common.DataResult
@@ -19,6 +20,7 @@ import com.gullycricket.domain.match.TeamSide
 import com.gullycricket.domain.setup.CreateMatchUseCase
 import com.gullycricket.domain.setup.DecideBattingFirstUseCase
 import com.gullycricket.domain.setup.MatchSetupValidator
+import com.gullycricket.domain.setup.TeamNameRules
 import com.gullycricket.domain.setup.TossCoinUseCase
 import com.gullycricket.domain.setup.TossDecision
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -78,6 +80,13 @@ class SetupViewModel @Inject constructor(
                 updateForm { it.copy(overs = action.overs.coerceIn(MIN_OVERS, MAX_OVERS)) }
 
             SetupAction.DecreasePlayersClicked -> changePlayers(by = -PLAYERS_STEP)
+
+            is SetupAction.PlayerNameChanged -> updateForm {
+                val name = TeamNameRules.truncate(action.name, MAX_PLAYER_NAME_LENGTH)
+                it.withPlayerName(action.side, action.index, name)
+            }
+
+            is SetupAction.SquadToggled -> updateForm { it.withSquadToggled(action.side) }
 
             SetupAction.IncreasePlayersClicked -> changePlayers(by = PLAYERS_STEP)
 

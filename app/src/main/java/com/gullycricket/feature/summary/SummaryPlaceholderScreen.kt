@@ -1,4 +1,4 @@
-package com.gullycricket.feature.scorepad
+package com.gullycricket.feature.summary
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,17 +22,17 @@ import com.gullycricket.core.designsystem.theme.CricketCompanionTheme
 import com.gullycricket.core.designsystem.theme.Dimensions
 import com.gullycricket.core.designsystem.theme.ThemePreviews
 
-const val SCOREPAD_PLACEHOLDER_TAG = "scorepad_placeholder"
+const val SUMMARY_PLACEHOLDER_TAG = "summary_placeholder"
 
-/** Stand-in destination for "Start match" until the Live Scorepad is built in Screen 2. */
+/** Where a finished match goes (SCO-07) until the Scorecard Summary is built in Screen 3. */
 @Composable
-fun ScorepadPlaceholderScreen(modifier: Modifier = Modifier) {
+fun SummaryPlaceholderScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .safeDrawingPadding()
             .padding(Dimensions.SpacingXxLarge)
-            .testTag(SCOREPAD_PLACEHOLDER_TAG),
+            .testTag(SUMMARY_PLACEHOLDER_TAG),
         verticalArrangement = Arrangement.spacedBy(
             Dimensions.SpacingMedium,
             Alignment.CenterVertically
@@ -41,13 +41,13 @@ fun ScorepadPlaceholderScreen(modifier: Modifier = Modifier) {
     ) {
         BrandMark()
         Text(
-            text = stringResource(R.string.scorepad_placeholder_title),
+            text = stringResource(R.string.summary_placeholder_title),
             style = MaterialTheme.typography.headlineMedium,
             color = CricketCompanionTheme.colors.textGlare,
             modifier = Modifier.semantics { heading() }
         )
         Text(
-            text = stringResource(R.string.scorepad_placeholder_message),
+            text = stringResource(R.string.summary_placeholder_message),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
@@ -57,10 +57,10 @@ fun ScorepadPlaceholderScreen(modifier: Modifier = Modifier) {
 
 @ThemePreviews
 @Composable
-private fun ScorepadPlaceholderScreenPreview() {
+private fun SummaryPlaceholderScreenPreview() {
     CricketCompanionTheme {
         Surface {
-            ScorepadPlaceholderScreen()
+            SummaryPlaceholderScreen()
         }
     }
 }

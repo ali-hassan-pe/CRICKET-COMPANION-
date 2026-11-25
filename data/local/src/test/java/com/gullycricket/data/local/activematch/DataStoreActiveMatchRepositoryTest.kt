@@ -5,8 +5,12 @@ import androidx.datastore.core.DataStoreFactory
 import com.gullycricket.domain.common.AppError
 import com.gullycricket.domain.common.DataResult
 import com.gullycricket.domain.match.TeamSide
+import com.gullycricket.domain.scoring.BatterEnd
+import com.gullycricket.domain.scoring.Dismissal
+import com.gullycricket.domain.scoring.MatchEvent
 import com.gullycricket.testing.match
 import com.gullycricket.testing.matchSettings
+import com.gullycricket.testing.script
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
@@ -56,6 +60,30 @@ class DataStoreActiveMatchRepositoryTest {
         assertEquals(DataResult.Success(Unit), result)
         assertEquals(DataResult.Success(saved), repository.observeActiveMatch().first())
     }
+
+    @Test
+    fun `a match with squads and recorded balls is read back exactly, every ball in order`() =
+        runTest {
+            val repository = createRepository()
+            val settings = matchSettings(
+                oversPerInnings = 2,
+                playersPerSide = 4,
+                teamOnePlayers = listOf("Sameer", "", "Ali", "Bilal"),
+                teamTwoPlayers = listOf("Rohan", "Kabir", "", "")
+            )
+            val played = settings.script()
+                .bowl(MatchEvent.Runs(4), MatchEvent.Wide, MatchEvent.Byes(1), MatchEvent.NoBall)
+                .bowl(MatchEvent.Wicket(Dismissal.RUN_OUT, BatterEnd.NON_STRIKER))
+                .makePicks()
+                .record(MatchEvent.SwapStrike)
+                .record(MatchEvent.EndInnings)
+                .record(MatchEvent.StartSecondInnings)
+            val saved = match(settings = settings, events = played.events)
+
+            repository.saveActiveMatch(saved)
+
+            assertEquals(DataResult.Success(saved), repository.observeActiveMatch().first())
+        }
 
     @Test
     fun `saving a new match replaces the unfinished one`() = runTest {

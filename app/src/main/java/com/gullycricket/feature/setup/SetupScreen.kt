@@ -56,6 +56,7 @@ import com.gullycricket.feature.setup.components.PlayersCard
 import com.gullycricket.feature.setup.components.ResumeMatchCard
 import com.gullycricket.feature.setup.components.SetupDialogs
 import com.gullycricket.feature.setup.components.SetupTopBar
+import com.gullycricket.feature.setup.components.SquadCard
 import com.gullycricket.feature.setup.components.StartMatchSection
 import com.gullycricket.feature.setup.components.TeamCard
 import com.gullycricket.feature.setup.components.TossCard
@@ -136,6 +137,7 @@ private fun SetupContent(
                 HeroBanner()
                 TeamsSection(teamOne = state.teamOne, teamTwo = state.teamTwo, onAction = onAction)
                 MatchRulesSection(state = state, compact = compact, onAction = onAction)
+                SquadsSection(state = state, compact = compact, onAction = onAction)
                 Column(verticalArrangement = Arrangement.spacedBy(Dimensions.SpacingSmallPlus)) {
                     SectionHeader(title = stringResource(R.string.setup_section_toss)) {
                         SectionHint(text = stringResource(R.string.setup_section_toss_hint))
@@ -232,6 +234,26 @@ private fun MatchRulesSection(
             onDecrease = { onAction(SetupAction.DecreasePlayersClicked) },
             onIncrease = { onAction(SetupAction.IncreasePlayersClicked) }
         )
+    }
+}
+
+/** Optional player names for each team; the scorepad shows them for batters and bowlers. */
+@Composable
+private fun SquadsSection(state: SetupUiState, compact: Boolean, onAction: (SetupAction) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Dimensions.SpacingSmallPlus)) {
+        SectionHeader(title = stringResource(R.string.setup_section_squads)) {
+            SectionHint(text = stringResource(R.string.setup_section_squads_hint))
+        }
+        listOf(state.teamOneSquad, state.teamTwoSquad).forEach { squad ->
+            SquadCard(
+                squad = squad,
+                compact = compact,
+                onToggle = { onAction(SetupAction.SquadToggled(squad.side)) },
+                onNameChange = { index, name ->
+                    onAction(SetupAction.PlayerNameChanged(squad.side, index, name))
+                }
+            )
+        }
     }
 }
 

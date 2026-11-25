@@ -23,7 +23,15 @@ internal data class SetupForm(
     val battingFirst: TeamSide = TeamSide.TEAM_ONE,
     /** The last toss, shown on the toss card. Null until a toss is decided (SET-06). */
     val tossWinner: TeamSide? = null,
-    val tossDecision: TossDecision? = null
+    val tossDecision: TossDecision? = null,
+    /**
+     * Optional player names, one slot for every possible player. Lowering the players per side
+     * keeps the names in the slots past the new count, so raising it again brings them back.
+     */
+    val teamOnePlayers: List<String> = blankSquad(),
+    val teamTwoPlayers: List<String> = blankSquad(),
+    val teamOneSquadOpen: Boolean = false,
+    val teamTwoSquadOpen: Boolean = false
 ) : Parcelable {
 
     fun toMatchSettings(): MatchSettings = MatchSettings(
@@ -31,6 +39,34 @@ internal data class SetupForm(
         teamTwoName = teamTwoName,
         oversPerInnings = overs,
         playersPerSide = playersPerSide,
-        battingFirst = battingFirst
+        battingFirst = battingFirst,
+        teamOnePlayers = teamOnePlayers.take(playersPerSide),
+        teamTwoPlayers = teamTwoPlayers.take(playersPerSide)
     )
+
+    fun players(side: TeamSide): List<String> = when (side) {
+        TeamSide.TEAM_ONE -> teamOnePlayers
+        TeamSide.TEAM_TWO -> teamTwoPlayers
+    }
+
+    fun isSquadOpen(side: TeamSide): Boolean = when (side) {
+        TeamSide.TEAM_ONE -> teamOneSquadOpen
+        TeamSide.TEAM_TWO -> teamTwoSquadOpen
+    }
+
+    fun withPlayerName(side: TeamSide, index: Int, name: String): SetupForm {
+        if (index !in players(side).indices) return this
+        val names = players(side).toMutableList().apply { set(index, name) }
+        return when (side) {
+            TeamSide.TEAM_ONE -> copy(teamOnePlayers = names)
+            TeamSide.TEAM_TWO -> copy(teamTwoPlayers = names)
+        }
+    }
+
+    fun withSquadToggled(side: TeamSide): SetupForm = when (side) {
+        TeamSide.TEAM_ONE -> copy(teamOneSquadOpen = !teamOneSquadOpen)
+        TeamSide.TEAM_TWO -> copy(teamTwoSquadOpen = !teamTwoSquadOpen)
+    }
 }
+
+private fun blankSquad(): List<String> = List(CricketConstants.MAX_PLAYERS_PER_SIDE) { "" }

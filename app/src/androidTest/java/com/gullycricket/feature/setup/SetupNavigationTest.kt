@@ -15,7 +15,7 @@ import com.gullycricket.MainActivity
 import com.gullycricket.core.designsystem.components.AppBottomBarTestTags
 import com.gullycricket.core.navigation.AppTab
 import com.gullycricket.domain.match.TeamSide
-import com.gullycricket.feature.scorepad.SCOREPAD_PLACEHOLDER_TAG
+import com.gullycricket.feature.scorepad.ScorepadTestTags
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
@@ -45,7 +45,7 @@ class SetupNavigationTest {
 
         node(SetupTestTags.START_BUTTON).performScrollTo().performClick()
 
-        node(SCOREPAD_PLACEHOLDER_TAG).assertIsDisplayed()
+        node(ScorepadTestTags.SCREEN).assertIsDisplayed()
     }
 
     @Test
@@ -63,11 +63,11 @@ class SetupNavigationTest {
         startAMatchAndComeBack()
 
         node(SetupTestTags.RESUME_BUTTON).performClick()
-        node(SCOREPAD_PLACEHOLDER_TAG).assertIsDisplayed()
+        node(ScorepadTestTags.SCREEN).assertIsDisplayed()
 
         pressBack()
         node(AppBottomBarTestTags.tab(AppTab.LIVE)).performClick()
-        node(SCOREPAD_PLACEHOLDER_TAG).assertIsDisplayed()
+        node(ScorepadTestTags.SCREEN).assertIsDisplayed()
     }
 
     @Test
@@ -83,7 +83,7 @@ class SetupNavigationTest {
     private fun startAMatchAndComeBack() {
         enterNames()
         node(SetupTestTags.START_BUTTON).performScrollTo().performClick()
-        node(SCOREPAD_PLACEHOLDER_TAG).assertIsDisplayed()
+        node(ScorepadTestTags.SCREEN).assertIsDisplayed()
         pressBack()
         node(SetupTestTags.RESUME_CARD).assertIsDisplayed()
     }

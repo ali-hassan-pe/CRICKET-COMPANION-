@@ -95,6 +95,25 @@
     <string name="setup_players_decrease">Remove a player</string>
     <string name="setup_players_increase">Add a player</string>
 
+    <!-- Squads: optional player names (added with Screen 2's batter and bowler details) -->
+    <string name="setup_section_squads">Squads</string>
+    <string name="setup_section_squads_hint">Names are optional</string>
+    <string name="setup_squad_summary">%1$s · %2$s</string>
+    <plurals name="setup_squad_named">
+        <item quantity="one">%d named</item>
+        <item quantity="other">%d named</item>
+    </plurals>
+    <string name="setup_squad_show">Show %1$s squad</string>
+    <string name="setup_squad_hide">Hide %1$s squad</string>
+    <string name="setup_player_placeholder">Player %1$d</string>
+    <string name="setup_player_field">%1$s: name of player %2$d</string>
+    <string name="setup_error_player_duplicate">Already in this squad</string>
+    <plurals name="setup_error_player_too_long">
+        <item quantity="one">Use %d character or fewer</item>
+        <item quantity="other">Use %d characters or fewer</item>
+    </plurals>
+    <string name="setup_start_hint_players">Give each player in a squad a different name</string>
+
     <!-- SET-05 and SET-06: toss and batting first -->
     <string name="setup_section_toss">The toss</string>
     <string name="setup_section_toss_hint">Digital coin flip</string>
@@ -119,7 +138,180 @@
     <string name="setup_error_save_failed">Couldn\'t save the match. Try again.</string>
     <string name="setup_error_invalid_form">Check the team names and try again.</string>
 
-    <!-- Stand-in for the Live Scorepad until Screen 2 is built -->
-    <string name="scorepad_placeholder_title">Live Scorepad</string>
-    <string name="scorepad_placeholder_message">Ball-by-ball scoring is coming soon.</string>
+    <!-- Screen 2: Live Scorepad -->
+    <string name="scorepad_title">Live Scorepad</string>
+    <string name="scorepad_loading">Loading the match…</string>
+    <string name="scorepad_error_not_found">This match isn\'t saved on this phone any more.</string>
+    <string name="scorepad_error_storage">The match couldn\'t be loaded.</string>
+    <string name="scorepad_back_to_setup">Back to setup</string>
+    <string name="tab_summary_after_match">The summary opens when the match ends.</string>
+
+    <!-- SCO-01 and SCO-02: who is batting, and the chase -->
+    <string name="scorepad_tag_batting">Batting</string>
+    <string name="scorepad_tag_chasing">Chasing</string>
+    <string name="scorepad_tag_break">Innings break</string>
+    <string name="scorepad_tag_finished">Match over</string>
+    <string name="scorepad_target_short">Tgt %1$d</string>
+    <string name="scorepad_innings_line">%1$s %2$d/%3$d (%4$s)</string>
+    <string name="scorepad_score_separator">/</string>
+    <string name="scorepad_separator">" · "</string>
+    <string name="scorepad_overs">%1$d.%2$d</string>
+    <string name="scorepad_overs_in">in</string>
+    <string name="scorepad_overs_unit">ov</string>
+    <string name="scorepad_max_overs">Max %1$s ov</string>
+    <string name="scorepad_score_spoken">%1$s for %2$s, after %3$s overs</string>
+    <plurals name="scorepad_runs">
+        <item quantity="one">%d run</item>
+        <item quantity="other">%d runs</item>
+    </plurals>
+    <plurals name="scorepad_wickets">
+        <item quantity="one">%d wicket</item>
+        <item quantity="other">%d wickets</item>
+    </plurals>
+    <plurals name="scorepad_wickets_short">
+        <item quantity="one">%d wk</item>
+        <item quantity="other">%d wks</item>
+    </plurals>
+    <plurals name="scorepad_balls">
+        <item quantity="one">%d ball</item>
+        <item quantity="other">%d balls</item>
+    </plurals>
+    <string name="scorepad_need">Need %1$s off %2$s</string>
+    <!-- Cricket shorthand from the design ("NEED 7 OFF 4B"): runs, then balls with a "b". It
+         stays on one line on a phone; TalkBack reads scorepad_need in full instead. -->
+    <string name="scorepad_need_short" tools:ignore="PluralsCandidate">Need %1$d off %2$db</string>
+    <string name="scorepad_rate">%1$d.%2$02d</string>
+    <string name="scorepad_rate_none">–</string>
+    <string name="scorepad_required_chip">Req %1$s</string>
+    <string name="scorepad_crr">CRR</string>
+    <string name="scorepad_rrr">Req. RR</string>
+    <string name="scorepad_extras">Extras</string>
+    <string name="scorepad_extras_detail">(w%1$d, nb%2$d, b%3$d)</string>
+    <string name="scorepad_extras_spoken">%1$s: %2$s, %3$s, %4$s</string>
+    <plurals name="scorepad_extras_count">
+        <item quantity="one">%d extra</item>
+        <item quantity="other">%d extras</item>
+    </plurals>
+    <plurals name="scorepad_wides">
+        <item quantity="one">%d wide</item>
+        <item quantity="other">%d wides</item>
+    </plurals>
+    <plurals name="scorepad_no_balls">
+        <item quantity="one">%d no ball</item>
+        <item quantity="other">%d no balls</item>
+    </plurals>
+
+    <!-- Batters and bowler (the neon design's player row) -->
+    <string name="scorepad_player_default">Player %1$d</string>
+    <string name="scorepad_batter_score">%1$d (%2$db)</string>
+    <string name="scorepad_batter_boundaries">%1$d×4 %2$d×6</string>
+    <string name="scorepad_bowler_figures">%1$s-%2$d-%3$d-%4$d</string>
+    <string name="scorepad_on_strike">%1$s, on strike</string>
+    <string name="scorepad_bowling">%1$s, bowling</string>
+    <string name="scorepad_strike_mark">*</string>
+    <string name="scorepad_new_batter_due">New batter</string>
+    <string name="scorepad_bowler_due">Next bowler</string>
+
+    <!-- SCO-04: this over -->
+    <string name="scorepad_this_over">This over (%1$s)</string>
+    <string name="scorepad_ordinal_st">%1$dst</string>
+    <string name="scorepad_ordinal_nd">%1$dnd</string>
+    <string name="scorepad_ordinal_rd">%1$drd</string>
+    <string name="scorepad_ordinal_th">%1$dth</string>
+    <string name="scorepad_over_summary">%1$s · %2$s</string>
+    <string name="scorepad_chip_dot">•</string>
+    <string name="scorepad_chip_wicket">W</string>
+    <string name="scorepad_chip_wide">Wd</string>
+    <string name="scorepad_chip_no_ball">Nb</string>
+    <string name="scorepad_chip_byes">%1$db</string>
+    <string name="scorepad_chip_upcoming">–</string>
+    <string name="scorepad_ball_spoken">Ball %1$s: %2$s</string>
+    <string name="scorepad_ball_dot">dot ball</string>
+    <string name="scorepad_ball_wide">wide, 1 run</string>
+    <string name="scorepad_ball_no_ball">no ball, 1 run</string>
+    <plurals name="scorepad_ball_byes">
+        <item quantity="one">%d bye</item>
+        <item quantity="other">%d byes</item>
+    </plurals>
+    <string name="scorepad_ball_wicket">wicket, %1$s</string>
+    <string name="scorepad_ball_upcoming">still to come</string>
+
+    <!-- SCO-05: the last ball, with Undo -->
+    <string name="scorepad_status_ball">Ball %1$s recorded (%2$s). Tap Undo anytime.</string>
+    <string name="scorepad_status_undone">Ball %1$s taken back.</string>
+    <string name="scorepad_undo">Undo</string>
+    <string name="scorepad_undo_description">Undo the last ball</string>
+
+    <!-- SCO-03: the keypad -->
+    <string name="scorepad_wide_key">+1 Wd</string>
+    <string name="scorepad_no_ball_key">+1 Nb</string>
+    <string name="scorepad_byes_key">Byes</string>
+    <string name="scorepad_wide_description">Wide, one run</string>
+    <string name="scorepad_no_ball_description">No ball, one run</string>
+    <string name="scorepad_byes_description">Byes: choose how many runs</string>
+    <string name="scorepad_key_dot">Dot</string>
+    <string name="scorepad_key_single">Single</string>
+    <string name="scorepad_key_double">Double</string>
+    <string name="scorepad_key_triple">Triple</string>
+    <string name="scorepad_key_four">Four!</string>
+    <string name="scorepad_key_six">Sixer!</string>
+    <string name="scorepad_key_dot_description">Dot ball, no run</string>
+    <string name="scorepad_wicket_key">Wicket</string>
+    <string name="scorepad_wicket_key_caption">Dismissal</string>
+
+    <!-- SCO-08: menu -->
+    <string name="scorepad_menu">More options</string>
+    <string name="scorepad_menu_swap">Swap batters</string>
+    <string name="scorepad_menu_end_innings">End innings</string>
+    <string name="scorepad_menu_quit">Quit match</string>
+
+    <!-- Picking batters, bowlers, the dismissal and byes -->
+    <string name="scorepad_pick_striker">Opening batters: who faces first?</string>
+    <string name="scorepad_pick_non_striker">And who\'s at the other end?</string>
+    <string name="scorepad_pick_new_batter">Wicket! Who walks in?</string>
+    <string name="scorepad_pick_first_bowler">Who bowls the first over?</string>
+    <string name="scorepad_pick_next_bowler">Who bowls over %1$d?</string>
+    <string name="scorepad_pick_from">From %1$s</string>
+    <string name="scorepad_pick_bowled_last">Bowled the last over</string>
+    <string name="scorepad_pick_back">Back</string>
+    <string name="scorepad_pick_dismissal">How was the batter out?</string>
+    <string name="scorepad_dismissal_bowled">Bowled</string>
+    <string name="scorepad_dismissal_caught">Caught</string>
+    <string name="scorepad_dismissal_lbw">LBW</string>
+    <string name="scorepad_dismissal_stumped">Stumped</string>
+    <string name="scorepad_dismissal_run_out">Run out</string>
+    <string name="scorepad_dismissal_hit_wicket">Hit wicket</string>
+    <string name="scorepad_pick_run_out">Who was run out?</string>
+    <string name="scorepad_pick_byes">How many byes did they run?</string>
+    <string name="scorepad_cancel">Cancel</string>
+    <string name="scorepad_end_on_strike">On strike</string>
+    <string name="scorepad_end_other">Other end</string>
+
+    <!-- SCO-06 and SCO-07: innings break and the end of the match -->
+    <string name="scorepad_break_title">Innings break</string>
+    <string name="scorepad_break_summary">%1$s scored %2$d/%3$d in %4$s overs</string>
+    <string name="scorepad_break_target">Target %1$d</string>
+    <string name="scorepad_break_chase">%1$s need %2$s from %3$s</string>
+    <string name="scorepad_start_second_innings">Start second innings</string>
+    <string name="scorepad_match_over_title">Match over</string>
+    <string name="scorepad_view_summary">View summary</string>
+
+    <!-- SCO-08: confirmations -->
+    <string name="scorepad_end_innings_title">End this innings?</string>
+    <string name="scorepad_end_innings_message">%1$s finish on %2$d/%3$d (%4$s overs).</string>
+    <string name="scorepad_end_match_title">End the match?</string>
+    <string name="scorepad_end_match_message">The match ends with %1$s on %2$d/%3$d.</string>
+    <string name="scorepad_end_innings_confirm">End innings</string>
+    <string name="scorepad_quit_title">Quit this match?</string>
+    <string name="scorepad_quit_message">The score will be deleted for good.</string>
+    <string name="scorepad_quit_confirm">Quit match</string>
+    <string name="scorepad_keep_playing">Keep playing</string>
+
+    <!-- SCO-12 and other snackbars -->
+    <string name="scorepad_save_failed">Couldn\'t save that. The score hasn\'t changed.</string>
+    <string name="scorepad_quit_failed">Couldn\'t quit the match. Try again.</string>
+
+    <!-- Stand-in for the Scorecard Summary until Screen 3 is built -->
+    <string name="summary_placeholder_title">Match over</string>
+    <string name="summary_placeholder_message">The scorecard summary is coming soon.</string>
 </resources>

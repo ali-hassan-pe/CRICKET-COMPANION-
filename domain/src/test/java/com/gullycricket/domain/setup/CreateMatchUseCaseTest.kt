@@ -42,10 +42,35 @@ class CreateMatchUseCaseTest {
                 teamTwoName = "Royal Challengers",
                 oversPerInnings = 8,
                 playersPerSide = 7,
-                battingFirst = TeamSide.TEAM_TWO
+                battingFirst = TeamSide.TEAM_TWO,
+                teamOnePlayers = List(7) { "" },
+                teamTwoPlayers = List(7) { "" }
             )
         )
         assertEquals(expected, repository.currentMatch)
+    }
+
+    @Test
+    fun `saves one tidied name per player, leaving unnamed places blank`() = runTest {
+        createMatch(
+            matchSettings(
+                playersPerSide = 3,
+                teamOnePlayers = listOf("  Sameer ", "", "Ali   Khan", "Extra name past the squad"),
+                teamTwoPlayers = listOf("Rohan")
+            )
+        )
+
+        val saved = repository.currentMatch?.settings
+        assertEquals(listOf("Sameer", "", "Ali Khan"), saved?.teamOnePlayers)
+        assertEquals(listOf("Rohan", "", ""), saved?.teamTwoPlayers)
+    }
+
+    @Test
+    fun `two players with the same name in one squad stop the match being created`() = runTest {
+        val result = createMatch(matchSettings(teamOnePlayers = listOf("Sameer", "sameer ")))
+
+        assertEquals(DataResult.Error(AppError.InvalidInput), result)
+        assertTrue(repository.savedMatches.isEmpty())
     }
 
     @Test

@@ -24,7 +24,13 @@ internal val NeonLimeDeep = Color(0xFF00B047)
 internal val SkyCyan = Color(0xFF00D4FF)
 internal val LineBlue = Color(0xFF0072FF)
 internal val BoundaryAmber = Color(0xFFFFB300)
+internal val BoundaryAmberDeep = Color(0xFFE69500)
 internal val WicketCrimson = Color(0xFFFF1744)
+internal val WicketCrimsonDeep = Color(0xFFC4002F)
+
+/** The scorepad's keypad and ball chips: a step lighter than a card so they read as buttons. */
+internal val PitchKey = Color(0xFF141B2B)
+internal val PitchKeyBorder = Color(0xFF1F293D)
 
 /** Error text. Wicket Crimson is too dark for small text on navy (4.4:1); this is 5.4:1. */
 internal val AlertRed = Color(0xFFFF5252)
@@ -63,4 +69,6 @@ object NeonAlpha {
     const val INK_MUTED = 0.8f
     const val DISABLED = 0.38f
     const val BLOB = 0.1f
+    const val WICKET_TILE = 0.25f
+    const val BUTTON_EDGE = 0.4f
 }

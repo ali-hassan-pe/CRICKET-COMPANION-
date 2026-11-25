@@ -456,8 +456,16 @@ class SetupViewModelTest {
 
             assertEquals(SetupEffect.NavigateToScorepad("match-1"), awaitItem())
         }
+        // Nobody was named, so each squad is six blank places.
         assertEquals(
-            match(id = "match-1", settings = matchSettings(oversPerInnings = 8)),
+            match(
+                id = "match-1",
+                settings = matchSettings(
+                    oversPerInnings = 8,
+                    teamOnePlayers = List(6) { "" },
+                    teamTwoPlayers = List(6) { "" }
+                )
+            ),
             repository.currentMatch
         )
     }
@@ -789,6 +797,115 @@ class SetupViewModelTest {
             advanceUntilIdle()
 
             expectNoEvents()
+        }
+    }
+
+    // Squads: optional player names for the scorepad's batter and bowler details
+
+    @Test
+    fun `typed player names show in the squad and are saved with the match`() = runTest {
+        val viewModel = loadedViewModel()
+        viewModel.enterNames()
+        viewModel.onAction(SetupAction.DecreasePlayersClicked)
+        viewModel.onAction(SetupAction.PlayerNameChanged(TeamSide.TEAM_ONE, 0, "Sameer"))
+        viewModel.onAction(SetupAction.PlayerNameChanged(TeamSide.TEAM_TWO, 4, " Rohan "))
+
+        viewModel.uiState.test {
+            advanceUntilIdle()
+            val state = expectMostRecentItem()
+            assertEquals(5, state.teamOneSquad.players.size)
+            assertEquals("Sameer", state.teamOneSquad.players[0].name)
+            assertEquals(" Rohan ", state.teamTwoSquad.players[4].name)
+
+            viewModel.onAction(SetupAction.StartClicked)
+            advanceUntilIdle()
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        val saved = repository.currentMatch?.settings
+        assertEquals(listOf("Sameer", "", "", "", ""), saved?.teamOnePlayers)
+        assertEquals(listOf("", "", "", "", "Rohan"), saved?.teamTwoPlayers)
+    }
+
+    @Test
+    fun `a player name stops at 20 characters, counting an emoji as one`() = runTest {
+        val viewModel = loadedViewModel()
+        val nineteen = "A".repeat(19)
+
+        viewModel.onAction(SetupAction.PlayerNameChanged(TeamSide.TEAM_ONE, 1, "$nineteen🏏🏏"))
+
+        viewModel.uiState.test {
+            advanceUntilIdle()
+            assertEquals("$nineteen🏏", expectMostRecentItem().teamOneSquad.players[1].name)
+        }
+    }
+
+    @Test
+    fun `the same name twice in a squad shows errors and stops Start`() = runTest {
+        val viewModel = loadedViewModel()
+        viewModel.enterNames()
+        viewModel.onAction(SetupAction.PlayerNameChanged(TeamSide.TEAM_TWO, 0, "Ali"))
+        viewModel.onAction(SetupAction.PlayerNameChanged(TeamSide.TEAM_TWO, 2, "ali"))
+
+        viewModel.uiState.test {
+            advanceUntilIdle()
+            val state = expectMostRecentItem()
+            val duplicate = UiText.StringResource(R.string.setup_error_player_duplicate)
+            assertEquals(duplicate, state.teamTwoSquad.players[0].error)
+            assertEquals(duplicate, state.teamTwoSquad.players[2].error)
+            assertNull(state.teamTwoSquad.players[1].error)
+            assertFalse(state.start.isEnabled)
+            assertEquals(
+                UiText.StringResource(R.string.setup_start_hint_players),
+                state.start.hint
+            )
+        }
+    }
+
+    @Test
+    fun `a squad card opens and closes`() = runTest {
+        val viewModel = loadedViewModel()
+
+        viewModel.uiState.test {
+            assertFalse(expectMostRecentItem().teamOneSquad.isOpen)
+
+            viewModel.onAction(SetupAction.SquadToggled(TeamSide.TEAM_ONE))
+            advanceUntilIdle()
+            val open = expectMostRecentItem()
+            assertTrue(open.teamOneSquad.isOpen)
+            assertFalse(open.teamTwoSquad.isOpen)
+
+            viewModel.onAction(SetupAction.SquadToggled(TeamSide.TEAM_ONE))
+            advanceUntilIdle()
+            assertFalse(expectMostRecentItem().teamOneSquad.isOpen)
+        }
+    }
+
+    @Test
+    fun `fewer players hides the last names but keeps them for later`() = runTest {
+        val viewModel = loadedViewModel()
+        viewModel.onAction(SetupAction.PlayerNameChanged(TeamSide.TEAM_ONE, 5, "Zain"))
+        viewModel.onAction(SetupAction.DecreasePlayersClicked)
+
+        viewModel.uiState.test {
+            advanceUntilIdle()
+            assertEquals(5, expectMostRecentItem().teamOneSquad.players.size)
+
+            viewModel.onAction(SetupAction.IncreasePlayersClicked)
+            advanceUntilIdle()
+            assertEquals("Zain", expectMostRecentItem().teamOneSquad.players[5].name)
+        }
+    }
+
+    @Test
+    fun `a name for a place past the eleventh player is ignored`() = runTest {
+        val viewModel = loadedViewModel()
+
+        viewModel.onAction(SetupAction.PlayerNameChanged(TeamSide.TEAM_ONE, 11, "Twelfth"))
+
+        viewModel.uiState.test {
+            advanceUntilIdle()
+            assertTrue(expectMostRecentItem().teamOneSquad.players.none { it.name == "Twelfth" })
         }
     }
 }

@@ -19,6 +19,27 @@ object CricketConstants {
 
     const val MAX_TEAM_NAME_LENGTH = 20
 
+    /** Player names follow the same length rule as team names. */
+    const val MAX_PLAYER_NAME_LENGTH = 20
+
+    /** The runs one tap on the keypad can add off the bat (SCO-03). */
+    val SCORING_RUNS = listOf(0, 1, 2, 3, 4, 6)
+
+    /** Boundaries: four along the ground, six over the rope. */
+    const val FOUR = 4
+    const val SIX = 6
+
+    /** A wide or a no ball adds one run and is bowled again (the spec's rules table). */
+    const val WIDE_RUNS = 1
+    const val NO_BALL_RUNS = 1
+
+    /** Byes are picked from 1 to 4 runs; 4 means the ball ran away to the boundary. */
+    const val MIN_BYES = 1
+    const val MAX_BYES = 4
+
     /** An innings ends when this many wickets fall: everyone is out but the last batter. */
     fun wicketsToAllOut(playersPerSide: Int): Int = playersPerSide - 1
+
+    /** Legal balls in a full innings: overs × 6. */
+    fun ballsInInnings(overs: Int): Int = overs * BALLS_PER_OVER
 }

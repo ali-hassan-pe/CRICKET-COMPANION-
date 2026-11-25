@@ -84,4 +84,18 @@ class TeamNameRulesTest {
     fun `two different names are not the same team`() {
         assertFalse(TeamNameRules.sameTeam("Gully Boys", "Street Kings"))
     }
+
+    @Test
+    fun `player names follow the same sameness rule`() {
+        assertTrue(TeamNameRules.sameName(" Sameer  Khan", "sameer khan"))
+        assertFalse(TeamNameRules.sameName("Sameer", "Samir"))
+    }
+
+    @Test
+    fun `truncate keeps whole characters, counting an emoji as one`() {
+        assertEquals("Ali", TeamNameRules.truncate("Ali", maxLength = 20))
+        assertEquals("Gully", TeamNameRules.truncate("Gully Boys", maxLength = 5))
+        assertEquals("A$batEmoji", TeamNameRules.truncate("A$batEmoji$batEmoji", maxLength = 2))
+        assertEquals(hindiName, TeamNameRules.truncate(hindiName + "ा", maxLength = 3))
+    }
 }

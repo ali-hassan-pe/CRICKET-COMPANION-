@@ -52,4 +52,12 @@ object SetupTestTags {
     }
 
     fun oversQuickPick(overs: Int): String = "setup_overs_quick_pick_$overs"
+
+    fun squadCard(side: TeamSide): String = "setup_squad_${side.name.lowercase()}"
+
+    fun squadToggle(side: TeamSide): String = "${squadCard(side)}_toggle"
+
+    fun playerField(side: TeamSide, index: Int): String = "${squadCard(side)}_player_$index"
+
+    fun playerError(side: TeamSide, index: Int): String = "${playerField(side, index)}_error"
 }

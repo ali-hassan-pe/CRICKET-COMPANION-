@@ -1,0 +1,109 @@
+package com.gullycricket.core.designsystem.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import com.gullycricket.R
+import com.gullycricket.core.designsystem.theme.CricketCompanionTheme
+import com.gullycricket.core.designsystem.theme.Dimensions
+import com.gullycricket.core.designsystem.theme.NeonAlpha
+import com.gullycricket.core.designsystem.theme.ThemePreviews
+
+/**
+ * The bar at the top of every screen: app mark, brand, "Offline" pill, the screen's [title] and
+ * the profile button.
+ */
+@Composable
+fun AppTopBar(
+    title: String,
+    onProfileClick: () -> Unit,
+    profileButtonTag: String,
+    modifier: Modifier = Modifier
+) {
+    val colors = CricketCompanionTheme.colors
+    val borderColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(
+        alpha = NeonAlpha.BAR_BORDER
+    )
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(colors.bar.copy(alpha = NeonAlpha.BAR))
+            .drawBehind {
+                val stroke = Dimensions.BorderThin.toPx()
+                val y = size.height - stroke / 2
+                drawLine(borderColor, Offset(0f, y), Offset(size.width, y), stroke)
+            }
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+            )
+            .heightIn(min = Dimensions.TopBarHeight)
+            .padding(horizontal = Dimensions.SpacingLarge),
+        horizontalArrangement = Arrangement.spacedBy(Dimensions.SpacingMedium),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        BrandMark()
+        Column(modifier = Modifier.weight(1f)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Dimensions.SpacingXSmall),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.brand_name).uppercase(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.lime,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                StatusPill(text = stringResource(R.string.status_offline))
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.headlineSmall,
+                color = colors.textGlare,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.semantics { heading() }
+            )
+        }
+        NeonIconButton(
+            icon = R.drawable.ic_person,
+            contentDescription = stringResource(R.string.action_profile),
+            onClick = onProfileClick,
+            modifier = Modifier.testTag(profileButtonTag)
+        )
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun AppTopBarPreview() {
+    CricketCompanionTheme {
+        AppTopBar(
+            title = stringResource(R.string.scorepad_title),
+            onProfileClick = {},
+            profileButtonTag = ""
+        )
+    }
+}

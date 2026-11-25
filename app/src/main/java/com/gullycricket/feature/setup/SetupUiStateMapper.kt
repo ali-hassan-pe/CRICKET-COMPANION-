@@ -8,10 +8,12 @@ import com.gullycricket.domain.common.CricketConstants
 import com.gullycricket.domain.match.Match
 import com.gullycricket.domain.match.TeamSide
 import com.gullycricket.domain.setup.MatchSetupValidation
+import com.gullycricket.domain.setup.PlayerNameError
 import com.gullycricket.domain.setup.TeamNameError
 import com.gullycricket.domain.setup.TeamNameRules
 import com.gullycricket.domain.setup.TossDecision
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 
 /** Turns the ViewModel's internal state into what the screen draws. */
 internal fun buildSetupUiState(
@@ -39,6 +41,22 @@ internal fun buildSetupUiState(
         formatTag = formatTag(form.overs, form.playersPerSide),
         overs = OversUi(value = form.overs, label = oversLabel(form.overs)),
         players = playersUi(form.playersPerSide),
+        teamOneSquad = squadUi(
+            side = TeamSide.TEAM_ONE,
+            teamName = teamOne.displayName,
+            names = form.teamOnePlayers,
+            playersPerSide = form.playersPerSide,
+            isOpen = form.teamOneSquadOpen,
+            errors = validation.teamOnePlayerErrors
+        ),
+        teamTwoSquad = squadUi(
+            side = TeamSide.TEAM_TWO,
+            teamName = teamTwo.displayName,
+            names = form.teamTwoPlayers,
+            playersPerSide = form.playersPerSide,
+            isOpen = form.teamTwoSquadOpen,
+            errors = validation.teamTwoPlayerErrors
+        ),
         toss = TossUi(
             summary = tossSummary(form, teamOne.displayName, teamTwo.displayName),
             flips = session.tossFlips
@@ -49,10 +67,68 @@ internal fun buildSetupUiState(
                 !session.isSaving &&
                 activeMatch is ActiveMatchStatus.Loaded,
             isSaving = session.isSaving,
-            hint = UiText.StringResource(R.string.setup_start_hint).takeIf { !validation.isValid }
+            hint = startHint(validation)
         ),
         unfinishedMatch = unfinished?.toUi(),
         dialog = session.dialog?.toUi(teamOne.displayName, teamTwo.displayName, unfinished)
+    )
+}
+
+/** Why Start can't be tapped: the team names first, then clashing player names. */
+private fun startHint(validation: MatchSetupValidation): UiText? {
+    val teamNamesValid = validation.teamOneNameError == null && validation.teamTwoNameError == null
+    return when {
+        validation.isValid -> null
+
+        teamNamesValid && !validation.playerNamesValid ->
+            UiText.StringResource(R.string.setup_start_hint_players)
+
+        else -> UiText.StringResource(R.string.setup_start_hint)
+    }
+}
+
+internal fun emptySquad(side: TeamSide): SquadUi = squadUi(
+    side = side,
+    teamName = UiText.StringResource(side.label),
+    names = emptyList(),
+    playersPerSide = CricketConstants.DEFAULT_PLAYERS_PER_SIDE,
+    isOpen = false,
+    errors = emptyList()
+)
+
+/** One team's squad card: a field per player in use, and how many have names. */
+internal fun squadUi(
+    side: TeamSide,
+    teamName: UiText,
+    names: List<String>,
+    playersPerSide: Int,
+    isOpen: Boolean,
+    errors: List<PlayerNameError?>
+): SquadUi {
+    val squad = List(playersPerSide) { index -> names.getOrElse(index) { "" } }
+    val named = squad.count { TeamNameRules.normalize(it).isNotEmpty() }
+    return SquadUi(
+        side = side,
+        teamName = teamName,
+        summary = UiText.StringResource(
+            R.string.setup_squad_summary,
+            persistentListOf(
+                playersLabel(playersPerSide),
+                UiText.PluralResource(R.plurals.setup_squad_named, named, persistentListOf(named))
+            )
+        ),
+        isOpen = isOpen,
+        players = squad.mapIndexed { index, name ->
+            PlayerFieldUi(
+                index = index,
+                name = name,
+                placeholder = UiText.StringResource(
+                    R.string.setup_player_placeholder,
+                    persistentListOf(index + 1)
+                ),
+                error = errors.getOrNull(index)?.toUiText()
+            )
+        }.toImmutableList()
     )
 }
 
@@ -128,7 +204,7 @@ internal fun playersUi(playersPerSide: Int): PlayersUi = PlayersUi(
 
 internal fun AppError.toMessage(): UiText = when (this) {
     AppError.InvalidInput -> UiText.StringResource(R.string.setup_error_invalid_form)
-    AppError.Storage -> UiText.StringResource(R.string.setup_error_save_failed)
+    AppError.Storage, AppError.NotFound -> UiText.StringResource(R.string.setup_error_save_failed)
 }
 
 /**
@@ -201,6 +277,16 @@ private fun TeamNameError.toUiText(): UiText = when (this) {
     )
 
     TeamNameError.SAME_AS_OTHER_TEAM -> UiText.StringResource(R.string.setup_error_team_names_same)
+}
+
+private fun PlayerNameError.toUiText(): UiText = when (this) {
+    PlayerNameError.DUPLICATE -> UiText.StringResource(R.string.setup_error_player_duplicate)
+
+    PlayerNameError.TOO_LONG -> UiText.PluralResource(
+        R.plurals.setup_error_player_too_long,
+        quantity = CricketConstants.MAX_PLAYER_NAME_LENGTH,
+        args = persistentListOf(CricketConstants.MAX_PLAYER_NAME_LENGTH)
+    )
 }
 
 private fun Match.teamsText(): UiText = UiText.StringResource(

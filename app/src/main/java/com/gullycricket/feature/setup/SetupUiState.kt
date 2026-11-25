@@ -23,6 +23,9 @@ data class SetupUiState(
     ),
     val overs: OversUi = OversUi(),
     val players: PlayersUi = PlayersUi(),
+    /** Optional player names, used for the batter and bowler details on the scorepad. */
+    val teamOneSquad: SquadUi = emptySquad(TeamSide.TEAM_ONE),
+    val teamTwoSquad: SquadUi = emptySquad(TeamSide.TEAM_TWO),
     val toss: TossUi = TossUi(),
     val battingFirst: TeamSide = TeamSide.TEAM_ONE,
     val start: StartUi = StartUi(),
@@ -73,6 +76,28 @@ data class PlayersUi(
     ),
     val canDecrease: Boolean = true,
     val canIncrease: Boolean = true
+)
+
+@Immutable
+data class SquadUi(
+    val side: TeamSide,
+    /** The typed team name, or "Team 1" while it is empty. */
+    val teamName: UiText,
+    /** "6 players · 2 named". */
+    val summary: UiText,
+    val isOpen: Boolean,
+    /** One field per player in use (players per side). */
+    val players: ImmutableList<PlayerFieldUi>
+)
+
+@Immutable
+data class PlayerFieldUi(
+    /** The player's place in the squad: 0 is the first. */
+    val index: Int,
+    val name: String,
+    /** "Player 3", shown while the field is empty and used on the scorepad. */
+    val placeholder: UiText,
+    val error: UiText?
 )
 
 @Immutable

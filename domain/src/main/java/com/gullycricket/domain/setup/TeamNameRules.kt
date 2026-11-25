@@ -1,7 +1,7 @@
 package com.gullycricket.domain.setup
 
 /**
- * How a typed team name is cleaned up and measured.
+ * How a typed team or player name is cleaned up and measured.
  *
  * The app takes names in any language or script: Urdu, Hindi, Punjabi, Tamil, emoji and the rest.
  * That means two things. Spacing is normalised with an explicit list of space characters, because
@@ -24,6 +24,15 @@ object TeamNameRules {
     fun length(name: String): Int = name.codePointCount(0, name.length)
 
     /** True when both names mean the same team, ignoring case and spacing. */
-    fun sameTeam(firstName: String, secondName: String): Boolean =
+    fun sameTeam(firstName: String, secondName: String): Boolean = sameName(firstName, secondName)
+
+    /** True when both names are the same once spacing and case are ignored. */
+    fun sameName(firstName: String, secondName: String): Boolean =
         normalize(firstName).equals(normalize(secondName), ignoreCase = true)
+
+    /** The first [maxLength] characters, counted the same way as [length]. */
+    fun truncate(name: String, maxLength: Int): String {
+        if (length(name) <= maxLength) return name
+        return name.substring(0, name.offsetByCodePoints(0, maxLength))
+    }
 }

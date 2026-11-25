@@ -162,4 +162,65 @@ class MatchSetupValidatorTest {
         assertTrue(validator.validate(matchSettings(playersPerSide = 2)).isValid)
         assertTrue(validator.validate(matchSettings(playersPerSide = 11)).isValid)
     }
+
+    // Squads: player names are optional, but two in one squad must differ.
+
+    @Test
+    fun `squads with no names typed are valid`() {
+        val validation = validator.validate(matchSettings(playersPerSide = 6))
+
+        assertTrue(validation.isValid)
+        assertEquals(List(6) { null }, validation.teamOnePlayerErrors)
+        assertEquals(List(6) { null }, validation.teamTwoPlayerErrors)
+    }
+
+    @Test
+    fun `the same name twice in one squad is rejected, ignoring case and spacing`() {
+        val validation = validator.validate(
+            matchSettings(playersPerSide = 3, teamTwoPlayers = listOf("Sameer", "Ali", " sameer "))
+        )
+
+        assertEquals(
+            listOf(PlayerNameError.DUPLICATE, null, PlayerNameError.DUPLICATE),
+            validation.teamTwoPlayerErrors
+        )
+        assertFalse(validation.playerNamesValid)
+        assertFalse(validation.isValid)
+    }
+
+    @Test
+    fun `the same name in both teams is fine`() {
+        val validation = validator.validate(
+            matchSettings(teamOnePlayers = listOf("Sameer"), teamTwoPlayers = listOf("Sameer"))
+        )
+
+        assertTrue(validation.isValid)
+    }
+
+    @Test
+    fun `blank places never clash with each other`() {
+        val validation = validator.validate(matchSettings(teamOnePlayers = listOf("", " ", "")))
+
+        assertTrue(validation.isValid)
+    }
+
+    @Test
+    fun `a player name over 20 characters is rejected`() {
+        val validation = validator.validate(
+            matchSettings(teamOnePlayers = listOf("A".repeat(20), "B".repeat(21)))
+        )
+
+        assertEquals(listOf(null, PlayerNameError.TOO_LONG), validation.teamOnePlayerErrors.take(2))
+        assertFalse(validation.isValid)
+    }
+
+    @Test
+    fun `names past the players per side are not checked`() {
+        val validation = validator.validate(
+            matchSettings(playersPerSide = 2, teamOnePlayers = listOf("Ali", "Sameer", "Ali"))
+        )
+
+        assertTrue(validation.isValid)
+        assertEquals(2, validation.teamOnePlayerErrors.size)
+    }
 }

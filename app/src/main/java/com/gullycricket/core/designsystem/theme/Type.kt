@@ -85,7 +85,21 @@ data class ExtendedTypography(
     /** Initials in a 48dp team badge. */
     val badge: TextStyle,
     /** Initials in a 32dp team badge. */
-    val badgeSmall: TextStyle
+    val badgeSmall: TextStyle,
+    /** The scorepad's big "68/4". */
+    val score: TextStyle,
+    /** The score on small phones and with large text. */
+    val scoreCompact: TextStyle,
+    /** "4.2" beside the score. */
+    val oversValue: TextStyle,
+    /** CRR, required rate and extras under the score. */
+    val statValue: TextStyle,
+    /** The number on a keypad key. */
+    val keyNumber: TextStyle,
+    /** The word under a key's number ("SINGLE", "FOUR!"). */
+    val keyCaption: TextStyle,
+    /** "WICKET" on its key. */
+    val wicketKey: TextStyle
 )
 
 internal val AppExtendedTypography = ExtendedTypography(
@@ -94,5 +108,12 @@ internal val AppExtendedTypography = ExtendedTypography(
     numberChip = style(JetBrainsMono, FontWeight.Bold, 15f, 18f),
     cta = style(SpaceGrotesk, FontWeight.Bold, 20f, 24f, 1f),
     badge = style(SpaceGrotesk, FontWeight.Bold, 20f, 24f),
-    badgeSmall = style(SpaceGrotesk, FontWeight.Bold, 12f, 14f)
+    badgeSmall = style(SpaceGrotesk, FontWeight.Bold, 12f, 14f),
+    score = style(JetBrainsMono, FontWeight.Bold, 50f, 52f, -1.5f),
+    scoreCompact = style(JetBrainsMono, FontWeight.Bold, 40f, 44f, -1.2f),
+    oversValue = style(JetBrainsMono, FontWeight.Bold, 16f, 20f),
+    statValue = style(JetBrainsMono, FontWeight.Bold, 18f, 22f),
+    keyNumber = style(JetBrainsMono, FontWeight.Bold, 26f, 28f),
+    keyCaption = style(SpaceGrotesk, FontWeight.Bold, 10f, 12f, 1f),
+    wicketKey = style(SpaceGrotesk, FontWeight.Bold, 21f, 22f, -0.3f)
 )

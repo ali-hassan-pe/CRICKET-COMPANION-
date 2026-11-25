@@ -5,8 +5,9 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.gullycricket.feature.scorepad.ScorepadPlaceholderScreen
+import com.gullycricket.feature.scorepad.ScorepadRoute as ScorepadScreenRoute
 import com.gullycricket.feature.setup.SetupRoute
+import com.gullycricket.feature.summary.SummaryPlaceholderScreen
 
 @Composable
 fun CricketCompanionNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
@@ -17,11 +18,32 @@ fun CricketCompanionNavHost(navController: NavHostController, modifier: Modifier
     ) {
         composable<SetupRoute> {
             SetupRoute(
-                onNavigateToScorepad = { matchId -> navController.navigate(ScorepadRoute(matchId)) }
+                onNavigateToScorepad = { matchId ->
+                    navController.navigate(ScorepadRoute(matchId)) { launchSingleTop = true }
+                }
             )
         }
         composable<ScorepadRoute> {
-            ScorepadPlaceholderScreen()
+            ScorepadScreenRoute(
+                // The finished scorepad leaves the back stack: back from the Summary is Setup.
+                onNavigateToSummary = { matchId ->
+                    navController.navigate(SummaryRoute(matchId)) {
+                        popUpTo<SetupRoute>()
+                        launchSingleTop = true
+                    }
+                },
+                onNavigateToSetup = { navController.backToSetup() }
+            )
         }
+        composable<SummaryRoute> {
+            SummaryPlaceholderScreen()
+        }
+    }
+}
+
+/** Back to the setup screen, which is always at the bottom of the back stack. */
+private fun NavHostController.backToSetup() {
+    if (!popBackStack<SetupRoute>(inclusive = false)) {
+        navigate(SetupRoute)
     }
 }

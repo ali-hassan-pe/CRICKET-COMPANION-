@@ -69,7 +69,12 @@ data class NeonColors(
     val placeholder: Color,
     val cardBorder: Color,
     val fieldBorder: Color,
-    val raised: Color
+    val raised: Color,
+    /** Scorepad keys and ball chips. */
+    val key: Color,
+    val keyBorder: Color,
+    /** Text on the amber "6" key and other bright fills. */
+    val amberDeep: Color
 )
 
 /** The design's gradients. */
@@ -79,7 +84,15 @@ data class NeonBrushes(
     val primaryAction: Brush,
     val limeToCyan: Brush,
     val cyanToBlue: Brush,
-    val resumeCard: Brush
+    val resumeCard: Brush,
+    /** The scorepad's keys: 4 (lime), 6 (amber), Wicket (crimson). */
+    val four: Brush,
+    val six: Brush,
+    val wicket: Brush,
+    /** The scoreboard card, fading into the page. */
+    val scoreCard: Brush,
+    /** The glowing bar down the scoreboard's leading edge. */
+    val scoreAccent: Brush
 )
 
 /** How one team is drawn everywhere: Team 1 is neon green, Team 2 sky cyan. */
@@ -107,7 +120,10 @@ private val AppNeonTheme = NeonTheme(
         placeholder = TextPlaceholder,
         cardBorder = PitchContainerHigh,
         fieldBorder = PitchContainerHighest,
-        raised = PitchElevated
+        raised = PitchElevated,
+        key = PitchKey,
+        keyBorder = PitchKeyBorder,
+        amberDeep = BoundaryAmberDeep
     ),
     brushes = NeonBrushes(
         brandTile = Brush.linearGradient(listOf(NeonLime, NeonLimeDeep)),
@@ -116,7 +132,12 @@ private val AppNeonTheme = NeonTheme(
         cyanToBlue = Brush.horizontalGradient(listOf(SkyCyan, LineBlue)),
         resumeCard = Brush.horizontalGradient(
             listOf(PitchContainer, PitchContainerLow, PitchContainer)
-        )
+        ),
+        four = Brush.verticalGradient(listOf(NeonLime, NeonLimeDeep)),
+        six = Brush.verticalGradient(listOf(BoundaryAmber, BoundaryAmberDeep)),
+        wicket = Brush.horizontalGradient(listOf(WicketCrimson, WicketCrimsonDeep)),
+        scoreCard = Brush.verticalGradient(listOf(PitchSurface, PitchNight)),
+        scoreAccent = Brush.verticalGradient(listOf(NeonLime, SkyCyan, NeonLime))
     ),
     teamOne = TeamColors(
         accent = NeonLime,

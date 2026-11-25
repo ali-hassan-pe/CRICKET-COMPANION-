@@ -27,49 +27,8 @@ APK="${APK:-app/build/outputs/apk/benchmark/app-benchmark.apk}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-shell() { "$ADB" shell "$@" | tr -d '\r'; }
-
-# Writes the screen's accessibility tree (test tags appear as resource ids) to $WORK/ui.xml.
-dump_ui() {
-  shell uiautomator dump /sdcard/setup_ui.xml >/dev/null
-  "$ADB" pull /sdcard/setup_ui.xml "$WORK/ui.xml" >/dev/null
-}
-
-# Prints "x y" for the centre of the node with this test tag, or nothing if it is off screen.
-centre_of() {
-  python3 - "$WORK/ui.xml" "$1" <<'EOF'
-import re, sys
-xml = open(sys.argv[1], encoding="utf-8").read()
-for node in re.finditer(r'<node [^>]*>', xml):
-    attrs = node.group(0)
-    if f'resource-id="{sys.argv[2]}"' in attrs:
-        x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', attrs).groups())
-        print((x1 + x2) // 2, (y1 + y2) // 2)
-        break
-EOF
-}
-
-screen_size() { shell wm size | awk -F': ' '/size/ {print $2}' | tail -1; }
-
-# Scrolls the form down (or up) until the tagged node is on screen, then prints its centre.
-find_tag() {
-  local tag="$1" direction="${2:-down}" tries=0
-  local size width height; size="$(screen_size)"; width="${size%x*}"; height="${size#*x}"
-  while (( tries < 8 )); do
-    dump_ui
-    local at; at="$(centre_of "$tag")"
-    if [[ -n "$at" ]]; then echo "$at"; return; fi
-    if [[ "$direction" == down ]]; then
-      shell input swipe $((width / 2)) $((height * 7 / 10)) $((width / 2)) $((height * 4 / 10)) 300
-    else
-      shell input swipe $((width / 2)) $((height * 4 / 10)) $((width / 2)) $((height * 7 / 10)) 300
-    fi
-    tries=$((tries + 1))
-  done
-  echo "Could not find $tag on screen" >&2; exit 1
-}
-
-tap_tag() { local at; at="$(find_tag "$1" "${2:-down}")"; shell input tap $at; }
+# shellcheck source=ui_helpers.sh
+source "$(dirname "$0")/ui_helpers.sh"
 
 echo "Device: $(shell getprop ro.product.model), Android $(shell getprop ro.build.version.release), screen $(screen_size)"
 echo

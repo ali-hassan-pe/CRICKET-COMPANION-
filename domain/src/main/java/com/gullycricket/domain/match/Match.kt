@@ -1,4 +1,13 @@
 package com.gullycricket.domain.match
 
-/** A match that has been created and saved. */
-data class Match(val id: MatchId, val settings: MatchSettings)
+import com.gullycricket.domain.scoring.MatchEvent
+
+/**
+ * A match that has been created and saved: the setup choices and everything the umpire has
+ * recorded since, in order. The score is never stored; it is worked out from [events].
+ */
+data class Match(
+    val id: MatchId,
+    val settings: MatchSettings,
+    val events: List<MatchEvent> = emptyList()
+)

@@ -5,6 +5,7 @@ import androidx.compose.ui.unit.dp
 /** Every size the UI uses (guidelines §5), on the design's 2dp/4dp grid. */
 object Dimensions {
     // Spacing.
+    val SpacingNone = 0.dp
     val SpacingHairline = 2.dp
     val SpacingXxSmall = 4.dp
     val SpacingXSmall = 6.dp
@@ -61,6 +62,30 @@ object Dimensions {
     val GlowBlobOffset = 32.dp
     val ProgressSize = 22.dp
     val ProgressStroke = 2.5.dp
+
+    // Scorepad (Screen 2).
+
+    /** Keys are at least 72dp tall (SCO-03); the design draws them at 74dp. */
+    val KeyMinHeight = 72.dp
+    val KeyHeight = 74.dp
+    val KeyGap = 10.dp
+    val PickButtonMinHeight = 56.dp
+    val BallChipSize = 40.dp
+
+    /** The dashed outline of a ball still to come in the over. */
+    val DashLength = 4.dp
+    val DashGap = 3.dp
+    val WicketIconTile = 40.dp
+    val AtCreaseDotSize = 10.dp
+    val ChaseBorder = 2.dp
+    val ScoreAccentWidth = 6.dp
+
+    /** The keypad plus room for the score: below this height the whole screen scrolls. */
+    val ScorepadSplitMinHeight = 560.dp
+
+    /** From this width, in landscape, the score sits beside the keypad. */
+    val ScorepadTwoPaneMinWidth = 600.dp
+    val ScorepadPaneMaxWidth = 520.dp
 
     // Icons.
     val IconXSmall = 15.dp

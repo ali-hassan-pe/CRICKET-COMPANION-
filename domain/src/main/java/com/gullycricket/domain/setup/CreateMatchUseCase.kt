@@ -10,8 +10,8 @@ import com.gullycricket.domain.match.MatchSettings
 import javax.inject.Inject
 
 /**
- * Creates a new match (SET-07): checks the settings, tidies the team names, and saves the match
- * as the unfinished match, replacing any older one (SET-08). Returns the new match id.
+ * Creates a new match (SET-07): checks the settings, tidies the team and player names, and saves
+ * the match as the unfinished match, replacing any older one (SET-08). Returns the new match id.
  */
 class CreateMatchUseCase @Inject constructor(
     private val validator: MatchSetupValidator,
@@ -21,7 +21,9 @@ class CreateMatchUseCase @Inject constructor(
     suspend operator fun invoke(settings: MatchSettings): DataResult<MatchId> {
         val cleanedSettings = settings.copy(
             teamOneName = TeamNameRules.normalize(settings.teamOneName),
-            teamTwoName = TeamNameRules.normalize(settings.teamTwoName)
+            teamTwoName = TeamNameRules.normalize(settings.teamTwoName),
+            teamOnePlayers = squad(settings.teamOnePlayers, settings.playersPerSide),
+            teamTwoPlayers = squad(settings.teamTwoPlayers, settings.playersPerSide)
         )
         if (!validator.validate(cleanedSettings).isValid) {
             return DataResult.Error(AppError.InvalidInput)
@@ -33,4 +35,10 @@ class CreateMatchUseCase @Inject constructor(
             is DataResult.Error -> saved
         }
     }
+
+    /** Exactly one tidied name per player; places nobody named stay blank. */
+    private fun squad(names: List<String>, playersPerSide: Int): List<String> =
+        List(playersPerSide.coerceAtLeast(0)) { index ->
+            TeamNameRules.normalize(names.getOrElse(index) { "" })
+        }
 }

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.LayoutDirection
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -39,6 +40,7 @@ import com.gullycricket.core.designsystem.theme.Dimensions
 import com.gullycricket.core.navigation.AppTab
 import com.gullycricket.core.ui.UiText
 import com.gullycricket.domain.match.TeamSide
+import com.gullycricket.domain.setup.PlayerNameError
 import com.gullycricket.domain.setup.TeamNameError
 import com.gullycricket.domain.setup.TossDecision
 import com.gullycricket.feature.setup.SetupTestTags.battingFirst
@@ -427,6 +429,61 @@ class SetupScreenTest : BaseComposeTest() {
         val field = node(teamField(TeamSide.TEAM_ONE)).fetchSemanticsNode()
 
         assertTrue(badge.boundsInRoot.left > field.boundsInRoot.right)
+    }
+
+    // Squads: optional player names
+
+    private fun openSquad(names: List<String>, errors: List<PlayerNameError?> = emptyList()) =
+        filledState().copy(
+            teamOneSquad = squadUi(
+                side = TeamSide.TEAM_ONE,
+                teamName = UiText.Dynamic(TEAM_ONE),
+                names = names,
+                playersPerSide = 6,
+                isOpen = true,
+                errors = errors
+            )
+        )
+
+    @Test
+    fun aClosedSquadShowsNoFields_andItsToggleSendsTheAction() {
+        showScreen(filledState())
+
+        node(SetupTestTags.playerField(TeamSide.TEAM_ONE, 0)).assertDoesNotExist()
+        node(SetupTestTags.squadToggle(TeamSide.TEAM_ONE))
+            .performScrollTo()
+            .assertHeightIsAtLeast(Dimensions.MinTouchTarget)
+            .performClick()
+
+        assertEquals(SetupAction.SquadToggled(TeamSide.TEAM_ONE), actions.last())
+    }
+
+    @Test
+    fun anOpenSquadHasAFieldPerPlayer_andTypingSendsTheName() {
+        showScreen(openSquad(names = emptyList()))
+
+        (0 until 6).forEach { index ->
+            node(SetupTestTags.playerField(TeamSide.TEAM_ONE, index))
+                .performScrollTo()
+                .assertIsDisplayed()
+        }
+        node(SetupTestTags.playerField(TeamSide.TEAM_ONE, 2)).performTextInput("Ali")
+
+        assertEquals(SetupAction.PlayerNameChanged(TeamSide.TEAM_ONE, 2, "Ali"), actions.last())
+    }
+
+    @Test
+    fun aRepeatedPlayerNameShowsItsErrorUnderBothFields() {
+        showScreen(
+            openSquad(
+                names = listOf("Ali", "", "ali"),
+                errors = listOf(PlayerNameError.DUPLICATE, null, PlayerNameError.DUPLICATE)
+            )
+        )
+
+        node(SetupTestTags.playerError(TeamSide.TEAM_ONE, 0)).performScrollTo().assertIsDisplayed()
+        node(SetupTestTags.playerError(TeamSide.TEAM_ONE, 2)).performScrollTo().assertIsDisplayed()
+        node(SetupTestTags.playerError(TeamSide.TEAM_ONE, 1)).assertDoesNotExist()
     }
 
     private companion object {

@@ -6,7 +6,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -14,6 +13,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.gullycricket.R
+import com.gullycricket.core.designsystem.components.NeonConfirmDialog
 import com.gullycricket.core.designsystem.theme.CricketCompanionTheme
 import com.gullycricket.core.designsystem.theme.ThemePreviews
 import com.gullycricket.core.ui.UiText
@@ -35,7 +35,7 @@ fun SetupDialogs(dialog: SetupDialogUi?, onAction: (SetupAction) -> Unit) {
             onDismiss = { onAction(SetupAction.DialogDismissed) }
         )
 
-        SetupDialogUi.ConfirmReplaceMatch -> ConfirmDialog(
+        SetupDialogUi.ConfirmReplaceMatch -> NeonConfirmDialog(
             title = stringResource(R.string.setup_replace_title),
             message = stringResource(R.string.setup_replace_message),
             confirmLabel = stringResource(R.string.setup_replace_confirm),
@@ -46,7 +46,7 @@ fun SetupDialogs(dialog: SetupDialogUi?, onAction: (SetupAction) -> Unit) {
             confirmTag = SetupTestTags.REPLACE_CONFIRM
         )
 
-        is SetupDialogUi.ConfirmDiscardMatch -> ConfirmDialog(
+        is SetupDialogUi.ConfirmDiscardMatch -> NeonConfirmDialog(
             title = stringResource(R.string.setup_discard_title),
             message = stringResource(R.string.setup_discard_message, dialog.teams.asString()),
             confirmLabel = stringResource(R.string.setup_discard_confirm),
@@ -97,38 +97,6 @@ private fun TossResultDialog(
                 modifier = Modifier.testTag(SetupTestTags.TOSS_BOWL)
             ) {
                 Text(text = stringResource(R.string.setup_toss_bowl))
-            }
-        },
-        containerColor = CricketCompanionTheme.colors.raised,
-        titleContentColor = CricketCompanionTheme.colors.textGlare,
-        textContentColor = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-}
-
-@Composable
-private fun ConfirmDialog(
-    title: String,
-    message: String,
-    confirmLabel: String,
-    dismissLabel: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-    dialogTag: String,
-    confirmTag: String
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        modifier = Modifier.testTag(dialogTag),
-        title = { Text(text = title) },
-        text = { Text(text = message) },
-        confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.testTag(confirmTag)) {
-                Text(text = confirmLabel, color = MaterialTheme.colorScheme.error)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = dismissLabel)
             }
         },
         containerColor = CricketCompanionTheme.colors.raised,

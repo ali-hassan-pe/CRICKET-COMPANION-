@@ -151,4 +151,50 @@ class SetupUiStateMapperTest {
 
         assertEquals(null, mapped.dialog)
     }
+
+    // Squads
+
+    @Test
+    fun `a squad has one field per player, each with its own placeholder`() {
+        val squad = squadUi(
+            side = TeamSide.TEAM_ONE,
+            teamName = UiText.Dynamic("Gully Kings"),
+            names = listOf("Sameer", "", " ", "Ali", "Extra"),
+            playersPerSide = 4,
+            isOpen = true,
+            errors = emptyList()
+        )
+
+        assertEquals(4, squad.players.size)
+        assertEquals(listOf(0, 1, 2, 3), squad.players.map { it.index })
+        assertEquals(
+            UiText.StringResource(R.string.setup_player_placeholder, persistentListOf(3)),
+            squad.players[2].placeholder
+        )
+        assertEquals(
+            UiText.StringResource(
+                R.string.setup_squad_summary,
+                persistentListOf(
+                    UiText.PluralResource(R.plurals.setup_players_count, 4, persistentListOf(4)),
+                    UiText.PluralResource(R.plurals.setup_squad_named, 2, persistentListOf(2))
+                )
+            ),
+            squad.summary
+        )
+    }
+
+    @Test
+    fun `a squad pads missing names with empty fields`() {
+        val squad = squadUi(
+            side = TeamSide.TEAM_TWO,
+            teamName = UiText.Dynamic("Street Tigers"),
+            names = emptyList(),
+            playersPerSide = 3,
+            isOpen = false,
+            errors = emptyList()
+        )
+
+        assertEquals(listOf("", "", ""), squad.players.map { it.name })
+        assertTrue(squad.players.all { it.error == null })
+    }
 }

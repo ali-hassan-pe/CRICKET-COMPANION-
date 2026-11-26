@@ -15,6 +15,7 @@ import com.gullycricket.domain.common.CricketConstants.MIN_PLAYERS_PER_SIDE
 import com.gullycricket.domain.common.DataResult
 import com.gullycricket.domain.match.DiscardActiveMatchUseCase
 import com.gullycricket.domain.match.Match
+import com.gullycricket.domain.match.MatchId
 import com.gullycricket.domain.match.ObserveActiveMatchUseCase
 import com.gullycricket.domain.match.TeamSide
 import com.gullycricket.domain.setup.CreateMatchUseCase
@@ -23,6 +24,7 @@ import com.gullycricket.domain.setup.MatchSetupValidator
 import com.gullycricket.domain.setup.TeamNameRules
 import com.gullycricket.domain.setup.TossCoinUseCase
 import com.gullycricket.domain.setup.TossDecision
+import com.gullycricket.domain.summary.FindLatestFinishedMatchUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
@@ -45,6 +47,7 @@ class SetupViewModel @Inject constructor(
     private val tossCoin: TossCoinUseCase,
     private val decideBattingFirst: DecideBattingFirstUseCase,
     private val discardActiveMatch: DiscardActiveMatchUseCase,
+    private val findLatestFinishedMatch: FindLatestFinishedMatchUseCase,
     observeActiveMatch: ObserveActiveMatchUseCase
 ) : ViewModel() {
 
@@ -219,7 +222,10 @@ class SetupViewModel @Inject constructor(
         }
     }
 
-    /** The Live tab resumes the unfinished match; the other screens are not built yet. */
+    /**
+     * The Live tab resumes the unfinished match and the Summary tab opens the latest result.
+     * History is not built yet.
+     */
     private fun onTabSelected(tab: AppTab) {
         when (tab) {
             AppTab.SETUP -> Unit
@@ -230,11 +236,30 @@ class SetupViewModel @Inject constructor(
                 showSnackbar(R.string.tab_live_no_match)
             }
 
-            AppTab.SUMMARY -> showSnackbar(R.string.tab_summary_coming_soon)
+            AppTab.SUMMARY -> openLatestSummary()
 
             AppTab.HISTORY -> showSnackbar(R.string.tab_history_coming_soon)
         }
     }
+
+    private fun openLatestSummary() {
+        viewModelScope.launch {
+            val effect = when (val latest = findLatestFinishedMatch()) {
+                is DataResult.Success -> latestSummaryEffect(latest.data)
+                is DataResult.Error -> snackbarEffect(R.string.tab_summary_failed)
+            }
+            effectChannel.send(effect)
+        }
+    }
+
+    private fun latestSummaryEffect(id: MatchId?): SetupEffect = if (id == null) {
+        snackbarEffect(R.string.tab_summary_none)
+    } else {
+        SetupEffect.NavigateToSummary(id.value)
+    }
+
+    private fun snackbarEffect(@StringRes message: Int): SetupEffect =
+        SetupEffect.ShowSnackbar(UiText.StringResource(message))
 
     private fun showSnackbar(@StringRes message: Int) {
         viewModelScope.launch {

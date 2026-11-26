@@ -20,7 +20,7 @@ import com.gullycricket.R
 import com.gullycricket.domain.match.TeamSide
 import com.gullycricket.domain.scoring.Dismissal
 import com.gullycricket.feature.setup.SetupTestTags
-import com.gullycricket.feature.summary.SUMMARY_PLACEHOLDER_TAG
+import com.gullycricket.feature.summary.SummaryTestTags
 import com.gullycricket.testing.FakeActiveMatchRepository
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -114,7 +114,7 @@ class ScorepadIntegrationTest {
         node(ScorepadTestTags.runs(6)).performClick()
         node(ScorepadTestTags.runs(1)).performClick()
 
-        node(SUMMARY_PLACEHOLDER_TAG).assertIsDisplayed()
+        node(SummaryTestTags.HEADLINE).assertIsDisplayed()
         pressBack()
         node(SetupTestTags.SCREEN).assertIsDisplayed()
         node(ScorepadTestTags.SCREEN).assertDoesNotExist()

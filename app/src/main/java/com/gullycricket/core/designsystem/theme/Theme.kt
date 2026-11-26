@@ -92,7 +92,17 @@ data class NeonBrushes(
     /** The scoreboard card, fading into the page. */
     val scoreCard: Brush,
     /** The glowing bar down the scoreboard's leading edge. */
-    val scoreAccent: Brush
+    val scoreAccent: Brush,
+    /** The Summary's result card: a midnight panel fading into the page. */
+    val resultCard: Brush,
+    /** The stripe along the top of the winning innings' card. */
+    val winnerStripe: Brush,
+    /** The stripe along the top of the other innings' card. */
+    val neutralStripe: Brush,
+    /** The player of the match's star tile. */
+    val spotlight: Brush,
+    /** The player of the match's card. */
+    val spotlightCard: Brush
 )
 
 /** How one team is drawn everywhere: Team 1 is neon green, Team 2 sky cyan. */
@@ -137,7 +147,14 @@ private val AppNeonTheme = NeonTheme(
         six = Brush.verticalGradient(listOf(BoundaryAmber, BoundaryAmberDeep)),
         wicket = Brush.horizontalGradient(listOf(WicketCrimson, WicketCrimsonDeep)),
         scoreCard = Brush.verticalGradient(listOf(PitchSurface, PitchNight)),
-        scoreAccent = Brush.verticalGradient(listOf(NeonLime, SkyCyan, NeonLime))
+        scoreAccent = Brush.verticalGradient(listOf(NeonLime, SkyCyan, NeonLime)),
+        resultCard = Brush.linearGradient(listOf(PitchContainerLow, PitchSurface, PitchNight)),
+        winnerStripe = Brush.horizontalGradient(listOf(NeonLime, SkyCyan, NeonLime)),
+        neutralStripe = Brush.horizontalGradient(
+            listOf(PitchContainerHighest, TextDim, PitchContainerHighest)
+        ),
+        spotlight = Brush.linearGradient(listOf(NeonLime, SkyCyan)),
+        spotlightCard = Brush.horizontalGradient(listOf(PitchSurface, PitchContainerLow))
     ),
     teamOne = TeamColors(
         accent = NeonLime,

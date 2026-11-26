@@ -71,4 +71,11 @@ object NeonAlpha {
     const val BLOB = 0.1f
     const val WICKET_TILE = 0.25f
     const val BUTTON_EDGE = 0.4f
+
+    /** The faint trophy behind the result. */
+    const val WATERMARK = 0.08f
+
+    /** The tint behind the batter who hit the winning runs. */
+    const val HIGHLIGHT = 0.1f
+    const val BORDER_SOFT = 0.2f
 }

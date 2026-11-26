@@ -7,7 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.gullycricket.feature.scorepad.ScorepadRoute as ScorepadScreenRoute
 import com.gullycricket.feature.setup.SetupRoute
-import com.gullycricket.feature.summary.SummaryPlaceholderScreen
+import com.gullycricket.feature.summary.SummaryRoute as SummaryScreenRoute
 
 @Composable
 fun CricketCompanionNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
@@ -20,6 +20,9 @@ fun CricketCompanionNavHost(navController: NavHostController, modifier: Modifier
             SetupRoute(
                 onNavigateToScorepad = { matchId ->
                     navController.navigate(ScorepadRoute(matchId)) { launchSingleTop = true }
+                },
+                onNavigateToSummary = { matchId ->
+                    navController.navigate(SummaryRoute(matchId)) { launchSingleTop = true }
                 }
             )
         }
@@ -36,7 +39,17 @@ fun CricketCompanionNavHost(navController: NavHostController, modifier: Modifier
             )
         }
         composable<SummaryRoute> {
-            SummaryPlaceholderScreen()
+            SummaryScreenRoute(
+                // SUM-08: back, "New match" and "Back to setup" all return to Setup.
+                onNavigateToSetup = { navController.backToSetup() },
+                // Undo from the final result reopens the match; the Summary leaves the stack.
+                onNavigateToScorepad = { matchId ->
+                    navController.navigate(ScorepadRoute(matchId)) {
+                        popUpTo<SetupRoute>()
+                        launchSingleTop = true
+                    }
+                }
+            )
         }
     }
 }

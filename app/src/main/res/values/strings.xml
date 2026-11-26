@@ -12,7 +12,9 @@
     <string name="tab_summary">Summary</string>
     <string name="tab_history">History</string>
     <string name="tab_live_no_match">No match in progress yet. Start one below.</string>
-    <string name="tab_summary_coming_soon">Match summaries are coming soon.</string>
+    <string name="tab_summary_none">No finished matches yet. Finish one to see its summary.</string>
+    <string name="tab_summary_failed">Couldn\'t open the last summary. Try again.</string>
+    <string name="tab_live_none">No match in progress.</string>
     <string name="tab_history_coming_soon">Match history is coming soon.</string>
 
     <!-- Screen 1: Match Setup -->
@@ -311,7 +313,189 @@
     <string name="scorepad_save_failed">Couldn\'t save that. The score hasn\'t changed.</string>
     <string name="scorepad_quit_failed">Couldn\'t quit the match. Try again.</string>
 
-    <!-- Stand-in for the Scorecard Summary until Screen 3 is built -->
-    <string name="summary_placeholder_title">Match over</string>
-    <string name="summary_placeholder_message">The scorecard summary is coming soon.</string>
+    <!-- Screen 3: Scorecard Summary -->
+    <string name="summary_title">Match Summary</string>
+    <string name="summary_loading">Getting the result…</string>
+    <string name="summary_error_not_saved">The result wasn\'t saved. Your match is safe.</string>
+    <string name="summary_error_not_found">This match isn\'t saved on this phone.</string>
+    <string name="summary_try_again">Try again</string>
+    <string name="summary_back_to_setup">Back to setup</string>
+
+    <!-- SUM-02 and SUM-05: the result -->
+    <string name="summary_result_kicker">Match result</string>
+    <string name="summary_saved">Saved</string>
+    <string name="summary_saved_description">Saved on this phone</string>
+    <plurals name="summary_won_by_wickets">
+        <item quantity="one">%1$s won by %2$d wicket</item>
+        <item quantity="other">%1$s won by %2$d wickets</item>
+    </plurals>
+    <plurals name="summary_won_by_runs">
+        <item quantity="one">%1$s won by %2$d run</item>
+        <item quantity="other">%1$s won by %2$d runs</item>
+    </plurals>
+    <string name="summary_tied">Match tied</string>
+
+    <!-- Finish details -->
+    <plurals name="summary_balls_to_spare">
+        <item quantity="one">With %d ball to spare</item>
+        <item quantity="other">With %d balls to spare</item>
+    </plurals>
+    <string name="summary_won_last_ball">Off the very last ball</string>
+    <string name="summary_defended">%1$s defended %2$d</string>
+    <string name="summary_scores_level">Scores level on %1$d</string>
+    <string name="summary_ended_early">Ended early by the umpire</string>
+    <string name="summary_needed">Needed %1$s off %2$s</string>
+    <plurals name="summary_runs">
+        <item quantity="one">%d run</item>
+        <item quantity="other">%d runs</item>
+    </plurals>
+    <plurals name="summary_last_balls">
+        <item quantity="one">the last ball</item>
+        <item quantity="other">the last %d balls</item>
+    </plurals>
+
+    <!-- SUM-03: match format, and when it finished -->
+    <!-- "5 OV / SIDE" is the design's shorthand; TalkBack reads summary_format_spoken. -->
+    <string name="summary_format_overs" tools:ignore="PluralsCandidate">%1$d ov / side</string>
+    <plurals name="summary_format_players">
+        <item quantity="one">%1$d player (all out at %2$d)</item>
+        <item quantity="other">%1$d players (all out at %2$d)</item>
+    </plurals>
+    <string name="summary_format_spoken">%1$s per side, %2$s per team</string>
+    <plurals name="summary_overs">
+        <item quantity="one">%d over</item>
+        <item quantity="other">%d overs</item>
+    </plurals>
+    <plurals name="summary_players">
+        <item quantity="one">%d player</item>
+        <item quantity="other">%d players</item>
+    </plurals>
+    <string name="summary_finished">Finished</string>
+    <string name="summary_finished_spoken">Finished %1$s</string>
+
+    <!-- SUM-04: both innings -->
+    <string name="summary_innings_first">1st innings</string>
+    <string name="summary_innings_second">2nd innings</string>
+    <string name="summary_winner">Winner</string>
+    <string name="summary_runner_up">Runner-up</string>
+    <string name="summary_batted_first">Batted first</string>
+    <string name="summary_chased">Chased</string>
+    <string name="summary_set_target">Set a target of %1$d</string>
+    <string name="summary_chase_detail">Target %1$d · Required rate %2$s</string>
+    <string name="summary_overs_of">%1$s / %2$s ov</string>
+    <string name="summary_run_rate">(RR %1$s)</string>
+    <string name="summary_score_separator">/</string>
+    <string name="summary_extras">Extras: %1$d</string>
+    <string name="summary_extras_detail">(%1$d wd, %2$d nb, %3$d b)</string>
+    <string name="summary_end_overs">Overs done</string>
+    <string name="summary_end_all_out">All out</string>
+    <string name="summary_end_target">Target reached</string>
+    <string name="summary_end_umpire">Ended early</string>
+    <string name="summary_extras_spoken">%1$s: %2$s, %3$s, %4$s. %5$s</string>
+    <plurals name="summary_extras_count">
+        <item quantity="one">%d extra</item>
+        <item quantity="other">%d extras</item>
+    </plurals>
+    <plurals name="summary_wides">
+        <item quantity="one">%d wide</item>
+        <item quantity="other">%d wides</item>
+    </plurals>
+    <plurals name="summary_no_balls">
+        <item quantity="one">%d no ball</item>
+        <item quantity="other">%d no balls</item>
+    </plurals>
+    <plurals name="summary_byes">
+        <item quantity="one">%d bye</item>
+        <item quantity="other">%d byes</item>
+    </plurals>
+    <string name="summary_innings_spoken">%1$s, %2$s: %3$s for %4$s in %5$s overs</string>
+    <string name="summary_innings_spoken_status">%1$s. %2$s</string>
+    <plurals name="summary_wickets">
+        <item quantity="one">%d wicket</item>
+        <item quantity="other">%d wickets</item>
+    </plurals>
+
+    <!-- Batting and bowling cards -->
+    <string name="summary_batting">Batting</string>
+    <string name="summary_bowling">Bowling</string>
+    <string name="summary_batter">Batter</string>
+    <string name="summary_runs_balls">R (B)</string>
+    <string name="summary_fours_sixes">4s/6s</string>
+    <string name="summary_strike_rate">SR</string>
+    <string name="summary_balls_faced">(%1$d)</string>
+    <string name="summary_boundaries">%1$d/%2$d</string>
+    <string name="summary_one_decimal">%1$d.%2$d</string>
+    <string name="summary_two_decimals">%1$d.%2$02d</string>
+    <string name="summary_overs_value">%1$d.%2$d</string>
+    <string name="summary_no_rate">–</string>
+    <string name="summary_not_out">not out</string>
+    <string name="summary_out_bowled">b %1$s</string>
+    <string name="summary_out_caught">caught b %1$s</string>
+    <string name="summary_out_lbw">lbw b %1$s</string>
+    <string name="summary_out_stumped">stumped b %1$s</string>
+    <string name="summary_out_hit_wicket">hit wicket b %1$s</string>
+    <string name="summary_out_run_out">run out</string>
+    <string name="summary_out_unknown">out</string>
+    <string name="summary_winning_four">Winning four</string>
+    <string name="summary_winning_six">Winning six</string>
+    <string name="summary_winning_runs">Winning runs</string>
+    <string name="summary_batter_spoken">%1$s, %2$s: %3$s off %4$s, %5$s, %6$s, strike rate %7$s</string>
+    <string name="summary_batter_spoken_winning">%1$s. %2$s</string>
+    <plurals name="summary_balls">
+        <item quantity="one">%d ball</item>
+        <item quantity="other">%d balls</item>
+    </plurals>
+    <plurals name="summary_fours">
+        <item quantity="one">%d four</item>
+        <item quantity="other">%d fours</item>
+    </plurals>
+    <plurals name="summary_sixes">
+        <item quantity="one">%d six</item>
+        <item quantity="other">%d sixes</item>
+    </plurals>
+    <string name="summary_bowler">Bowler</string>
+    <string name="summary_overs_short">O</string>
+    <string name="summary_maidens_short">M</string>
+    <string name="summary_runs_short">R</string>
+    <string name="summary_wickets_short">W</string>
+    <string name="summary_economy_short">Econ</string>
+    <string name="summary_bowler_figures">%1$s-%2$d-%3$d-%4$d</string>
+    <string name="summary_economy">Econ %1$s</string>
+    <string name="summary_bowler_spoken">%1$s: %2$s overs, %3$s, %4$s, %5$s, economy %6$s</string>
+    <plurals name="summary_maidens">
+        <item quantity="one">%d maiden</item>
+        <item quantity="other">%d maidens</item>
+    </plurals>
+    <string name="summary_compact_line">%1$s · %2$s</string>
+    <string name="summary_boundaries_labeled">4s/6s %1$s</string>
+    <string name="summary_strike_rate_labeled">SR %1$s</string>
+    <string name="summary_player_default">Player %1$d</string>
+    <string name="summary_spoken_join">%1$s; %2$s</string>
+
+    <!-- Player of the match -->
+    <string name="summary_player_of_match">Player of the match</string>
+    <string name="summary_player_team">%1$s (%2$s)</string>
+    <string name="summary_potm_batting">%1$d%2$s (%3$d)</string>
+    <string name="summary_not_out_mark">*</string>
+    <string name="summary_potm_bowling">%1$d/%2$d (%3$s ov)</string>
+    <string name="summary_potm_both">%1$s · %2$s</string>
+    <string name="summary_points">Points</string>
+    <string name="summary_potm_batting_spoken">%1$s off %2$s</string>
+    <string name="summary_potm_batting_spoken_not_out">%1$s off %2$s, not out</string>
+    <string name="summary_potm_bowling_spoken">%1$s for %2$s in %3$s overs</string>
+    <string name="summary_potm_spoken">Player of the match: %1$s, %2$s. %3$s. %4$s</string>
+    <plurals name="summary_points_spoken">
+        <item quantity="one">%d point</item>
+        <item quantity="other">%d points</item>
+    </plurals>
+
+    <!-- SUM-08 and Undo from the final result (guidelines §7.4) -->
+    <string name="summary_new_match">Start new match</string>
+    <string name="summary_undo">Undo last ball</string>
+    <string name="summary_undo_title">Undo the last ball?</string>
+    <string name="summary_undo_message">The result will be removed and the match goes back to the scorepad, one ball earlier.</string>
+    <string name="summary_undo_confirm">Undo ball</string>
+    <string name="summary_undo_cancel">Keep result</string>
+    <string name="summary_undo_failed">Couldn\'t undo the last ball. The result is still saved.</string>
+    <string name="summary_undo_blocked">Finish or discard the match in progress first.</string>
 </resources>

@@ -254,6 +254,24 @@ class ScoringEnginePlayersTest {
     }
 
     @Test
+    fun `the scorecard remembers which bowler took each wicket, except a run out`() {
+        // Bowler 0 has the first batter caught; in the next over bowler 1 runs out the striker.
+        val innings = settings.script()
+            .bowl(Wicket(Dismissal.CAUGHT))
+            .repeat(5, Runs(0))
+            .bowl(Wicket(Dismissal.RUN_OUT))
+            .state
+            .currentInnings
+
+        assertEquals(Dismissal.CAUGHT, innings.batter(0)?.dismissal)
+        assertEquals(0, innings.batter(0)?.dismissedBy)
+        assertEquals(Dismissal.RUN_OUT, innings.batter(1)?.dismissal)
+        assertNull(innings.batter(1)?.dismissedBy)
+        assertNull(innings.batter(2)?.dismissal)
+        assertNull(innings.batter(2)?.dismissedBy)
+    }
+
+    @Test
     fun `the second innings has its own batters and bowlers`() {
         val state = settings.script()
             .bowl(Runs(4), Runs(1))

@@ -1,0 +1,212 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "f2f285c9d132fc5e44d29b60fece614d",
+    "entities": [
+      {
+        "tableName": "completed_matches",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `finished_at` INTEGER NOT NULL, `team_one_name` TEXT NOT NULL, `team_two_name` TEXT NOT NULL, `overs_per_innings` INTEGER NOT NULL, `players_per_side` INTEGER NOT NULL, `batting_first` TEXT NOT NULL, `team_one_players` TEXT NOT NULL, `team_two_players` TEXT NOT NULL, `events` TEXT NOT NULL, `result` TEXT NOT NULL, `winner` TEXT, `margin` INTEGER NOT NULL, `first_innings_batting_side` TEXT NOT NULL, `first_innings_runs` INTEGER NOT NULL, `first_innings_wickets` INTEGER NOT NULL, `first_innings_legal_balls` INTEGER NOT NULL, `first_innings_wides` INTEGER NOT NULL, `first_innings_no_balls` INTEGER NOT NULL, `first_innings_byes` INTEGER NOT NULL, `first_innings_end_reason` TEXT NOT NULL, `second_innings_batting_side` TEXT NOT NULL, `second_innings_runs` INTEGER NOT NULL, `second_innings_wickets` INTEGER NOT NULL, `second_innings_legal_balls` INTEGER NOT NULL, `second_innings_wides` INTEGER NOT NULL, `second_innings_no_balls` INTEGER NOT NULL, `second_innings_byes` INTEGER NOT NULL, `second_innings_end_reason` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "finishedAt",
+            "columnName": "finished_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teamOneName",
+            "columnName": "team_one_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teamTwoName",
+            "columnName": "team_two_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "oversPerInnings",
+            "columnName": "overs_per_innings",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "playersPerSide",
+            "columnName": "players_per_side",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "battingFirst",
+            "columnName": "batting_first",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teamOnePlayers",
+            "columnName": "team_one_players",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teamTwoPlayers",
+            "columnName": "team_two_players",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "events",
+            "columnName": "events",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "result",
+            "columnName": "result",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "winner",
+            "columnName": "winner",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "margin",
+            "columnName": "margin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstInnings.battingSide",
+            "columnName": "first_innings_batting_side",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstInnings.runs",
+            "columnName": "first_innings_runs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstInnings.wickets",
+            "columnName": "first_innings_wickets",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstInnings.legalBalls",
+            "columnName": "first_innings_legal_balls",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstInnings.wides",
+            "columnName": "first_innings_wides",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstInnings.noBalls",
+            "columnName": "first_innings_no_balls",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstInnings.byes",
+            "columnName": "first_innings_byes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstInnings.endReason",
+            "columnName": "first_innings_end_reason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "secondInnings.battingSide",
+            "columnName": "second_innings_batting_side",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "secondInnings.runs",
+            "columnName": "second_innings_runs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "secondInnings.wickets",
+            "columnName": "second_innings_wickets",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "secondInnings.legalBalls",
+            "columnName": "second_innings_legal_balls",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "secondInnings.wides",
+            "columnName": "second_innings_wides",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "secondInnings.noBalls",
+            "columnName": "second_innings_no_balls",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "secondInnings.byes",
+            "columnName": "second_innings_byes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "secondInnings.endReason",
+            "columnName": "second_innings_end_reason",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_completed_matches_finished_at",
+            "unique": false,
+            "columnNames": [
+              "finished_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_completed_matches_finished_at` ON `${TABLE_NAME}` (`finished_at`)"
+          }
+        ],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f2f285c9d132fc5e44d29b60fece614d')"
+    ]
+  }
+}

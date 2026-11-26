@@ -87,6 +87,23 @@ object Dimensions {
     val ScorepadTwoPaneMinWidth = 600.dp
     val ScorepadPaneMaxWidth = 520.dp
 
+    // Summary (Screen 3).
+
+    /** From this width, in landscape, the result sits beside the scorecards. */
+    val SummaryTwoPaneMinWidth = 600.dp
+    val SummaryPaneMaxWidth = 520.dp
+    val ActionButtonHeight = 56.dp
+    val InningsStripeHeight = 4.dp
+    val StarTileSize = 52.dp
+    val WatermarkSize = 120.dp
+
+    /** Column widths in the batting and bowling cards: wide enough for "254.5" and "(11)". */
+    val ColumnRunsWidth = 64.dp
+    val ColumnPairWidth = 44.dp
+    val ColumnRateWidth = 52.dp
+    val ColumnCountWidth = 28.dp
+    val ColumnGap = 8.dp
+
     // Icons.
     val IconXSmall = 15.dp
     val IconSmall = 16.dp
@@ -95,6 +112,7 @@ object Dimensions {
     val IconXLarge = 22.dp
     val IconXxLarge = 24.dp
     val IconCta = 26.dp
+    val IconHeadline = 28.dp
 
     // Elevation. Depth comes from colour tiers and glows, never Material's tonal tint.
     val ElevationNone = 0.dp

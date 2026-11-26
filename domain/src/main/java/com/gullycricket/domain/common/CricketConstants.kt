@@ -42,4 +42,14 @@ object CricketConstants {
 
     /** Legal balls in a full innings: overs × 6. */
     fun ballsInInnings(overs: Int): Int = overs * BALLS_PER_OVER
+
+    // Player of the match (Summary): points for each contribution, simple enough to explain.
+
+    const val POINTS_PER_RUN = 1
+
+    /** Bonus points for a boundary, on top of its runs. */
+    const val POINTS_PER_FOUR = 1
+    const val POINTS_PER_SIX = 2
+    const val POINTS_PER_WICKET = 25
+    const val POINTS_PER_MAIDEN = 12
 }

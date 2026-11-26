@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,15 +32,16 @@ import com.gullycricket.core.designsystem.theme.NeonAlpha
 import com.gullycricket.core.designsystem.theme.ThemePreviews
 
 /**
- * The bar at the top of every screen: app mark, brand, "Offline" pill, the screen's [title] and
- * the profile button.
+ * The bar at the top of every screen: app mark, brand, "Offline" pill, the screen's [title],
+ * any [actions] the screen adds, and the profile button.
  */
 @Composable
 fun AppTopBar(
     title: String,
     onProfileClick: () -> Unit,
     profileButtonTag: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    actions: @Composable RowScope.() -> Unit = {}
 ) {
     val colors = CricketCompanionTheme.colors
     val borderColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(
@@ -87,6 +89,7 @@ fun AppTopBar(
                 modifier = Modifier.semantics { heading() }
             )
         }
+        actions()
         NeonIconButton(
             icon = R.drawable.ic_person,
             contentDescription = stringResource(R.string.action_profile),

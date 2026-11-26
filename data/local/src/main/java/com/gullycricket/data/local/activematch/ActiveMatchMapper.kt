@@ -44,7 +44,8 @@ private fun StoredTeamSide.toDomain(): TeamSide = when (this) {
     StoredTeamSide.TEAM_TWO -> TeamSide.TEAM_TWO
 }
 
-private fun MatchEvent.toStored(): StoredEvent = when (this) {
+/** Shared with history, which saves events in the same JSON format. */
+internal fun MatchEvent.toStored(): StoredEvent = when (this) {
     is MatchEvent.Runs -> StoredEvent.Runs(runs)
     is MatchEvent.Byes -> StoredEvent.Byes(runs)
     MatchEvent.Wide -> StoredEvent.Wide
@@ -58,7 +59,7 @@ private fun MatchEvent.toStored(): StoredEvent = when (this) {
     MatchEvent.StartSecondInnings -> StoredEvent.StartSecondInnings
 }
 
-private fun StoredEvent.toDomain(): MatchEvent = when (this) {
+internal fun StoredEvent.toDomain(): MatchEvent = when (this) {
     is StoredEvent.Runs -> MatchEvent.Runs(runs)
     is StoredEvent.Byes -> MatchEvent.Byes(runs)
     StoredEvent.Wide -> MatchEvent.Wide

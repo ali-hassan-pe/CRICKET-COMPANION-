@@ -9,18 +9,23 @@ import com.gullycricket.domain.common.AppError
 import com.gullycricket.domain.match.DiscardActiveMatchUseCase
 import com.gullycricket.domain.match.ObserveActiveMatchUseCase
 import com.gullycricket.domain.match.TeamSide
+import com.gullycricket.domain.scoring.MatchEvent.Runs
 import com.gullycricket.domain.setup.CoinFace
 import com.gullycricket.domain.setup.CreateMatchUseCase
 import com.gullycricket.domain.setup.DecideBattingFirstUseCase
 import com.gullycricket.domain.setup.MatchSetupValidator
 import com.gullycricket.domain.setup.TossCoinUseCase
 import com.gullycricket.domain.setup.TossDecision
+import com.gullycricket.domain.summary.FindLatestFinishedMatchUseCase
 import com.gullycricket.testing.FakeActiveMatchRepository
 import com.gullycricket.testing.FakeCoinTosser
+import com.gullycricket.testing.FakeCompletedMatchRepository
 import com.gullycricket.testing.FakeMatchIdGenerator
 import com.gullycricket.testing.MainDispatcherRule
+import com.gullycricket.testing.completed
 import com.gullycricket.testing.match
 import com.gullycricket.testing.matchSettings
+import com.gullycricket.testing.script
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -40,6 +45,7 @@ class SetupViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val repository = FakeActiveMatchRepository()
+    private var history = FakeCompletedMatchRepository()
     private val coinTosser = FakeCoinTosser()
     private val validator = MatchSetupValidator()
 
@@ -51,6 +57,7 @@ class SetupViewModelTest {
             tossCoin = TossCoinUseCase(coinTosser),
             decideBattingFirst = DecideBattingFirstUseCase(),
             discardActiveMatch = DiscardActiveMatchUseCase(repository),
+            findLatestFinishedMatch = FindLatestFinishedMatchUseCase(history),
             observeActiveMatch = ObserveActiveMatchUseCase(repository)
         )
 
@@ -776,13 +783,43 @@ class SetupViewModelTest {
     }
 
     @Test
-    fun `the Summary and History tabs say they are coming soon`() = runTest {
+    fun `the Summary tab opens the latest finished match`() = runTest {
+        val finished = matchSettings(oversPerInnings = 1, playersPerSide = 4).script()
+            .repeat(6, Runs(1))
+            .startChase()
+            .bowl(Runs(6), Runs(1))
+        history = FakeCompletedMatchRepository(
+            finished.completed("older", finishedAtMillis = 1_000L),
+            finished.completed("latest", finishedAtMillis = 2_000L)
+        )
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
             viewModel.onAction(SetupAction.TabSelected(AppTab.SUMMARY))
-            assertEquals(snackbar(R.string.tab_summary_coming_soon), awaitItem())
 
+            assertEquals(SetupEffect.NavigateToSummary("latest"), awaitItem())
+        }
+    }
+
+    @Test
+    fun `the Summary tab with no finished matches says so`() = runTest {
+        val viewModel = loadedViewModel()
+
+        viewModel.effects.test {
+            viewModel.onAction(SetupAction.TabSelected(AppTab.SUMMARY))
+            assertEquals(snackbar(R.string.tab_summary_none), awaitItem())
+
+            history.readError = AppError.Storage
+            viewModel.onAction(SetupAction.TabSelected(AppTab.SUMMARY))
+            assertEquals(snackbar(R.string.tab_summary_failed), awaitItem())
+        }
+    }
+
+    @Test
+    fun `the History tab says it is coming soon`() = runTest {
+        val viewModel = loadedViewModel()
+
+        viewModel.effects.test {
             viewModel.onAction(SetupAction.TabSelected(AppTab.HISTORY))
             assertEquals(snackbar(R.string.tab_history_coming_soon), awaitItem())
         }

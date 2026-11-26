@@ -79,7 +79,9 @@ class ScoringEngine @Inject constructor() {
             wides = innings.wides + if (delivery == MatchEvent.Wide) delivery.teamRuns else 0,
             noBalls = innings.noBalls + if (delivery == MatchEvent.NoBall) delivery.teamRuns else 0,
             byes = innings.byes + if (delivery is MatchEvent.Byes) delivery.runs else 0,
-            batters = innings.batters.map { it.afterBall(delivery, striker, innings.nonStriker) },
+            batters = innings.batters.map {
+                it.afterBall(delivery, striker, innings.nonStriker, bowler)
+            },
             bowlers = innings.bowlers.map { it.afterBall(delivery, bowler) },
             thisOver = innings.thisOver + ball,
             overRunsConceded = innings.overRunsConceded + delivery.bowlerRuns,
@@ -247,7 +249,8 @@ class ScoringEngine @Inject constructor() {
     private fun BatterScore.afterBall(
         delivery: MatchEvent.Delivery,
         striker: Int,
-        nonStriker: Int?
+        nonStriker: Int?,
+        bowler: Int
     ): BatterScore {
         val faced = if (player == striker) {
             copy(
@@ -264,7 +267,9 @@ class ScoringEngine @Inject constructor() {
             BatterEnd.STRIKER -> striker
             BatterEnd.NON_STRIKER -> nonStriker
         }
-        return if (player == outPlayer) faced.copy(dismissal = delivery.dismissal) else faced
+        if (player != outPlayer) return faced
+        val credited = if (delivery.dismissal.creditsBowler) bowler else null
+        return faced.copy(dismissal = delivery.dismissal, dismissedBy = credited)
     }
 
     private fun BowlerFigures.afterBall(delivery: MatchEvent.Delivery, bowler: Int): BowlerFigures {

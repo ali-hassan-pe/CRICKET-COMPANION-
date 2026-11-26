@@ -13,6 +13,7 @@ android {
 
     defaultConfig {
         minSdk = 24
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
@@ -29,7 +30,16 @@ android {
 
     testOptions {
         targetSdk = 35
+        // Lets JVM tests create Android types such as SQLiteException.
+        unitTests.isReturnDefaultValues = true
     }
+}
+
+// Room writes each database version's schema here, so future versions can test their
+// migrations against it. The JSON files are committed.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+    arg("room.generateKotlin", "true")
 }
 
 kotlin {
@@ -39,6 +49,9 @@ kotlin {
 dependencies {
     implementation(project(":domain"))
     implementation(libs.androidx.datastore)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
@@ -47,4 +60,10 @@ dependencies {
     testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
+
+    // Database tests run on a device with an in-memory Room database (spec, database tests).
+    androidTestImplementation(project(":testing"))
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
 }

@@ -40,7 +40,9 @@ data class BatterScore(
     val fours: Int = 0,
     val sixes: Int = 0,
     /** Null while the batter is not out. */
-    val dismissal: Dismissal? = null
+    val dismissal: Dismissal? = null,
+    /** The bowler credited with the wicket: null while not out, and for a run out. */
+    val dismissedBy: Int? = null
 )
 
 /** A bowler's figures: overs (as legal balls), maidens, runs and wickets. */

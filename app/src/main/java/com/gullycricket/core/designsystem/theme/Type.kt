@@ -99,7 +99,15 @@ data class ExtendedTypography(
     /** The word under a key's number ("SINGLE", "FOUR!"). */
     val keyCaption: TextStyle,
     /** "WICKET" on its key. */
-    val wicketKey: TextStyle
+    val wicketKey: TextStyle,
+    /** An innings' score on the Summary ("75/5"). */
+    val scoreSummary: TextStyle,
+    /** A player's name in the batting and bowling cards. */
+    val tableName: TextStyle,
+    /** The numbers in the batting and bowling cards. */
+    val tableNumber: TextStyle,
+    /** A batter's runs, bolder than the other numbers. */
+    val tableRuns: TextStyle
 )
 
 internal val AppExtendedTypography = ExtendedTypography(
@@ -115,5 +123,9 @@ internal val AppExtendedTypography = ExtendedTypography(
     statValue = style(JetBrainsMono, FontWeight.Bold, 18f, 22f),
     keyNumber = style(JetBrainsMono, FontWeight.Bold, 26f, 28f),
     keyCaption = style(SpaceGrotesk, FontWeight.Bold, 10f, 12f, 1f),
-    wicketKey = style(SpaceGrotesk, FontWeight.Bold, 21f, 22f, -0.3f)
+    wicketKey = style(SpaceGrotesk, FontWeight.Bold, 21f, 22f, -0.3f),
+    scoreSummary = style(JetBrainsMono, FontWeight.Bold, 34f, 38f, -0.8f),
+    tableName = style(HankenGrotesk, FontWeight.Bold, 14f, 18f),
+    tableNumber = style(JetBrainsMono, FontWeight.Medium, 13f, 18f),
+    tableRuns = style(JetBrainsMono, FontWeight.Bold, 13f, 18f)
 )

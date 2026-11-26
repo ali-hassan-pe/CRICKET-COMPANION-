@@ -26,4 +26,7 @@ object Motion {
 
     /** The keypad swaps to a picker (bowler, new batter...) and back. */
     const val DECK_SWAP_MILLIS = 180
+
+    /** The Summary fades in when the result is ready. */
+    const val CONTENT_FADE_MILLIS = 220
 }

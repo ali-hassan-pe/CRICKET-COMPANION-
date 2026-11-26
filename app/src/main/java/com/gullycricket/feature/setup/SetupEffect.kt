@@ -6,5 +6,8 @@ import com.gullycricket.core.ui.UiText
 sealed interface SetupEffect {
     data class NavigateToScorepad(val matchId: String) : SetupEffect
 
+    /** The Summary tab: the match that finished most recently. */
+    data class NavigateToSummary(val matchId: String) : SetupEffect
+
     data class ShowSnackbar(val message: UiText) : SetupEffect
 }

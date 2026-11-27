@@ -208,19 +208,10 @@ internal fun AppError.toMessage(): UiText = when (this) {
 }
 
 /**
- * One or two characters for the team badge. Works in any script: it takes whole code points, so
- * an emoji or a Devanagari letter is never cut in half.
+ * One or two characters for the team badge, in any script. The rule lives in [TeamNameRules], so
+ * Match History draws the same badge.
  */
-internal fun teamInitials(name: String): String {
-    val words = TeamNameRules.normalize(name).split(' ').filter { it.isNotEmpty() }
-    val first = words.firstOrNull()?.firstCodePoint().orEmpty()
-    val last = words.takeIf { it.size > 1 }?.last()?.firstCodePoint().orEmpty()
-    return (first + last).uppercase()
-}
-
-private fun String.firstCodePoint(): String = takeIf { it.isNotEmpty() }
-    ?.let { substring(0, offsetByCodePoints(0, 1)) }
-    .orEmpty()
+internal fun teamInitials(name: String): String = TeamNameRules.initials(name)
 
 /** "Home side · Bats first": which end of the order this team is on. */
 private fun teamRole(side: TeamSide, battingFirst: TeamSide): UiText {

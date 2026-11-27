@@ -6,6 +6,9 @@ import com.gullycricket.core.ui.UiText
 sealed interface SummaryEffect {
     data object NavigateToSetup : SummaryEffect
 
+    /** HIS-01: the "Match history" button and the History tab. */
+    data object NavigateToHistory : SummaryEffect
+
     /** After Undo, or the Live tab: the match to open on the scorepad. */
     data class NavigateToScorepad(val matchId: String) : SummaryEffect
 

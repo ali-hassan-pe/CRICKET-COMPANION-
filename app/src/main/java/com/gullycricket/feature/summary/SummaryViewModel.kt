@@ -80,6 +80,8 @@ class SummaryViewModel @Inject constructor(
             SummaryAction.NewMatchClicked, SummaryAction.BackToSetupClicked ->
                 send(SummaryEffect.NavigateToSetup)
 
+            SummaryAction.HistoryClicked -> send(SummaryEffect.NavigateToHistory)
+
             SummaryAction.UndoClicked -> updateLoaded { loaded ->
                 if (loaded.isUndoing || !undoAllowed(activeMatch.value)) {
                     loaded
@@ -170,7 +172,7 @@ class SummaryViewModel @Inject constructor(
 
             AppTab.SUMMARY -> Unit
 
-            AppTab.HISTORY -> showSnackbar(R.string.tab_history_coming_soon)
+            AppTab.HISTORY -> send(SummaryEffect.NavigateToHistory)
         }
     }
 

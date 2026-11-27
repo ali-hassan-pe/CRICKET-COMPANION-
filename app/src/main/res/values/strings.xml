@@ -15,7 +15,6 @@
     <string name="tab_summary_none">No finished matches yet. Finish one to see its summary.</string>
     <string name="tab_summary_failed">Couldn\'t open the last summary. Try again.</string>
     <string name="tab_live_none">No match in progress.</string>
-    <string name="tab_history_coming_soon">Match history is coming soon.</string>
 
     <!-- Screen 1: Match Setup -->
     <string name="setup_title">Match Setup</string>
@@ -491,6 +490,7 @@
 
     <!-- SUM-08 and Undo from the final result (guidelines §7.4) -->
     <string name="summary_new_match">Start new match</string>
+    <string name="summary_history">Match history</string>
     <string name="summary_undo">Undo last ball</string>
     <string name="summary_undo_title">Undo the last ball?</string>
     <string name="summary_undo_message">The result will be removed and the match goes back to the scorepad, one ball earlier.</string>
@@ -498,4 +498,74 @@
     <string name="summary_undo_cancel">Keep result</string>
     <string name="summary_undo_failed">Couldn\'t undo the last ball. The result is still saved.</string>
     <string name="summary_undo_blocked">Finish or discard the match in progress first.</string>
+
+    <!-- Screen 4: Match History -->
+    <string name="history_title">Match History</string>
+    <string name="history_loading">Loading your matches…</string>
+    <string name="history_error">Match history couldn\'t be loaded.</string>
+    <string name="history_try_again">Try again</string>
+
+    <!-- HIS-05: nothing saved yet -->
+    <string name="history_empty_title">No matches yet</string>
+    <string name="history_empty_message">Finished matches show up here.</string>
+    <string name="history_start_match">Start a match</string>
+    <string name="history_new_match">New match</string>
+
+    <!-- The design's search box and team filters -->
+    <string name="history_search_hint">Search teams</string>
+    <string name="history_search_label">Search matches by team</string>
+    <string name="history_search_clear">Clear search</string>
+    <string name="history_filter_all">All matches (%1$d)</string>
+    <plurals name="history_filter_all_spoken">
+        <item quantity="one">All matches, %d match</item>
+        <item quantity="other">All matches, %d matches</item>
+    </plurals>
+    <plurals name="history_filter_team_spoken">
+        <item quantity="one">%1$s, %2$d match</item>
+        <item quantity="other">%1$s, %2$d matches</item>
+    </plurals>
+    <string name="history_no_results">No matches found</string>
+    <string name="history_no_results_message">No saved match has a team by that name.</string>
+    <string name="history_show_all">Show all matches</string>
+
+    <!-- HIS-06: clear history -->
+    <string name="history_menu">More options</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_title">Delete all matches?</string>
+    <plurals name="history_clear_message">
+        <item quantity="one">The %d match saved on this phone will be deleted for good.</item>
+        <item quantity="other">All %d matches saved on this phone will be deleted for good.</item>
+    </plurals>
+    <string name="history_clear_confirm">Delete all</string>
+    <string name="history_clear_cancel">Cancel</string>
+    <string name="history_clear_failed">Couldn\'t clear history. Your matches are still saved.</string>
+
+    <!-- HIS-02: one match card. The result and story lines reuse the Summary's wording. -->
+    <string name="history_today_at">Today, %1$s</string>
+    <string name="history_yesterday_at">Yesterday, %1$s</string>
+    <string name="history_latest">Latest</string>
+    <!-- "5 ov · 6 players" is the design's shorthand; TalkBack reads summary_format_spoken. -->
+    <string name="history_format" tools:ignore="PluralsCandidate">%1$d ov · %2$s</string>
+    <string name="history_won">Won</string>
+    <string name="history_tied">Tied</string>
+    <string name="history_batted_first">Batted 1st</string>
+    <string name="history_batted_second">Batted 2nd</string>
+    <string name="history_role_rate">%1$s · RR %2$s</string>
+    <string name="history_rate_value">%1$d.%2$02d</string>
+    <string name="history_score">%1$d/%2$d</string>
+    <string name="history_overs">(%1$d.%2$d)</string>
+    <string name="history_overs_value">%1$d.%2$d</string>
+    <string name="history_swipe_hint">Swipe to remove</string>
+    <string name="history_open">Scorecard summary</string>
+    <string name="history_card_spoken">%1$s. %2$s. %3$s. %4$s. %5$s. %6$s</string>
+    <string name="history_innings_spoken">%1$s, %2$s: %3$s for %4$s in %5$s overs</string>
+
+    <!-- HIS-10 and HIS-07: TalkBack actions, swipe to delete and Undo -->
+    <string name="history_open_action">Open scorecard</string>
+    <string name="history_delete_action">Delete match</string>
+    <string name="history_swipe_delete">Delete</string>
+    <string name="history_deleted">Match deleted</string>
+    <string name="history_undo">Undo</string>
+    <string name="history_delete_failed">Couldn\'t delete the match. Try again.</string>
+    <string name="history_restore_failed">Couldn\'t bring the match back.</string>
 </resources>

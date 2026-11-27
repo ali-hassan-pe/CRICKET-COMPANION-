@@ -29,4 +29,10 @@ object Motion {
 
     /** The Summary fades in when the result is ready. */
     const val CONTENT_FADE_MILLIS = 220
+
+    /**
+     * How far across a match card a swipe must go before letting go deletes it (HIS-07): far
+     * enough that a sideways nudge while scrolling never deletes a match.
+     */
+    const val SWIPE_DELETE_FRACTION = 0.4f
 }

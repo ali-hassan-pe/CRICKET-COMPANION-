@@ -10,6 +10,9 @@ sealed interface SummaryAction {
     /** SUM-08. */
     data object NewMatchClicked : SummaryAction
 
+    /** HIS-01: the "Match history" button. */
+    data object HistoryClicked : SummaryAction
+
     /** SUM-10, on the error screen. */
     data object BackToSetupClicked : SummaryAction
 

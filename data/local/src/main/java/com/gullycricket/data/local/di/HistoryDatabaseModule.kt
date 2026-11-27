@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.gullycricket.data.local.database.CricketCompanionDatabase
 import com.gullycricket.data.local.history.CompletedMatchDao
+import com.gullycricket.data.local.history.MatchHistoryDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,4 +26,8 @@ object HistoryDatabaseModule {
     @Provides
     fun provideCompletedMatchDao(database: CricketCompanionDatabase): CompletedMatchDao =
         database.completedMatchDao()
+
+    @Provides
+    fun provideMatchHistoryDao(database: CricketCompanionDatabase): MatchHistoryDao =
+        database.matchHistoryDao()
 }

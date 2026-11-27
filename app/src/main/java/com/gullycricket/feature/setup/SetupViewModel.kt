@@ -223,8 +223,8 @@ class SetupViewModel @Inject constructor(
     }
 
     /**
-     * The Live tab resumes the unfinished match and the Summary tab opens the latest result.
-     * History is not built yet.
+     * The Live tab resumes the unfinished match, the Summary tab opens the latest result and the
+     * History tab opens Match History (HIS-01).
      */
     private fun onTabSelected(tab: AppTab) {
         when (tab) {
@@ -238,7 +238,9 @@ class SetupViewModel @Inject constructor(
 
             AppTab.SUMMARY -> openLatestSummary()
 
-            AppTab.HISTORY -> showSnackbar(R.string.tab_history_coming_soon)
+            AppTab.HISTORY -> viewModelScope.launch {
+                effectChannel.send(SetupEffect.NavigateToHistory)
+            }
         }
     }
 

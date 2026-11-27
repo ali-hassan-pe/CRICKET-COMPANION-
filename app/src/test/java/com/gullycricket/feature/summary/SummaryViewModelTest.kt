@@ -331,7 +331,7 @@ class SummaryViewModelTest {
     }
 
     @Test
-    fun `the tabs go to Setup, say History is coming, and stay on Summary`() = runTest {
+    fun `the tabs go to Setup and History, and stay on Summary`() = runTest {
         val viewModel = watch()
 
         tap(
@@ -342,9 +342,18 @@ class SummaryViewModelTest {
         )
 
         assertEquals(
-            listOf(SummaryEffect.NavigateToSetup, snackbar(R.string.tab_history_coming_soon)),
+            listOf(SummaryEffect.NavigateToSetup, SummaryEffect.NavigateToHistory),
             effects
         )
+    }
+
+    @Test
+    fun `the Match history button opens Match History`() = runTest {
+        val viewModel = watch()
+
+        tap(viewModel, SummaryAction.HistoryClicked)
+
+        assertEquals(listOf(SummaryEffect.NavigateToHistory), effects)
     }
 
     @Test

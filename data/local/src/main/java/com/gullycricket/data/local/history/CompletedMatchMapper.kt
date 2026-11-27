@@ -75,7 +75,7 @@ private fun InningsTotals.toColumns(): InningsTotalsColumns = InningsTotalsColum
     endReason = end.code
 )
 
-private fun InningsTotalsColumns.toDomain(): InningsTotals = InningsTotals(
+internal fun InningsTotalsColumns.toDomain(): InningsTotals = InningsTotals(
     battingSide = teamSide(battingSide),
     runs = runs,
     wickets = wickets,
@@ -105,7 +105,7 @@ private val TeamSide.code: String
         TeamSide.TEAM_TWO -> TEAM_TWO
     }
 
-private fun teamSide(code: String?): TeamSide = when (code) {
+internal fun teamSide(code: String?): TeamSide = when (code) {
     TEAM_ONE -> TeamSide.TEAM_ONE
     TEAM_TWO -> TeamSide.TEAM_TWO
     else -> throw IllegalArgumentException("Unknown team side: $code")
@@ -148,7 +148,7 @@ private val MatchResult.margin: Int
         MatchResult.Tied -> NO_MARGIN
     }
 
-private fun matchResult(code: String, winner: String?, margin: Int): MatchResult = when (code) {
+internal fun matchResult(code: String, winner: String?, margin: Int): MatchResult = when (code) {
     WON_BY_RUNS -> MatchResult.WonByRuns(winner = teamSide(winner), runs = margin)
     WON_BY_WICKETS -> MatchResult.WonByWickets(winner = teamSide(winner), wickets = margin)
     TIED -> MatchResult.Tied

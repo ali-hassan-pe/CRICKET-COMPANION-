@@ -9,5 +9,8 @@ sealed interface SetupEffect {
     /** The Summary tab: the match that finished most recently. */
     data class NavigateToSummary(val matchId: String) : SetupEffect
 
+    /** HIS-01: the History tab. */
+    data object NavigateToHistory : SetupEffect
+
     data class ShowSnackbar(val message: UiText) : SetupEffect
 }

@@ -104,6 +104,18 @@ object Dimensions {
     val ColumnCountWidth = 28.dp
     val ColumnGap = 8.dp
 
+    // Match History (Screen 4).
+
+    /** From this width, in landscape, the search and team filters sit beside the list. */
+    val HistoryTwoPaneMinWidth = 600.dp
+    val HistorySidePaneWidth = 300.dp
+    val HistoryBadgeSize = 36.dp
+    val SearchFieldMinHeight = 48.dp
+    val FilterPillHeight = 36.dp
+
+    /** Room below the last card, so the floating "New match" button never covers it. */
+    val FabClearance = 88.dp
+
     // Icons.
     val IconXSmall = 15.dp
     val IconSmall = 16.dp

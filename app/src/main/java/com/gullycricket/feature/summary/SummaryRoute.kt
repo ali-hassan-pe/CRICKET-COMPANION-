@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 fun SummaryRoute(
     onNavigateToSetup: () -> Unit,
     onNavigateToScorepad: (matchId: String) -> Unit,
+    onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SummaryViewModel = hiltViewModel()
 ) {
@@ -29,6 +30,8 @@ fun SummaryRoute(
     ObserveEffects(viewModel.effects) { effect ->
         when (effect) {
             SummaryEffect.NavigateToSetup -> onNavigateToSetup()
+
+            SummaryEffect.NavigateToHistory -> onNavigateToHistory()
 
             is SummaryEffect.NavigateToScorepad -> onNavigateToScorepad(effect.matchId)
 

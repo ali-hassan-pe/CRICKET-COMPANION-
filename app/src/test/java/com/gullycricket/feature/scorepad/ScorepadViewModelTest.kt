@@ -499,28 +499,29 @@ class ScorepadViewModelTest {
     // Top bar and tabs
 
     @Test
-    fun `the setup tab goes back to setup and the others explain themselves`() = runTest {
-        val viewModel = open(readyScript())
+    fun `the setup and history tabs open their screens and the others explain themselves`() =
+        runTest {
+            val viewModel = open(readyScript())
 
-        tap(
-            viewModel,
-            ScorepadAction.TabSelected(AppTab.LIVE),
-            ScorepadAction.TabSelected(AppTab.SUMMARY),
-            ScorepadAction.TabSelected(AppTab.HISTORY),
-            ScorepadAction.ProfileClicked,
-            ScorepadAction.TabSelected(AppTab.SETUP)
-        )
+            tap(
+                viewModel,
+                ScorepadAction.TabSelected(AppTab.LIVE),
+                ScorepadAction.TabSelected(AppTab.SUMMARY),
+                ScorepadAction.TabSelected(AppTab.HISTORY),
+                ScorepadAction.ProfileClicked,
+                ScorepadAction.TabSelected(AppTab.SETUP)
+            )
 
-        assertEquals(
-            listOf(
-                snackbar(R.string.tab_summary_after_match),
-                snackbar(R.string.tab_history_coming_soon),
-                snackbar(R.string.profile_coming_soon),
-                ScorepadEffect.NavigateToSetup
-            ),
-            effects
-        )
-    }
+            assertEquals(
+                listOf(
+                    snackbar(R.string.tab_summary_after_match),
+                    ScorepadEffect.NavigateToHistory,
+                    snackbar(R.string.profile_coming_soon),
+                    ScorepadEffect.NavigateToSetup
+                ),
+                effects
+            )
+        }
 
     private companion object {
         const val MATCH_ID = "match-1"

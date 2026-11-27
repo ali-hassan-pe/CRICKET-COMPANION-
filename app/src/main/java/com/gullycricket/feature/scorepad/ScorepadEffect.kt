@@ -9,5 +9,8 @@ sealed interface ScorepadEffect {
 
     data object NavigateToSetup : ScorepadEffect
 
+    /** HIS-01: the History tab. The match stays saved, ready to resume. */
+    data object NavigateToHistory : ScorepadEffect
+
     data class ShowSnackbar(val message: UiText) : ScorepadEffect
 }

@@ -185,7 +185,8 @@ class SummaryResponsiveTest(private val screen: ScreenConfig) {
             SummaryListKeys.innings(1) to SummaryTestTags.innings(1),
             SummaryListKeys.innings(2) to SummaryTestTags.innings(2),
             SummaryListKeys.PLAYER_OF_THE_MATCH to SummaryTestTags.PLAYER_OF_THE_MATCH,
-            SummaryListKeys.NEW_MATCH to SummaryTestTags.NEW_MATCH
+            SummaryListKeys.NEW_MATCH to SummaryTestTags.NEW_MATCH,
+            SummaryListKeys.HISTORY to SummaryTestTags.HISTORY
         )
 
         /** Rows inside the innings cards, with their innings. */

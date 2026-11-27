@@ -284,7 +284,7 @@ class ScorepadViewModel @Inject constructor(
                 showSnackbar(R.string.tab_summary_after_match)
             }
 
-            AppTab.HISTORY -> showSnackbar(R.string.tab_history_coming_soon)
+            AppTab.HISTORY -> effectChannel.send(ScorepadEffect.NavigateToHistory)
         }
     }
 

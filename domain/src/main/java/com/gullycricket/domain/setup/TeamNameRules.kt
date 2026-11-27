@@ -35,4 +35,20 @@ object TeamNameRules {
         if (length(name) <= maxLength) return name
         return name.substring(0, name.offsetByCodePoints(0, maxLength))
     }
+
+    /**
+     * One or two characters for a team's badge: the first letters of its first and last words.
+     * Works in any script: it takes whole code points, so an emoji or a Devanagari letter is
+     * never cut in half. Empty for a blank name.
+     */
+    fun initials(name: String): String {
+        val words = normalize(name).split(' ').filter { it.isNotEmpty() }
+        val first = words.firstOrNull()?.firstCodePoint().orEmpty()
+        val last = words.takeIf { it.size > 1 }?.last()?.firstCodePoint().orEmpty()
+        return (first + last).uppercase()
+    }
+
+    private fun String.firstCodePoint(): String = takeIf { it.isNotEmpty() }
+        ?.let { substring(0, offsetByCodePoints(0, 1)) }
+        .orEmpty()
 }

@@ -331,6 +331,20 @@ class SummaryScreenTest : BaseComposeTest() {
             .assertTouchHeightIsEqualTo(Dimensions.ActionButtonHeight)
     }
 
+    // HIS-01: the way into Match History
+
+    @Test
+    fun matchHistory_sendsItsAction_andCanBeTouched() {
+        showContent(chaseWon().ui())
+
+        revealItem(SummaryListKeys.HISTORY, SummaryTestTags.HISTORY)
+            .assertTextEquals(string(R.string.summary_history).uppercase())
+            .assertTouchHeightIsEqualTo(Dimensions.MinTouchTarget)
+            .performClick()
+
+        assertEquals(listOf(SummaryAction.HistoryClicked), actions)
+    }
+
     // SUM-10
 
     @Test

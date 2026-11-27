@@ -25,6 +25,7 @@ object SummaryTestTags {
     const val FINISHED_AT = "summary_finished_at"
     const val PLAYER_OF_THE_MATCH = "summary_player_of_the_match"
     const val NEW_MATCH = "summary_new_match"
+    const val HISTORY = "summary_history"
 
     const val UNDO_BUTTON = "summary_undo_button"
     const val UNDO_DIALOG = "summary_undo_dialog"

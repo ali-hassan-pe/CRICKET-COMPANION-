@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -18,9 +19,11 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -218,12 +221,16 @@ private fun ReadyContent(state: SummaryUiState.Ready, onAction: (SummaryAction) 
                 inningsItems(state = state, compact = compact, modifier = itemModifier)
                 playerOfTheMatchItem(state = state, compact = compact, modifier = itemModifier)
                 newMatchItem(onAction = onAction, modifier = itemModifier)
+                historyItem(onAction = onAction, modifier = itemModifier)
             }
         }
     }
 }
 
-/** The landscape layout's left half: the result, the format, the star player and New match. */
+/**
+ * The landscape layout's left half: the result, the format, the star player, New match and Match
+ * history.
+ */
 private fun LazyListScope.resultItems(
     state: SummaryUiState.Ready,
     compact: Boolean,
@@ -233,6 +240,7 @@ private fun LazyListScope.resultItems(
     item(key = SummaryListKeys.FORMAT) { MatchInfoCard(state.format) }
     playerOfTheMatchItem(state = state, compact = compact)
     newMatchItem(onAction = onAction)
+    historyItem(onAction = onAction)
 }
 
 /** Both innings, in batting order (SUM-04). */
@@ -267,6 +275,15 @@ private fun LazyListScope.newMatchItem(
 ) {
     item(key = SummaryListKeys.NEW_MATCH) {
         NewMatchButton(onAction = onAction, modifier = modifier)
+    }
+}
+
+private fun LazyListScope.historyItem(
+    onAction: (SummaryAction) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    item(key = SummaryListKeys.HISTORY) {
+        HistoryButton(onAction = onAction, modifier = modifier)
     }
 }
 
@@ -305,6 +322,34 @@ private fun NewMatchButton(onAction: (SummaryAction) -> Unit, modifier: Modifier
         Text(
             text = stringResource(R.string.summary_new_match).uppercase(),
             style = MaterialTheme.typography.titleMedium
+        )
+    }
+}
+
+/** HIS-01: the way into Match History, quieter than "Start new match", as in the design. */
+@Composable
+private fun HistoryButton(onAction: (SummaryAction) -> Unit, modifier: Modifier = Modifier) {
+    val dim = MaterialTheme.colorScheme.onSurfaceVariant
+    OutlinedButton(
+        onClick = { onAction(SummaryAction.HistoryClicked) },
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(Dimensions.BorderThin, CricketCompanionTheme.colors.fieldBorder),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = Dimensions.MinTouchTarget)
+            .testTag(SummaryTestTags.HISTORY)
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_history),
+            contentDescription = null,
+            tint = dim,
+            modifier = Modifier.size(Dimensions.IconMedium)
+        )
+        Spacer(modifier = Modifier.width(Dimensions.SpacingSmall))
+        Text(
+            text = stringResource(R.string.summary_history).uppercase(),
+            style = MaterialTheme.typography.labelMedium,
+            color = dim
         )
     }
 }
@@ -410,6 +455,7 @@ internal object SummaryListKeys {
     const val FORMAT = "format"
     const val PLAYER_OF_THE_MATCH = "player_of_the_match"
     const val NEW_MATCH = "new_match"
+    const val HISTORY = "history"
     const val INNINGS_TYPE = "innings"
 
     fun innings(number: Int): String = "innings_$number"

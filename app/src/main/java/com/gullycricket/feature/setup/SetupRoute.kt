@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 fun SetupRoute(
     onNavigateToScorepad: (matchId: String) -> Unit,
     onNavigateToSummary: (matchId: String) -> Unit,
+    onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SetupViewModel = hiltViewModel()
 ) {
@@ -31,6 +32,8 @@ fun SetupRoute(
             is SetupEffect.NavigateToScorepad -> onNavigateToScorepad(effect.matchId)
 
             is SetupEffect.NavigateToSummary -> onNavigateToSummary(effect.matchId)
+
+            SetupEffect.NavigateToHistory -> onNavigateToHistory()
 
             is SetupEffect.ShowSnackbar -> scope.launch {
                 snackbarHostState.showSnackbar(effect.message.asString(context))

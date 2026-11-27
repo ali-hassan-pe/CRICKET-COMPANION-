@@ -816,12 +816,12 @@ class SetupViewModelTest {
     }
 
     @Test
-    fun `the History tab says it is coming soon`() = runTest {
+    fun `the History tab opens Match History`() = runTest {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
             viewModel.onAction(SetupAction.TabSelected(AppTab.HISTORY))
-            assertEquals(snackbar(R.string.tab_history_coming_soon), awaitItem())
+            assertEquals(SetupEffect.NavigateToHistory, awaitItem())
         }
     }
 

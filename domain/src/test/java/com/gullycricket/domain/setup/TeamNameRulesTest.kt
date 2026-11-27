@@ -98,4 +98,19 @@ class TeamNameRulesTest {
         assertEquals("A$batEmoji", TeamNameRules.truncate("A$batEmoji$batEmoji", maxLength = 2))
         assertEquals(hindiName, TeamNameRules.truncate(hindiName + "ा", maxLength = 3))
     }
+
+    @Test
+    fun `initials take the first letter of the first and last words`() {
+        assertEquals("GB", TeamNameRules.initials("gully   Boys"))
+        assertEquals("RC", TeamNameRules.initials("Royal Street Challengers"))
+        assertEquals("W", TeamNameRules.initials("Warriors"))
+        assertEquals("", TeamNameRules.initials("  "))
+    }
+
+    @Test
+    fun `initials keep whole characters in any script`() {
+        assertEquals("گب", TeamNameRules.initials(urduName))
+        assertEquals("${batEmoji}S", TeamNameRules.initials("$batEmoji Strikers"))
+        assertEquals("ट", TeamNameRules.initials(hindiName))
+    }
 }

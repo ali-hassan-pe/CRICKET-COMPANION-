@@ -1,13 +1,27 @@
 # Configuration
 
-> **Note:** This file describes the original base template. Where it differs from [ENGINEERING_GUIDELINES.md](ENGINEERING_GUIDELINES.md), the guidelines win.
+> **Note:** The blueprint here is the original base template's. Sections marked **Changed** record
+> where Cricket Companion now differs. Where anything differs from
+> [ENGINEERING_GUIDELINES.md](ENGINEERING_GUIDELINES.md), the guidelines win.
 
-## Translations (JSON from assets)
+## Language — **Changed**
 
-- Add JSON files under `app/src/main/assets/translations/` (e.g. `en.json`, `nl.json`) with key-value strings.
-- Language preference is stored in DataStore; default is system locale then `"en"`.
-- In Composables: `val t = rememberTranslationManager()` then `t.string("key")` or `t.string("key", "default")`.
-- To change language: inject `TranslationManager` and call `setLanguage("en")` from a ViewModel (use `viewModelScope.launch`).
+The template's JSON translations (`assets/translations/`, `TranslationManager`,
+`rememberTranslationManager()`) were removed. This app is English only, as the guidelines (§5)
+require, so all text lives in `app/src/main/res/values/strings.xml` and is read with
+`stringResource` / `pluralStringResource`.
+
+Because Android still formats text with the *phone's* language, the app sets English text rules
+itself in `core/ui/EnglishText.kt`, applied once in `MainActivity.attachBaseContext`. Without it a
+Hindi phone wrote "0 runs" as "0 run" and a Marathi phone printed "४.२" beside the app's own
+digits. It keeps the phone's region (so dates read the local way) and its reading direction (so
+screens still mirror for right-to-left languages).
+
+Two consequences to keep in mind:
+
+- The app bundle must not split by language (`bundle { language { enableSplit = false } }` in
+  `app/build.gradle.kts`), or the one language the app needs could be missing at runtime.
+- To add a language later, undo the `withEnglishText()` call and add `values-xx/strings.xml`.
 
 ## Signing (release builds)
 
@@ -24,7 +38,8 @@
    - `signing.release.storePassword`
    - `signing.release.keyAlias`
    - `signing.release.keyPassword`
-4. **Do not commit** `config/config.properties` or `config/*.keystore` to version control. Add them to `.gitignore`.
+4. **Do not commit** `config/config.properties` or `config/*.keystore` to version control. They are
+   already in `.gitignore`.
 
 To enable release signing in the app module, add to `app/build.gradle.kts`:
 
@@ -52,12 +67,23 @@ android {
 
 (Only apply signing when the config file and keystore exist.)
 
-## Build flavors and environments
+**Changed — not wired up yet.** `app/build.gradle.kts` has no release signing config. The release
+build type is shrunk and minified but unsigned, so a signing config and keystore are still needed
+before uploading to Google Play. The separate `benchmark` build type inherits from release and is
+signed with the debug key on purpose, so performance can be measured on any device
+(`scripts/perf/`); never ship it.
 
-- **Environments** (e.g. API base URLs, keys) are defined in `environments.gradle.kts` at the root. The template includes placeholder `stg` and `prod` maps.
-- **Product flavors** can be added in `app/build.gradle.kts` under `productFlavors { ... }`. The `data/remote` module can use the same flavor dimension (e.g. `env`) and read from `rootProject.extra["environments"]` to set `buildConfigField("String", "BASE_URL", ...)`.
-- To add a new environment, add a new key in `environments.gradle.kts` and reference it in the app and data modules as needed.
+## Build flavors and environments — **Changed**
 
-## API base URL
+The template's root `environments.gradle.kts` and its `stg` / `prod` maps were removed with the
+networking layer: this app talks to nothing, so it has no environments to switch between.
 
-The template’s `data/remote` module uses `BuildConfig.BASE_URL` (set in `data/remote/build.gradle.kts` defaultConfig). For flavor-specific URLs, add a `productFlavors` block in `data/remote/build.gradle.kts` similar to your main project and set `buildConfigField("String", "BASE_URL", ...)` per flavor.
+The blueprint still applies if that changes: add `productFlavors { ... }` under a dimension such
+as `env` in `app/build.gradle.kts`, give each flavor its own `buildConfigField`, and let the data
+module read the same dimension. `buildConfig = true` is already enabled.
+
+## API base URL — **Changed**
+
+There is no `data/remote` module and no `BuildConfig.BASE_URL`: every match is scored and stored
+on the phone, and nothing is sent anywhere. Storage lives in `data/local` (Room for finished
+matches, DataStore for the match in progress).

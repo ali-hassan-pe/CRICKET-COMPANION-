@@ -240,7 +240,7 @@ class HistoryUiStateMapperTest {
 
     @Test
     fun `an empty list becomes the empty state`() {
-        assertEquals(HistoryUiState.Empty, state(feed = HistoryFeed.Loaded(emptyList())))
+        assertEquals(HistoryUiState.Empty(), state(feed = HistoryFeed.Loaded(emptyList())))
     }
 
     @Test
@@ -324,7 +324,7 @@ class HistoryUiStateMapperTest {
         val everything = setOf(MatchId("chase"), MatchId("defended"), MatchId("tied"))
 
         assertEquals(
-            HistoryUiState.Empty,
+            HistoryUiState.Empty(),
             state(screen = HistoryScreenState(deleting = everything))
         )
     }

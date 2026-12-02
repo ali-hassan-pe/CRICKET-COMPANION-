@@ -64,6 +64,8 @@ data class NeonColors(
     val cyan: Color,
     val amber: Color,
     val crimson: Color,
+    /** Wicket Crimson, darkened so white text on it is readable (6.2:1). */
+    val crimsonDeep: Color,
     /** Headlines and typed text. */
     val textGlare: Color,
     val placeholder: Color,
@@ -126,6 +128,7 @@ private val AppNeonTheme = NeonTheme(
         cyan = SkyCyan,
         amber = BoundaryAmber,
         crimson = WicketCrimson,
+        crimsonDeep = WicketCrimsonDeep,
         textGlare = TextGlare,
         placeholder = TextPlaceholder,
         cardBorder = PitchContainerHigh,
@@ -185,16 +188,18 @@ private val LocalNeonTheme = staticCompositionLocalOf { AppNeonTheme }
  */
 @Composable
 fun CricketCompanionTheme(content: @Composable () -> Unit) {
-    CompositionLocalProvider(
-        LocalNeonTheme provides AppNeonTheme,
-        LocalTextSelectionColors provides NeonSelectionColors
-    ) {
+    CompositionLocalProvider(LocalNeonTheme provides AppNeonTheme) {
         MaterialTheme(
             colorScheme = NeonColorScheme,
             typography = AppTypography,
-            shapes = AppShapes,
-            content = content
-        )
+            shapes = AppShapes
+        ) {
+            // MaterialTheme provides its own text-selection colours, so ours go inside it.
+            CompositionLocalProvider(
+                LocalTextSelectionColors provides NeonSelectionColors,
+                content = content
+            )
+        }
     }
 }
 

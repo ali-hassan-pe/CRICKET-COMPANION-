@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
@@ -90,6 +91,9 @@ fun SquadCard(
             if (squad.isOpen) R.string.setup_squad_hide else R.string.setup_squad_show,
             teamName
         )
+        val toggleState = stringResource(
+            if (squad.isOpen) R.string.setup_squad_state_open else R.string.setup_squad_state_closed
+        )
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -101,6 +105,7 @@ fun SquadCard(
                     onClickLabel = toggleLabel,
                     onClick = onToggle
                 )
+                .semantics { stateDescription = toggleState }
                 .testTag(SetupTestTags.squadToggle(squad.side))
                 .padding(Dimensions.SpacingMediumPlus),
             horizontalArrangement = Arrangement.spacedBy(Dimensions.SpacingMedium),

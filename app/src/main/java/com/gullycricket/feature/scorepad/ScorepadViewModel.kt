@@ -118,6 +118,8 @@ class ScorepadViewModel @Inject constructor(
             ScorepadAction.MenuDismissed -> updateActive { it.copy(menuOpen = false) }
 
             ScorepadAction.SwapStrikeClicked -> {
+                // Only from the open menu: a second tap while it closes would swap them back.
+                if (active()?.menuOpen != true) return
                 updateActive { it.copy(menuOpen = false) }
                 record(MatchEvent.SwapStrike)
             }

@@ -19,7 +19,4 @@ interface CompletedMatchDao {
 
     @Query("DELETE FROM completed_matches WHERE id = :id")
     suspend fun deleteById(id: String)
-
-    @Query("SELECT COUNT(*) FROM completed_matches")
-    suspend fun count(): Int
 }

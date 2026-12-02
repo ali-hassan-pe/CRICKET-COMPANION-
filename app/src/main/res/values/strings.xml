@@ -13,7 +13,7 @@
     <string name="tab_history">History</string>
     <string name="tab_live_no_match">No match in progress yet. Start one below.</string>
     <string name="tab_summary_none">No finished matches yet. Finish one to see its summary.</string>
-    <string name="tab_summary_failed">Couldn\'t open the last summary. Try again.</string>
+    <string name="tab_summary_failed">Couldn’t open the last summary. Try again.</string>
     <string name="tab_live_none">No match in progress.</string>
 
     <!-- Screen 1: Match Setup -->
@@ -31,7 +31,7 @@
     <string name="setup_discard_confirm">Discard</string>
     <string name="setup_discard_cancel">Keep it</string>
     <string name="setup_discard_done">Unfinished match discarded.</string>
-    <string name="setup_discard_failed">Couldn\'t discard the match. Try again.</string>
+    <string name="setup_discard_failed">Couldn’t discard the match. Try again.</string>
     <string name="setup_replace_title">Start a new match?</string>
     <string name="setup_replace_message">Your unfinished match will be deleted.</string>
     <string name="setup_replace_confirm">Start new</string>
@@ -105,6 +105,8 @@
         <item quantity="other">%d named</item>
     </plurals>
     <string name="setup_squad_show">Show %1$s squad</string>
+    <string name="setup_squad_state_open">Expanded</string>
+    <string name="setup_squad_state_closed">Collapsed</string>
     <string name="setup_squad_hide">Hide %1$s squad</string>
     <string name="setup_player_placeholder">Player %1$d</string>
     <string name="setup_player_field">%1$s: name of player %2$d</string>
@@ -123,7 +125,7 @@
     <string name="setup_toss_summary_bat">%1$s won · chose to bat</string>
     <string name="setup_toss_summary_bowl">%1$s won · chose to bowl</string>
     <string name="setup_toss_button">Flip</string>
-    <string name="setup_toss_button_description">Toss the coin</string>
+    <string name="setup_toss_button_description">Flip the coin</string>
     <string name="setup_toss_result_title">%1$s won the toss!</string>
     <string name="setup_toss_result_message">Do they bat or bowl first?</string>
     <string name="setup_toss_bat">Bat</string>
@@ -136,14 +138,14 @@
     <string name="setup_start_saving">Starting…</string>
     <string name="setup_start_hint">Enter two different team names to start</string>
     <string name="setup_start_footer">Saved on this phone · Works offline</string>
-    <string name="setup_error_save_failed">Couldn\'t save the match. Try again.</string>
+    <string name="setup_error_save_failed">Couldn’t save the match. Try again.</string>
     <string name="setup_error_invalid_form">Check the team names and try again.</string>
 
     <!-- Screen 2: Live Scorepad -->
     <string name="scorepad_title">Live Scorepad</string>
     <string name="scorepad_loading">Loading the match…</string>
-    <string name="scorepad_error_not_found">This match isn\'t saved on this phone any more.</string>
-    <string name="scorepad_error_storage">The match couldn\'t be loaded.</string>
+    <string name="scorepad_error_not_found">This match isn’t saved on this phone any more.</string>
+    <string name="scorepad_error_storage">The match couldn’t be loaded.</string>
     <string name="scorepad_back_to_setup">Back to setup</string>
     <string name="tab_summary_after_match">The summary opens when the match ends.</string>
 
@@ -268,7 +270,7 @@
 
     <!-- Picking batters, bowlers, the dismissal and byes -->
     <string name="scorepad_pick_striker">Opening batters: who faces first?</string>
-    <string name="scorepad_pick_non_striker">And who\'s at the other end?</string>
+    <string name="scorepad_pick_non_striker">And who’s at the other end?</string>
     <string name="scorepad_pick_new_batter">Wicket! Who walks in?</string>
     <string name="scorepad_pick_first_bowler">Who bowls the first over?</string>
     <string name="scorepad_pick_next_bowler">Who bowls over %1$d?</string>
@@ -309,14 +311,14 @@
     <string name="scorepad_keep_playing">Keep playing</string>
 
     <!-- SCO-12 and other snackbars -->
-    <string name="scorepad_save_failed">Couldn\'t save that. The score hasn\'t changed.</string>
-    <string name="scorepad_quit_failed">Couldn\'t quit the match. Try again.</string>
+    <string name="scorepad_save_failed">Couldn’t save that. The score hasn’t changed.</string>
+    <string name="scorepad_quit_failed">Couldn’t quit the match. Try again.</string>
 
     <!-- Screen 3: Scorecard Summary -->
     <string name="summary_title">Match Summary</string>
     <string name="summary_loading">Getting the result…</string>
-    <string name="summary_error_not_saved">The result wasn\'t saved. Your match is safe.</string>
-    <string name="summary_error_not_found">This match isn\'t saved on this phone.</string>
+    <string name="summary_error_not_saved">The result wasn’t saved. Your match is safe.</string>
+    <string name="summary_error_not_found">This match isn’t saved on this phone.</string>
     <string name="summary_try_again">Try again</string>
     <string name="summary_back_to_setup">Back to setup</string>
 
@@ -496,13 +498,13 @@
     <string name="summary_undo_message">The result will be removed and the match goes back to the scorepad, one ball earlier.</string>
     <string name="summary_undo_confirm">Undo ball</string>
     <string name="summary_undo_cancel">Keep result</string>
-    <string name="summary_undo_failed">Couldn\'t undo the last ball. The result is still saved.</string>
+    <string name="summary_undo_failed">Couldn’t undo the last ball. The result is still saved.</string>
     <string name="summary_undo_blocked">Finish or discard the match in progress first.</string>
 
     <!-- Screen 4: Match History -->
     <string name="history_title">Match History</string>
     <string name="history_loading">Loading your matches…</string>
-    <string name="history_error">Match history couldn\'t be loaded.</string>
+    <string name="history_error">Match history couldn’t be loaded.</string>
     <string name="history_try_again">Try again</string>
 
     <!-- HIS-05: nothing saved yet -->
@@ -538,11 +540,13 @@
     </plurals>
     <string name="history_clear_confirm">Delete all</string>
     <string name="history_clear_cancel">Cancel</string>
-    <string name="history_clear_failed">Couldn\'t clear history. Your matches are still saved.</string>
+    <string name="history_clear_failed">Couldn’t clear history. Your matches are still saved.</string>
 
     <!-- HIS-02: one match card. The result and story lines reuse the Summary's wording. -->
     <string name="history_today_at">Today, %1$s</string>
     <string name="history_yesterday_at">Yesterday, %1$s</string>
+    <!-- A date and a time of day: "Nov 17, 2026, 5:42 PM". -->
+    <string name="match_date_time">%1$s, %2$s</string>
     <string name="history_latest">Latest</string>
     <!-- "5 ov · 6 players" is the design's shorthand; TalkBack reads summary_format_spoken. -->
     <string name="history_format" tools:ignore="PluralsCandidate">%1$d ov · %2$s</string>
@@ -566,6 +570,6 @@
     <string name="history_swipe_delete">Delete</string>
     <string name="history_deleted">Match deleted</string>
     <string name="history_undo">Undo</string>
-    <string name="history_delete_failed">Couldn\'t delete the match. Try again.</string>
-    <string name="history_restore_failed">Couldn\'t bring the match back.</string>
+    <string name="history_delete_failed">Couldn’t delete the match. Try again.</string>
+    <string name="history_restore_failed">Couldn’t bring the match back.</string>
 </resources>

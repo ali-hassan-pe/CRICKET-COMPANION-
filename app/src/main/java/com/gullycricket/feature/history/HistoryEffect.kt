@@ -14,10 +14,4 @@ sealed interface HistoryEffect {
     data class NavigateToScorepad(val matchId: String) : HistoryEffect
 
     data class ShowSnackbar(val message: UiText) : HistoryEffect
-
-    /**
-     * HIS-07: "Match deleted", with an Undo action that sends
-     * [HistoryAction.UndoDeleteClicked] for [matchId].
-     */
-    data class ShowUndoSnackbar(val matchId: String) : HistoryEffect
 }

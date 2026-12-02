@@ -24,7 +24,9 @@ internal data class HistoryScreenState(
      * Matches swiped away whose deletion is still on its way to the list. Hidden at once, so a
      * swiped card never springs back while storage catches up.
      */
-    val deleting: Set<MatchId> = emptySet()
+    val deleting: Set<MatchId> = emptySet(),
+    /** HIS-07: the match just deleted, while its Undo is offered. */
+    val pendingUndo: MatchId? = null
 )
 
 internal enum class HistoryDialog {

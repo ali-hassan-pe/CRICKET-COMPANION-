@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,12 +18,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxState
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,6 +58,7 @@ import com.gullycricket.feature.history.HistoryTestTags
 import com.gullycricket.feature.history.InningsLineUi
 import com.gullycricket.feature.history.InningsOutcome
 import com.gullycricket.feature.history.MatchCardUi
+import kotlinx.coroutines.flow.first
 
 /**
  * HIS-07: a match card that deletes itself when swiped towards the start edge (left, or right in
@@ -72,13 +75,22 @@ fun SwipeToDeleteCard(
     modifier: Modifier = Modifier
 ) {
     val currentOnDelete by rememberUpdatedState(onDelete)
-    val state = rememberSwipeToDismissBoxState(
-        confirmValueChange = { value ->
-            if (value == SwipeToDismissBoxValue.EndToStart) currentOnDelete()
-            value != SwipeToDismissBoxValue.StartToEnd
-        },
-        positionalThreshold = { distance -> distance * Motion.SWIPE_DELETE_FRACTION }
-    )
+    // Deliberately not remembered across the screen being rebuilt: a card always starts
+    // un-swiped. A card brought back by Undo keeps its match id, and a saved swipe state would
+    // bring it back already swiped off the screen.
+    val state = remember(card.id) {
+        SwipeToDismissBoxState(
+            initialValue = SwipeToDismissBoxValue.Settled,
+            positionalThreshold = { distance -> distance * Motion.SWIPE_DELETE_FRACTION }
+        )
+    }
+    // Deletes once, when the swipe has carried the card past the threshold. Watching the state
+    // (rather than vetoing changes) means a card that comes back is never deleted twice.
+    LaunchedEffect(state) {
+        snapshotFlow { state.currentValue }
+            .first { value -> value == SwipeToDismissBoxValue.EndToStart }
+        currentOnDelete()
+    }
     SwipeToDismissBox(
         state = state,
         backgroundContent = {
@@ -99,7 +111,7 @@ private fun DeleteStrip() {
         modifier = Modifier
             .fillMaxSize()
             .clip(MaterialTheme.shapes.large)
-            .background(colors.crimson)
+            .background(colors.crimsonDeep)
             .padding(horizontal = Dimensions.SpacingXxLarge),
         contentAlignment = Alignment.CenterEnd
     ) {
@@ -124,7 +136,6 @@ private fun DeleteStrip() {
  * how it was won, and both innings in batting order. The whole card opens the scorecard (HIS-04),
  * and TalkBack reads it as one item that announces "Open scorecard" (HIS-10).
  */
-@OptIn(ExperimentalLayoutApi::class) // FlowRow is still experimental in Compose 1.7.
 @Composable
 fun MatchCard(
     card: MatchCardUi,
@@ -186,7 +197,6 @@ fun MatchCard(
 }
 
 /** "Today, 4:45 PM  LATEST" at the start, "5 ov · 6 players" at the end, wrapping when tight. */
-@OptIn(ExperimentalLayoutApi::class) // FlowRow is still experimental in Compose 1.7.
 @Composable
 private fun MetaRow(card: MatchCardUi) {
     val colors = CricketCompanionTheme.colors
@@ -352,7 +362,6 @@ private fun InningsBadge(innings: InningsLineUi) {
 }
 
 /** The team name, a "Won" tag for the winner, and "Batted 1st · RR 12.40". */
-@OptIn(ExperimentalLayoutApi::class) // FlowRow is still experimental in Compose 1.7.
 @Composable
 private fun TeamLines(innings: InningsLineUi, modifier: Modifier = Modifier) {
     val colors = CricketCompanionTheme.colors
@@ -420,7 +429,6 @@ private fun Score(matchId: String, innings: InningsLineUi, modifier: Modifier = 
 }
 
 /** "Swipe to remove" and "SCORECARD SUMMARY ›": hints, since the whole card is the button. */
-@OptIn(ExperimentalLayoutApi::class) // FlowRow is still experimental in Compose 1.7.
 @Composable
 private fun CardFooter(linkColor: Color) {
     val colors = CricketCompanionTheme.colors

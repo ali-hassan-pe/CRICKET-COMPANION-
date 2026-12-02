@@ -33,6 +33,7 @@ import com.gullycricket.core.designsystem.components.AppBottomBarTestTags
 import com.gullycricket.core.designsystem.theme.CricketCompanionTheme
 import com.gullycricket.core.designsystem.theme.Dimensions
 import com.gullycricket.core.navigation.AppTab
+import com.gullycricket.core.ui.UiText
 import com.gullycricket.domain.common.AppError
 import com.gullycricket.domain.match.TeamSide
 import com.gullycricket.domain.scoring.Dismissal
@@ -81,7 +82,7 @@ class SummaryScreenTest : BaseComposeTest() {
 
     private fun MatchScript.ui(undoAllowed: Boolean = true, dialog: SummaryDialog? = null) =
         buildSummaryUiState(
-            SummarySession.Loaded(builder.build(completed()), FINISHED_AT, dialog),
+            SummarySession.Loaded(builder.build(completed()), UiText.Dynamic(FINISHED_AT), dialog),
             undoAllowed
         )
 
@@ -174,13 +175,15 @@ class SummaryScreenTest : BaseComposeTest() {
                 .bowl(Wicket(Dismissal.BOWLED), Wicket(Dismissal.BOWLED), Runs(6), Runs(1))
                 .ui()
         )
-        inner(SummaryTestTags.HEADLINE).assertTextEquals("Royal Challengers won by 1 wicket")
+        inner(SummaryTestTags.HEADLINE)
+            .assertTextEquals(plural(R.plurals.summary_won_by_wickets, 1, "Royal Challengers", 1))
     }
 
     @Test
     fun aOneRunWin_usesTheSingular() {
         showContent(chase().repeat(5, Runs(1)).bowl(Runs(0)).ui())
-        inner(SummaryTestTags.HEADLINE).assertTextEquals("Gully Boys won by 1 run")
+        inner(SummaryTestTags.HEADLINE)
+            .assertTextEquals(plural(R.plurals.summary_won_by_runs, 1, "Gully Boys", 1))
     }
 
     @Test

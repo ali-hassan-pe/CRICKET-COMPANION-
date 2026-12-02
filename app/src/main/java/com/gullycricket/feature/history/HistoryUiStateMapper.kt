@@ -37,7 +37,11 @@ internal fun buildHistoryUiState(
 
     is HistoryFeed.Loaded -> {
         val shown = feed.matches.filter { it.entry.id !in screen.deleting }
-        if (shown.isEmpty()) HistoryUiState.Empty else matches(shown, search, team, screen)
+        if (shown.isEmpty()) {
+            HistoryUiState.Empty(undo = screen.pendingUndo?.value)
+        } else {
+            matches(shown, search, team, screen)
+        }
     }
 }
 
@@ -65,7 +69,8 @@ private fun matches(
         dialog = when (screen.dialog) {
             HistoryDialog.ConfirmClear -> HistoryDialogUi.ConfirmClear(matches = items.size)
             null -> null
-        }
+        },
+        undo = screen.pendingUndo?.value
     )
 }
 

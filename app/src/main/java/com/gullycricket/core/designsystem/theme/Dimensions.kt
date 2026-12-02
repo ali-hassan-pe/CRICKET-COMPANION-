@@ -38,6 +38,14 @@ object Dimensions {
     // Controls. Visual sizes below 48dp still get a 48dp touch target.
     val MinTouchTarget = 48.dp
     val TopBarHeight = 64.dp
+
+    /**
+     * The tab bar's own height, not counting the system's bar below it. Material's own navigation
+     * bar is 80dp tall and offers no way to change that, which left the scorepad too little room
+     * to keep the score and the keys on screen together on a phone. A tab is this tall and a
+     * quarter of the width, so each one is still far above the 48dp touch target minimum.
+     */
+    val BottomBarHeight = 56.dp
     val BrandTileSize = 40.dp
     val TopBarButtonSize = 36.dp
     val IconTileSmall = 28.dp

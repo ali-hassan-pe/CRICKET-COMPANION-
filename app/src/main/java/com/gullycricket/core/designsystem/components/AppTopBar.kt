@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +30,7 @@ import com.gullycricket.R
 import com.gullycricket.core.designsystem.theme.CricketCompanionTheme
 import com.gullycricket.core.designsystem.theme.Dimensions
 import com.gullycricket.core.designsystem.theme.NeonAlpha
+import com.gullycricket.core.designsystem.theme.ScreenTitleMinFontSize
 import com.gullycricket.core.designsystem.theme.ThemePreviews
 
 /**
@@ -80,12 +82,20 @@ fun AppTopBar(
                 )
                 StatusPill(text = stringResource(R.string.status_offline))
             }
+            // One line, shrinking only as far as the bar needs: a long title at large text
+            // sizes used to be cut short, and wrapping it made the bar taller, which left the
+            // scorepad too little room to keep its keys on screen.
+            val titleStyle = MaterialTheme.typography.headlineSmall
             Text(
                 text = title,
-                style = MaterialTheme.typography.headlineSmall,
+                style = titleStyle,
                 color = colors.textGlare,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                autoSize = TextAutoSize.StepBased(
+                    minFontSize = ScreenTitleMinFontSize,
+                    maxFontSize = titleStyle.fontSize
+                ),
                 modifier = Modifier.semantics { heading() }
             )
         }

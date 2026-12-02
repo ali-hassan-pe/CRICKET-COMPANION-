@@ -13,6 +13,10 @@ import com.gullycricket.testing.completed
 import com.gullycricket.testing.match
 import com.gullycricket.testing.matchSettings
 import com.gullycricket.testing.script
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -47,6 +51,22 @@ class UndoMatchResultUseCaseTest {
         assertEquals(6, state.currentInnings.runs)
         assertTrue(state.isReadyToScore)
     }
+
+    @OptIn(ExperimentalCoroutinesApi::class) // advanceUntilIdle, runCurrent
+    @Test
+    fun `closing the summary while undoing still reopens the match and removes its result`() =
+        runTest {
+            active.saveDelayMillis = SLOW_SAVE_MILLIS
+            val undoing = launch { undo()(MatchId(MATCH_ID)) }
+            runCurrent()
+
+            // The screen is closed mid-save: its ViewModel's scope is cancelled.
+            undoing.cancel()
+            advanceUntilIdle()
+
+            assertEquals(finished.events.dropLast(1), active.currentMatch?.events)
+            assertTrue(history.storedMatches.isEmpty())
+        }
 
     @Test
     fun `undo after the umpire ended the match takes back End innings`() = runTest {
@@ -128,5 +148,6 @@ class UndoMatchResultUseCaseTest {
 
     private companion object {
         const val MATCH_ID = "match-1"
+        const val SLOW_SAVE_MILLIS = 1_000L
     }
 }

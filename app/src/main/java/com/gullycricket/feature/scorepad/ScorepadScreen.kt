@@ -1,5 +1,6 @@
 package com.gullycricket.feature.scorepad
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
@@ -121,7 +122,17 @@ fun ScorepadScreen(
     }
     if (state is ScorepadUiState.Ready) {
         ScorepadDialogs(dialog = state.dialog, onAction = onAction)
+        // System Back closes a picker that has a Cancel or Back button, as that button does,
+        // instead of leaving the scorepad with half a ball entered.
+        BackHandler(enabled = state.deck.canCancel()) { onAction(ScorepadAction.PickCancelled) }
     }
+}
+
+/** Pickers with a Cancel or Back button. */
+private fun DeckUi.canCancel(): Boolean = when (this) {
+    DeckUi.PickDismissal, is DeckUi.PickRunOutBatter, DeckUi.PickByes -> true
+    is DeckUi.PickPlayer -> pick == PlayerPick.NON_STRIKER
+    DeckUi.Keypad, is DeckUi.InningsBreak, DeckUi.MatchOver -> false
 }
 
 /**
@@ -363,6 +374,8 @@ private fun ErrorContent(
     Column(
         modifier = modifier
             .fillMaxSize()
+            // Scrolls, so the message and the button are reachable at large text sizes.
+            .verticalScroll(rememberScrollState())
             .padding(Dimensions.SpacingXxLarge)
             .testTag(ScorepadTestTags.ERROR),
         verticalArrangement = Arrangement.spacedBy(

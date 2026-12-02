@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -311,7 +310,6 @@ private fun BatterName(batter: BatterRowUi, modifier: Modifier = Modifier) {
  * label moves to its own line rather than cut the dismissal short.
  */
 // FlowRow is still marked experimental in Compose 1.7; its basic use is settled.
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HowOut(batter: BatterRowUi) {
     val colors = CricketCompanionTheme.colors

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +50,7 @@ import com.gullycricket.R
 import com.gullycricket.core.designsystem.components.rememberPressScale
 import com.gullycricket.core.designsystem.theme.CricketCompanionTheme
 import com.gullycricket.core.designsystem.theme.Dimensions
+import com.gullycricket.core.designsystem.theme.KeyLabelMinFontSize
 import com.gullycricket.core.designsystem.theme.NeonAlpha
 import com.gullycricket.core.designsystem.theme.ThemePreviews
 import com.gullycricket.domain.common.CricketConstants
@@ -340,12 +342,19 @@ private fun ExtraKey(
         contentDescription = stringResource(description),
         modifier = modifier.testTag(tag)
     ) {
+        // One line, shrinking only as far as the key needs: at large text sizes "+1 WD" was
+        // losing its "WD".
+        val style = MaterialTheme.typography.labelMedium
         Text(
             text = stringResource(label).uppercase(),
-            style = MaterialTheme.typography.labelMedium,
+            style = style,
             color = color,
             textAlign = TextAlign.Center,
-            maxLines = 1
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = KeyLabelMinFontSize,
+                maxFontSize = style.fontSize
+            )
         )
     }
 }
@@ -435,7 +444,7 @@ private fun WicketKey(onClick: () -> Unit, compact: Boolean, modifier: Modifier 
                 Text(
                     text = stringResource(R.string.scorepad_wicket_key_caption).uppercase(),
                     style = CricketCompanionTheme.typography.keyCaption,
-                    color = MaterialTheme.colorScheme.onErrorContainer
+                    color = CricketCompanionTheme.colors.textGlare
                 )
             }
         }

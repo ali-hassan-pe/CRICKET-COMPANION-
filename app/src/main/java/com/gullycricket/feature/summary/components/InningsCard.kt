@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -88,7 +87,6 @@ fun InningsCard(innings: InningsUi, compact: Boolean, modifier: Modifier = Modif
 
 /** The pills, team and score: one stop for TalkBack, read as a sentence. */
 // FlowRow is still marked experimental in Compose 1.7; its basic use is settled.
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun InningsHeading(innings: InningsUi, compact: Boolean) {
     val spoken = innings.spoken.asString()
@@ -281,7 +279,6 @@ private fun Score(innings: InningsUi, alignEnd: Boolean) {
 
 /** "Extras: 3 (2 wd, 1 nb, 0 b)" and how the innings ended. */
 // FlowRow is still marked experimental in Compose 1.7; its basic use is settled.
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ExtrasStrip(innings: InningsUi, compact: Boolean) {
     val colors = CricketCompanionTheme.colors

@@ -8,6 +8,7 @@ import com.gullycricket.domain.scoring.MatchEvent.Runs
 import com.gullycricket.testing.completed
 import com.gullycricket.testing.matchSettings
 import com.gullycricket.testing.script
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -72,6 +73,25 @@ class RoomCompletedMatchRepositoryTest {
     }
 
     @Test
+    fun `a database this version can't open becomes a storage error, not a crash`() = runTest {
+        dao.failure = IllegalStateException("A migration from 2 to 1 was required but not found.")
+        val repository = repository()
+
+        assertEquals(DataResult.Error(AppError.Storage), repository.findLatestCompletedMatchId())
+        assertEquals(
+            DataResult.Error(AppError.Storage),
+            repository.saveCompletedMatch(finished.completed())
+        )
+    }
+
+    @Test(expected = CancellationException::class)
+    fun `cancelling a read still cancels it`() = runTest {
+        dao.failure = CancellationException("The screen was closed.")
+
+        repository().findLatestCompletedMatchId()
+    }
+
+    @Test
     fun `a row that can't be read becomes a storage error`() = runTest {
         dao.upsert(finished.completed("match-1").toEntity().copy(events = "{broken"))
 
@@ -86,7 +106,7 @@ class RoomCompletedMatchRepositoryTest {
         private val rows = linkedMapOf<String, CompletedMatchEntity>()
 
         /** When set, every call throws it. */
-        var failure: SQLiteException? = null
+        var failure: RuntimeException? = null
 
         override suspend fun upsert(match: CompletedMatchEntity) {
             failure?.let { throw it }
@@ -106,11 +126,6 @@ class RoomCompletedMatchRepositoryTest {
         override suspend fun deleteById(id: String) {
             failure?.let { throw it }
             rows.remove(id)
-        }
-
-        override suspend fun count(): Int {
-            failure?.let { throw it }
-            return rows.size
         }
     }
 }

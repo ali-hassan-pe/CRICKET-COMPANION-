@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,7 +42,6 @@ import com.gullycricket.feature.summary.SummaryUiState
  * one line ("5 overs per side, 6 players per team"), and when the match finished.
  */
 // FlowRow is still marked experimental in Compose 1.7; its basic use is settled.
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MatchInfoCard(format: FormatUi, modifier: Modifier = Modifier) {
     val colors = CricketCompanionTheme.colors

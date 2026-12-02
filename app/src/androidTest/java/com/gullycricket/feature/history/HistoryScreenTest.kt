@@ -224,7 +224,7 @@ class HistoryScreenTest : BaseComposeTest() {
         val spoken = card(newest).spoken
 
         node(HistoryTestTags.card(id))
-            .assertContentDescriptionEquals(spoken.asString(context))
+            .assertContentDescriptionEquals(spoken.asString(context.resources))
             .assert(
                 SemanticsMatcher("opens with \"Open scorecard\"") { node ->
                     node.config.getOrNull(SemanticsActions.OnClick)?.label ==
@@ -290,7 +290,7 @@ class HistoryScreenTest : BaseComposeTest() {
 
     @Test
     fun theEmptyState_showsTheMessage_andStartsAMatch() {
-        showContent(HistoryUiState.Empty)
+        showContent(HistoryUiState.Empty())
 
         composeTestRule.onNodeWithText(string(R.string.history_empty_title)).assertIsDisplayed()
         composeTestRule.onNodeWithText(string(R.string.history_empty_message)).assertIsDisplayed()
@@ -303,7 +303,7 @@ class HistoryScreenTest : BaseComposeTest() {
 
     @Test
     fun clearHistory_isHiddenWhenTheListIsEmpty() {
-        showScreen(HistoryUiState.Empty)
+        showScreen(HistoryUiState.Empty())
 
         node(HistoryTestTags.EMPTY).assertIsDisplayed()
         node(HistoryTestTags.MENU_BUTTON).assertDoesNotExist()

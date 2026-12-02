@@ -26,6 +26,7 @@ import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
 import com.gullycricket.R
 import com.gullycricket.core.designsystem.components.AppBottomBarTestTags
@@ -436,6 +437,25 @@ class ScorepadScreenTest : BaseComposeTest() {
                 ScorepadAction.PickCancelled,
             actions
         )
+    }
+
+    @Test
+    fun systemBack_onAPicker_cancelsIt_asItsCancelButtonDoes() {
+        showScreen(ready().ui(input = KeypadInput.Byes))
+
+        Espresso.pressBack()
+
+        assertEquals(listOf(ScorepadAction.PickCancelled), actions)
+    }
+
+    @Test
+    fun theMatchOverPanel_opensTheSummary() {
+        showScreen(ready().bowl(Runs(1)).startChase().bowl(Runs(2)).ui())
+
+        node(ScorepadTestTags.MATCH_OVER).assertIsDisplayed()
+        node(ScorepadTestTags.VIEW_SUMMARY).performClick()
+
+        assertEquals(listOf(ScorepadAction.ViewSummaryClicked), actions)
     }
 
     @Test

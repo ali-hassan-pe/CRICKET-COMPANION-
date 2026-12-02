@@ -9,6 +9,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -18,6 +19,8 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -75,6 +78,7 @@ import com.gullycricket.feature.history.components.TeamFilterRow
  * through [onAction] (guidelines §3). On a phone "New match" floats over the list; in landscape
  * it sits beside the list with the search, where it never covers a card.
  */
+@OptIn(ExperimentalLayoutApi::class) // WindowInsets.isImeVisible
 @Composable
 fun HistoryScreen(
     state: HistoryUiState,
@@ -84,6 +88,9 @@ fun HistoryScreen(
 ) {
     BoxWithConstraints(modifier = modifier.testTag(HistoryTestTags.SCREEN)) {
         val twoPanes = useTwoPanes(width = maxWidth, height = maxHeight)
+        // While the keyboard is open it covers the tabs, so they and "New match" step aside and
+        // the list and messages end just above the keyboard.
+        val typing = WindowInsets.isImeVisible
         Scaffold(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
             topBar = {
@@ -94,13 +101,15 @@ fun HistoryScreen(
                 )
             },
             bottomBar = {
-                AppBottomBar(
-                    selected = AppTab.HISTORY,
-                    onTabSelected = { tab -> onAction(HistoryAction.TabSelected(tab)) }
-                )
+                if (!typing) {
+                    AppBottomBar(
+                        selected = AppTab.HISTORY,
+                        onTabSelected = { tab -> onAction(HistoryAction.TabSelected(tab)) }
+                    )
+                }
             },
             floatingActionButton = {
-                if (state is HistoryUiState.Matches && !twoPanes) {
+                if (state is HistoryUiState.Matches && !twoPanes && !typing) {
                     NewMatchButton(onClick = { onAction(HistoryAction.NewMatchClicked) })
                 }
             },
@@ -111,7 +120,8 @@ fun HistoryScreen(
                 onAction = onAction,
                 modifier = Modifier
                     .padding(innerPadding)
-                    .consumeWindowInsets(innerPadding),
+                    .consumeWindowInsets(innerPadding)
+                    .imePadding(),
                 twoPanes = twoPanes
             )
         }
@@ -157,7 +167,7 @@ fun HistoryContent(
 
             HistoryUiState.Error -> ErrorContent(onAction = onAction)
 
-            HistoryUiState.Empty -> EmptyContent(onAction = onAction)
+            is HistoryUiState.Empty -> EmptyContent(onAction = onAction)
 
             is HistoryUiState.Matches -> MatchesContent(
                 state = target,
@@ -564,7 +574,7 @@ private fun HistoryNothingFoundPreview() {
 @Composable
 private fun HistoryEmptyPreview() {
     CricketCompanionTheme {
-        HistoryScreen(state = HistoryUiState.Empty, onAction = {})
+        HistoryScreen(state = HistoryUiState.Empty(), onAction = {})
     }
 }
 

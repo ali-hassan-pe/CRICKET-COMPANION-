@@ -1,6 +1,6 @@
 package com.gullycricket.core.ui
 
-import android.content.Context
+import android.content.res.Resources
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
@@ -24,14 +24,14 @@ sealed interface UiText {
 
     @Immutable
     data class StringResource(
-        @StringRes val id: Int,
+        @param:StringRes val id: Int,
         val args: ImmutableList<Any> = persistentListOf()
     ) : UiText
 
     /** Text with a count, worded to match it: "1 wicket", "5 wickets". */
     @Immutable
     data class PluralResource(
-        @PluralsRes val id: Int,
+        @param:PluralsRes val id: Int,
         val quantity: Int,
         val args: ImmutableList<Any> = persistentListOf()
     ) : UiText
@@ -44,19 +44,22 @@ fun UiText.asString(): String = when (this) {
     is UiText.PluralResource -> pluralStringResource(id, quantity, *resolve(args))
 }
 
-/** For code outside composition, such as showing a snackbar from an effect. */
-fun UiText.asString(context: Context): String = when (this) {
+/**
+ * For code outside composition, such as showing a snackbar from an effect. Pass
+ * `LocalResources.current`, which follows configuration changes (unlike a Context's resources).
+ */
+fun UiText.asString(resources: Resources): String = when (this) {
     is UiText.Dynamic -> value
 
-    is UiText.StringResource -> context.getString(id, *resolve(args, context))
+    is UiText.StringResource -> resources.getString(id, *resolve(args, resources))
 
     is UiText.PluralResource ->
-        context.resources.getQuantityString(id, quantity, *resolve(args, context))
+        resources.getQuantityString(id, quantity, *resolve(args, resources))
 }
 
 @Composable
 private fun resolve(args: ImmutableList<Any>): Array<Any> =
     args.map { arg -> if (arg is UiText) arg.asString() else arg }.toTypedArray()
 
-private fun resolve(args: ImmutableList<Any>, context: Context): Array<Any> =
-    args.map { arg -> if (arg is UiText) arg.asString(context) else arg }.toTypedArray()
+private fun resolve(args: ImmutableList<Any>, resources: Resources): Array<Any> =
+    args.map { arg -> if (arg is UiText) arg.asString(resources) else arg }.toTypedArray()

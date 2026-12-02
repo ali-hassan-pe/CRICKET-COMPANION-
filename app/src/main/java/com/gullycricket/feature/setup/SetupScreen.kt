@@ -4,6 +4,7 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -65,6 +67,7 @@ import com.gullycricket.feature.setup.components.TossCard
  * Screen 1, Match Setup. Stateless: it draws [state] and reports every tap through [onAction]
  * (guidelines §3).
  */
+@OptIn(ExperimentalLayoutApi::class) // WindowInsets.isImeVisible
 @Composable
 fun SetupScreen(
     state: SetupUiState,
@@ -72,15 +75,20 @@ fun SetupScreen(
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
 ) {
+    // While the keyboard is open it covers the tabs, so they step aside and messages show just
+    // above the keyboard.
+    val typing = WindowInsets.isImeVisible
     Scaffold(
         modifier = modifier.testTag(SetupTestTags.SCREEN),
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = { SetupTopBar(onProfileClick = { onAction(SetupAction.ProfileClicked) }) },
         bottomBar = {
-            AppBottomBar(
-                selected = AppTab.SETUP,
-                onTabSelected = { tab -> onAction(SetupAction.TabSelected(tab)) }
-            )
+            if (!typing) {
+                AppBottomBar(
+                    selected = AppTab.SETUP,
+                    onTabSelected = { tab -> onAction(SetupAction.TabSelected(tab)) }
+                )
+            }
         },
         snackbarHost = { NeonSnackbarHost(snackbarHostState) }
     ) { innerPadding ->

@@ -13,6 +13,9 @@ sealed interface HistoryAction {
     /** HIS-07: "Undo" on the "Match deleted" snackbar. */
     data class UndoDeleteClicked(val matchId: String) : HistoryAction
 
+    /** HIS-07: "Match deleted" closed without Undo; the match can no longer come back. */
+    data class UndoExpired(val matchId: String) : HistoryAction
+
     /** HIS-05's "Start a match", and the floating "New match" button. */
     data object NewMatchClicked : HistoryAction
 

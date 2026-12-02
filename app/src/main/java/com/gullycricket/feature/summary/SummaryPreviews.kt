@@ -1,5 +1,6 @@
 package com.gullycricket.feature.summary
 
+import com.gullycricket.core.ui.UiText
 import com.gullycricket.domain.common.AppError
 import com.gullycricket.domain.history.CompletedMatch
 import com.gullycricket.domain.history.totals
@@ -110,5 +111,5 @@ internal object SummaryPreviews {
     }
 
     private const val PREVIEW_TIME_MILLIS = 1_795_711_500_000L
-    private const val PREVIEW_TIME = "Nov 26, 2026, 4:45 PM"
+    private val PREVIEW_TIME = UiText.Dynamic("Nov 26, 2026, 4:45 PM")
 }

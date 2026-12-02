@@ -18,6 +18,10 @@ import com.gullycricket.testing.MatchScript
 import com.gullycricket.testing.match
 import com.gullycricket.testing.matchSettings
 import com.gullycricket.testing.script
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -152,6 +156,21 @@ class FinishMatchUseCaseTest {
         assertTrue(history.savedMatches.isEmpty())
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class) // advanceUntilIdle, runCurrent
+    @Test
+    fun `closing the summary while the result is saving still finishes the match`() = runTest {
+        history.saveDelayMillis = SLOW_SAVE_MILLIS
+        val finishing = launch { finishMatch()(MatchId(MATCH_ID)) }
+        runCurrent()
+
+        // The screen is closed mid-save: its ViewModel's scope is cancelled.
+        finishing.cancel()
+        advanceUntilIdle()
+
+        assertEquals(MATCH_ID, history.storedMatches.single().id.value)
+        assertNull(active.currentMatch)
+    }
+
     @Test
     fun `a storage error while reading the unfinished match is reported`() = runTest {
         active.readError = AppError.Storage
@@ -163,5 +182,6 @@ class FinishMatchUseCaseTest {
     private companion object {
         const val MATCH_ID = "match-1"
         const val LATER_MILLIS = 60_000L
+        const val SLOW_SAVE_MILLIS = 1_000L
     }
 }

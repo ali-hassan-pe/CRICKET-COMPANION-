@@ -1,5 +1,6 @@
 package com.gullycricket.feature.summary
 
+import com.gullycricket.core.ui.UiText
 import com.gullycricket.domain.common.AppError
 import com.gullycricket.domain.match.MatchId
 import com.gullycricket.domain.summary.MatchSummary
@@ -13,7 +14,7 @@ internal sealed interface SummarySession {
     data class Loaded(
         val summary: MatchSummary,
         /** When the match finished, already formatted for the phone's language and zone. */
-        val finishedAt: String,
+        val finishedAt: UiText,
         val dialog: SummaryDialog? = null,
         /** Undo is running; the button waits. */
         val isUndoing: Boolean = false

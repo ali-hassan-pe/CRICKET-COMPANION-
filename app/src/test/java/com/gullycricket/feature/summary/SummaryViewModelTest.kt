@@ -57,7 +57,7 @@ class SummaryViewModelTest {
 
     private var active = FakeActiveMatchRepository(finishedMatch)
     private var history = FakeCompletedMatchRepository()
-    private val formatter = MatchTimeFormatter { millis -> "time $millis" }
+    private val formatter = MatchTimeFormatter { millis -> UiText.Dynamic("time $millis") }
     private val effects = mutableListOf<SummaryEffect>()
 
     private fun createViewModel(matchId: String? = MATCH_ID): SummaryViewModel {

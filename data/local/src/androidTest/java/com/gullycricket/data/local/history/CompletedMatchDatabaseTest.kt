@@ -67,7 +67,7 @@ class CompletedMatchDatabaseTest {
 
         repository.saveCompletedMatch(again)
 
-        assertEquals(1, dao.count())
+        assertEquals(1, database.finishedMatchRows())
         assertEquals(DataResult.Success(again), repository.findCompletedMatch(MatchId("match-1")))
     }
 
@@ -95,7 +95,7 @@ class CompletedMatchDatabaseTest {
 
         repository.deleteCompletedMatch(MatchId("match-1"))
 
-        assertEquals(1, dao.count())
+        assertEquals(1, database.finishedMatchRows())
         assertNull(dao.findById("match-1"))
         assertEquals("match-2", dao.findById("match-2")?.id)
     }

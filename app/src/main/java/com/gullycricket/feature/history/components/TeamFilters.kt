@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -67,7 +66,6 @@ fun TeamFilterRow(
 }
 
 /** The same filters beside the list in landscape, wrapping onto as many lines as they need. */
-@OptIn(ExperimentalLayoutApi::class) // FlowRow is still experimental in Compose 1.7.
 @Composable
 fun TeamFilterFlow(
     filters: ImmutableList<TeamFilterUi>,

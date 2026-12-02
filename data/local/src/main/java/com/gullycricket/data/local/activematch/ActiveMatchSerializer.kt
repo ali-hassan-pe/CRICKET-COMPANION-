@@ -9,7 +9,12 @@ import kotlinx.serialization.json.Json
 /** Reads and writes [StoredActiveMatch] as JSON for DataStore. */
 object ActiveMatchSerializer : Serializer<StoredActiveMatch> {
 
-    private val json = Json { ignoreUnknownKeys = true }
+    // Every field is written, defaults included, so changing a default later can't change what
+    // an old file means. Fields this version doesn't know (from a newer one) are skipped.
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     override val defaultValue: StoredActiveMatch = StoredActiveMatch()
 

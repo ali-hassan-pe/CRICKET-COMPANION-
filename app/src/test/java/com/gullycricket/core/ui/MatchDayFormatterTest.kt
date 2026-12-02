@@ -7,21 +7,24 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** HIS-02: "Today, 4:45 PM", "Yesterday, ..." or the full date, in the phone's zone. */
+/** HIS-02: "Today, 4:45 PM", "Yesterday, ..." or the full date, in the phone's zone and clock. */
 class MatchDayFormatterTest {
 
     /** 26 November 2026, 16:45 UTC: "now" in every test. */
     private val now = 1_795_711_500_000L
     private val hour = 3_600_000L
 
-    private fun formatter(zone: String = "UTC") =
-        LocalMatchDayFormatter({ Locale.US }, { TimeZone.getTimeZone(zone) })
+    private fun formatter(
+        zone: String = "UTC",
+        locale: Locale = Locale.US,
+        is24Hour: Boolean = false
+    ) = LocalMatchDayFormatter({ locale }, { TimeZone.getTimeZone(zone) }, { is24Hour })
 
-    /** The resource used, and the time or date it was given. */
+    /** The resource used, and the time or date and time it was given. */
     private fun UiText.parts(): Pair<Int?, String> = when (this) {
-        is UiText.StringResource -> id to args.single().toString()
+        is UiText.StringResource -> id to args.joinToString(", ")
         is UiText.Dynamic -> null to value
-        is UiText.PluralResource -> id to args.single().toString()
+        is UiText.PluralResource -> id to args.joinToString(", ")
     }
 
     @Test
@@ -29,8 +32,7 @@ class MatchDayFormatterTest {
         val (id, time) = formatter().format(now - 6 * hour, now).parts()
 
         assertEquals(R.string.history_today_at, id)
-        assertTrue(time, time.startsWith("10:45"))
-        assertTrue(time, time.endsWith("AM"))
+        assertEquals("10:45 AM", time)
     }
 
     @Test
@@ -38,8 +40,7 @@ class MatchDayFormatterTest {
         val (id, time) = formatter().format(now - 20 * hour, now).parts()
 
         assertEquals(R.string.history_yesterday_at, id)
-        assertTrue(time, time.startsWith("8:45"))
-        assertTrue(time, time.endsWith("PM"))
+        assertEquals("8:45 PM", time)
     }
 
     @Test
@@ -48,9 +49,26 @@ class MatchDayFormatterTest {
 
         val (id, text) = formatter().format(nineDaysAgo, now).parts()
 
-        assertEquals(null, id)
-        assertTrue(text, text.contains("Nov 17, 2026"))
-        assertTrue(text, text.contains("5:42"))
+        assertEquals(R.string.match_date_time, id)
+        assertEquals("Nov 17, 2026, 5:42 PM", text)
+    }
+
+    @Test
+    fun `a phone on the 24-hour clock gets 24-hour times`() {
+        val (_, today) = formatter(is24Hour = true).format(now - 6 * hour, now).parts()
+        val (_, older) = formatter(is24Hour = true).format(now - 9 * 24 * hour, now).parts()
+
+        assertEquals("10:45", today)
+        assertEquals("Nov 17, 2026, 16:45", older)
+    }
+
+    @Test
+    fun `dates are written the region's way`() {
+        val nineDaysAgo = now - 9 * 24 * hour + 57 * 60_000L
+
+        val (_, british) = formatter(locale = Locale.UK).format(nineDaysAgo, now).parts()
+
+        assertTrue(british, british.startsWith("17 Nov 2026"))
     }
 
     @Test
@@ -63,7 +81,7 @@ class MatchDayFormatterTest {
 
         assertEquals(R.string.history_yesterday_at, utc.first)
         assertEquals(R.string.history_today_at, karachi.first)
-        assertTrue(karachi.second, karachi.second.startsWith("1:45"))
+        assertEquals("1:45 AM", karachi.second)
     }
 
     @Test
@@ -80,14 +98,7 @@ class MatchDayFormatterTest {
     fun `a time after now, from a clock moved back, shows the full date`() {
         val (id, text) = formatter().format(now + 48 * hour, now).parts()
 
-        assertEquals(null, id)
-        assertTrue(text, text.contains("Nov 28, 2026"))
-    }
-
-    @Test
-    fun `the default formatter uses the phone's own settings`() {
-        val (id, _) = LocalMatchDayFormatter().format(now, now).parts()
-
-        assertEquals(R.string.history_today_at, id)
+        assertEquals(R.string.match_date_time, id)
+        assertTrue(text, text.startsWith("Nov 28, 2026"))
     }
 }

@@ -11,6 +11,7 @@ import com.gullycricket.domain.history.CompletedMatchWriter
 import com.gullycricket.domain.match.MatchId
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
@@ -22,7 +23,7 @@ import kotlinx.coroutines.withContext
 @Singleton
 class RoomCompletedMatchRepository @Inject constructor(
     private val dao: CompletedMatchDao,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher
 ) : CompletedMatchReader,
     CompletedMatchWriter,
     CompletedMatchRemover {
@@ -47,6 +48,12 @@ class RoomCompletedMatchRepository @Inject constructor(
                 DataResult.Error(AppError.Storage)
             } catch (exception: IllegalArgumentException) {
                 // A row this version of the app can't read, for example damaged JSON.
+                DataResult.Error(AppError.Storage)
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: IllegalStateException) {
+                // A database this version can't open, for example one restored from a newer
+                // version of the app: Room refuses it rather than guess.
                 DataResult.Error(AppError.Storage)
             }
         }

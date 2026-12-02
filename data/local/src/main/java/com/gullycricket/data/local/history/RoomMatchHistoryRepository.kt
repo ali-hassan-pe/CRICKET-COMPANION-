@@ -9,6 +9,7 @@ import com.gullycricket.domain.history.MatchHistoryEntry
 import com.gullycricket.domain.history.MatchHistoryReader
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -25,7 +26,7 @@ import kotlinx.coroutines.withContext
 @Singleton
 class RoomMatchHistoryRepository @Inject constructor(
     private val dao: MatchHistoryDao,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher
 ) : MatchHistoryReader,
     MatchHistoryCleaner {
 
@@ -35,7 +36,8 @@ class RoomMatchHistoryRepository @Inject constructor(
             DataResult.Success(rows.mapNotNull { it.toEntryOrNull() })
         }
         .catch { exception ->
-            if (exception !is SQLiteException) throw exception
+            // A database failure, or one this version can't open: a storage error.
+            if (!exception.isStorageFailure()) throw exception
             emit(DataResult.Error(AppError.Storage))
         }
         .flowOn(ioDispatcher)
@@ -44,10 +46,17 @@ class RoomMatchHistoryRepository @Inject constructor(
         try {
             dao.deleteAll()
             DataResult.Success(Unit)
-        } catch (exception: SQLiteException) {
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: RuntimeException) {
+            if (!exception.isStorageFailure()) throw exception
             DataResult.Error(AppError.Storage)
         }
     }
+
+    /** A database failure, or a database this version of the app can't open. */
+    private fun Throwable.isStorageFailure(): Boolean =
+        this is SQLiteException || (this is IllegalStateException && this !is CancellationException)
 
     private fun MatchHistoryRow.toEntryOrNull(): MatchHistoryEntry? = try {
         toHistoryEntry()

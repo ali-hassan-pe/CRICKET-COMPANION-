@@ -5,7 +5,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -14,16 +14,22 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.platform.app.InstrumentationRegistry
+import com.gullycricket.di.CoinTossModule
 import com.gullycricket.domain.match.TeamSide
+import com.gullycricket.domain.setup.CoinFace
+import com.gullycricket.domain.setup.CoinTosser
 import com.gullycricket.feature.history.HistoryTestTags
 import com.gullycricket.feature.scorepad.PlayerPick
 import com.gullycricket.feature.scorepad.ScorepadTestTags
 import com.gullycricket.feature.setup.SetupTestTags
 import com.gullycricket.feature.summary.SummaryListKeys
 import com.gullycricket.feature.summary.SummaryTestTags
+import com.gullycricket.testing.FakeCoinTosser
 import com.gullycricket.testing.FakeCompletedMatchRepository
+import dagger.hilt.android.testing.BindValue
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.UninstallModules
 import javax.inject.Inject
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -36,7 +42,13 @@ import org.junit.Test
  * match again, and New match. The real app, with in-memory storage.
  */
 @HiltAndroidTest
+@UninstallModules(CoinTossModule::class)
 class FullJourneyTest {
+
+    /** A coin that always lands the same way, so the journey is the same on every run (§7.2). */
+    @BindValue
+    @JvmField
+    val coinTosser: CoinTosser = FakeCoinTosser(CoinFace.HEADS)
 
     @get:Rule(order = 0)
     val hiltRule = HiltAndroidRule(this)
@@ -60,7 +72,8 @@ class FullJourneyTest {
 
     @Test
     fun aWholeMatch_fromSetupToHistory_andBackToANewMatch() {
-        // Setup: names, one over, and the toss. The coin is real, so either team may bat first.
+        // Setup: names, one over, and the toss. The coin is fixed, so the journey is the same
+        // every run; which side it gives is read from the screen, as a user would.
         node(SetupTestTags.teamField(TeamSide.TEAM_ONE)).performTextInput(TEAM_ONE)
         node(SetupTestTags.teamField(TeamSide.TEAM_TWO)).performTextInput(TEAM_TWO)
         node(SetupTestTags.OVERS_SLIDER).performScrollTo()

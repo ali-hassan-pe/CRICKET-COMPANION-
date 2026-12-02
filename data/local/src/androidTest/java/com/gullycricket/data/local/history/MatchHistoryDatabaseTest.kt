@@ -100,7 +100,7 @@ class MatchHistoryDatabaseTest {
         assertEquals(DataResult.Success(Unit), history.clearMatchHistory())
 
         assertEquals(entries(), history.observeMatchHistory().first())
-        assertEquals(0, database.completedMatchDao().count())
+        assertEquals(0, database.finishedMatchRows())
     }
 
     @Test

@@ -13,13 +13,18 @@ import com.gullycricket.domain.match.MatchId
 import com.gullycricket.domain.result.ResultCalculator
 import com.gullycricket.domain.scoring.ScoringEngine
 import javax.inject.Inject
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 
 /**
  * Finishes the unfinished match (SUM-06, SUM-07): works out the result, saves the match to
  * history, and only then clears the unfinished match. If saving fails, the unfinished match is
  * kept, so nothing is lost and the user can try again. History keeps one row per match id, so
  * finishing the same match twice still leaves one row.
+ *
+ * Once saving starts it runs to the end, even if the screen that asked is closed part-way and
+ * its scope is cancelled: otherwise a finished match could be left looking unfinished.
  */
 class FinishMatchUseCase @Inject constructor(
     private val activeMatchReader: ActiveMatchReader,
@@ -37,15 +42,17 @@ class FinishMatchUseCase @Inject constructor(
         // Not saved, or still being played: there is no result to show (SUM-10).
         val completed = active?.takeIf { it.id == id }?.let(::complete)
             ?: return DataResult.Error(AppError.NotFound)
-        return when (val saved = completedMatchWriter.saveCompletedMatch(completed)) {
-            is DataResult.Success -> {
-                // The result is safe in history now. If clearing fails, the next load of this
-                // summary clears it (LoadSummaryUseCase).
-                activeMatchWriter.clearActiveMatch()
-                DataResult.Success(completed)
-            }
+        return withContext(NonCancellable) {
+            when (val saved = completedMatchWriter.saveCompletedMatch(completed)) {
+                is DataResult.Success -> {
+                    // The result is safe in history now. If clearing fails, the next load of
+                    // this summary clears it (LoadSummaryUseCase).
+                    activeMatchWriter.clearActiveMatch()
+                    DataResult.Success(completed)
+                }
 
-            is DataResult.Error -> saved
+                is DataResult.Error -> saved
+            }
         }
     }
 

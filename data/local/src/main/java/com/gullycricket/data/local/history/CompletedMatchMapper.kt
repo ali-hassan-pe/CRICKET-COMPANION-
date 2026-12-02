@@ -19,7 +19,12 @@ import kotlinx.serialization.json.Json
 // understand (damaged JSON, an unknown code) throws IllegalArgumentException, which the
 // repository reports as a storage error.
 
-private val json = Json { ignoreUnknownKeys = true }
+// Every field is written, defaults included, so changing a default later can't change what a
+// saved match means. Fields this version doesn't know (from a newer one) are skipped.
+private val json = Json {
+    ignoreUnknownKeys = true
+    encodeDefaults = true
+}
 private val namesSerializer = ListSerializer(String.serializer())
 private val eventsSerializer = ListSerializer(StoredEvent.serializer())
 

@@ -135,7 +135,7 @@ private fun lastBallLine(chase: Chase): UiText = UiText.StringResource(
 
 // SUM-03
 
-private fun format(settings: MatchSettings, finishedAt: String): FormatUi {
+private fun format(settings: MatchSettings, finishedAt: UiText): FormatUi {
     val overs = settings.oversPerInnings
     val players = settings.playersPerSide
     return FormatUi(
@@ -152,7 +152,7 @@ private fun format(settings: MatchSettings, finishedAt: String): FormatUi {
                 count(R.plurals.summary_players, players)
             )
         ),
-        finishedAt = UiText.Dynamic(finishedAt)
+        finishedAt = finishedAt
     )
 }
 

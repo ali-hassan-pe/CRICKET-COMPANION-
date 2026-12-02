@@ -25,7 +25,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -167,14 +166,16 @@ private fun TossBar(toss: TossUi, onFlip: () -> Unit) {
 }
 
 /**
- * The coin spins twice on every new toss. It remembers the last toss it spun for, so turning
- * the phone does not spin it again. The spin runs in the draw phase only.
+ * The coin spins twice on every new toss. It starts from the toss count it is first shown with,
+ * so a screen rebuilt after turning the phone does not spin it again, and one rebuilt after the
+ * app was closed in the background (the count starts again) still spins on the next toss. The
+ * spin runs in the draw phase only.
  */
 @Composable
 private fun TossCoin(flips: Int) {
     val colors = CricketCompanionTheme.colors
     val rotation = remember { Animatable(0f) }
-    var spunFor by rememberSaveable { mutableIntStateOf(flips) }
+    var spunFor by remember { mutableIntStateOf(flips) }
     LaunchedEffect(flips) {
         if (flips > spunFor) {
             spunFor = flips
@@ -285,11 +286,7 @@ private fun BattingOption(
             Text(
                 text = stringResource(R.string.setup_bats_first).uppercase(),
                 style = MaterialTheme.typography.labelSmall,
-                color = if (selected) {
-                    colors.ink.copy(alpha = NeonAlpha.INK_MUTED)
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                }
+                color = if (selected) colors.ink else MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
                 text = team.displayName.asString(),

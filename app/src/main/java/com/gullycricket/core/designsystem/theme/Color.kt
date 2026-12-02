@@ -53,8 +53,11 @@ internal val TextGlare = Color(0xFFFFFFFF)
 internal val TextOnSurface = Color(0xFFDCE2F8)
 internal val TextDim = Color(0xFF8E9BB0)
 
-/** Placeholder text: dimmer than labels so it never reads as typed text, still 3.6:1. */
-internal val TextPlaceholder = Color(0xFF6B778C)
+/**
+ * Placeholder text: dimmer than labels (5.8:1) so it never reads as typed text, yet still 4.7:1
+ * on the input fields, which meets WCAG AA for small text.
+ */
+internal val TextPlaceholder = Color(0xFF7D8AA0)
 
 /** The opacity steps the design uses for tints, borders, glows and scrims. */
 object NeonAlpha {

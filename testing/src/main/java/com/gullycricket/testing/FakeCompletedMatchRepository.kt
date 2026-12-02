@@ -11,6 +11,7 @@ import com.gullycricket.domain.history.MatchHistoryEntry
 import com.gullycricket.domain.history.MatchHistoryReader
 import com.gullycricket.domain.history.toHistoryEntry
 import com.gullycricket.domain.match.MatchId
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emitAll
@@ -58,7 +59,11 @@ class FakeCompletedMatchRepository(vararg initialMatches: CompletedMatch) :
     val savedMatches: List<CompletedMatch>
         get() = saveRequests.value
 
+    /** How long each save takes, in virtual time, to test what happens while one is running. */
+    var saveDelayMillis: Long = 0
+
     override suspend fun saveCompletedMatch(match: CompletedMatch): DataResult<Unit> {
+        if (saveDelayMillis > 0) delay(saveDelayMillis)
         saveRequests.update { it + match }
         val error = saveError
         if (error != null) return DataResult.Error(error)

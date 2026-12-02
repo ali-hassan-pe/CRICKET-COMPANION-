@@ -46,7 +46,7 @@ import kotlinx.coroutines.launch
  * or deleted (HIS-03), and builds each match's card once per change, off the main thread. The
  * search and team filter survive the app being closed in the background.
  */
-@OptIn(ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalCoroutinesApi::class) // flatMapLatest
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
@@ -57,7 +57,7 @@ class HistoryViewModel @Inject constructor(
     private val findLatestFinishedMatch: FindLatestFinishedMatchUseCase,
     private val dayFormatter: MatchDayFormatter,
     private val clock: Clock,
-    @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher,
+    @param:DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher,
     observeActiveMatch: ObserveActiveMatchUseCase
 ) : ViewModel() {
 
@@ -124,6 +124,8 @@ class HistoryViewModel @Inject constructor(
 
             is HistoryAction.UndoDeleteClicked -> undoDelete(MatchId(action.matchId))
 
+            is HistoryAction.UndoExpired -> undoExpired(MatchId(action.matchId))
+
             HistoryAction.NewMatchClicked -> send(HistoryEffect.NavigateToSetup)
 
             is HistoryAction.SearchChanged -> changeSearch(action.text)
@@ -179,7 +181,7 @@ class HistoryViewModel @Inject constructor(
             when (val result = deleteMatch(id)) {
                 is DataResult.Success -> result.data?.let { match ->
                     lastDeleted = match
-                    effectChannel.send(HistoryEffect.ShowUndoSnackbar(id.value))
+                    screen.update { it.copy(pendingUndo = id) }
                 }
 
                 is DataResult.Error -> {
@@ -194,12 +196,20 @@ class HistoryViewModel @Inject constructor(
     private fun undoDelete(id: MatchId) {
         val match = lastDeleted?.takeIf { it.id == id } ?: return
         lastDeleted = null
+        screen.update { it.copy(pendingUndo = null) }
         viewModelScope.launch {
             when (restoreMatch(match)) {
                 is DataResult.Success -> screen.update { it.copy(deleting = it.deleting - id) }
                 is DataResult.Error -> effectChannel.send(snackbar(R.string.history_restore_failed))
             }
         }
+    }
+
+    /** The Undo message closed on its own: that deletion is final. */
+    private fun undoExpired(id: MatchId) {
+        if (screen.value.pendingUndo != id) return
+        lastDeleted = null
+        screen.update { it.copy(pendingUndo = null) }
     }
 
     /** HIS-06: only after "Delete all" in the dialog, and only once. */

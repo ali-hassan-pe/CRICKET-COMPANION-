@@ -466,6 +466,31 @@ class ScorepadViewModelTest {
         assertFalse(viewModel.ready.menu.isOpen)
     }
 
+    @Test
+    fun `a second swap tap while the menu closes swaps only once`() = runTest {
+        val viewModel = open(readyScript())
+
+        tap(
+            viewModel,
+            ScorepadAction.MenuClicked,
+            ScorepadAction.SwapStrikeClicked,
+            ScorepadAction.SwapStrikeClicked
+        )
+
+        assertEquals(1, savedEvents.count { it == MatchEvent.SwapStrike })
+    }
+
+    @Test
+    fun `closing the menu without choosing changes nothing`() = runTest {
+        val viewModel = open(readyScript())
+        val before = savedEvents
+
+        tap(viewModel, ScorepadAction.MenuClicked, ScorepadAction.MenuDismissed)
+
+        assertFalse(viewModel.ready.menu.isOpen)
+        assertEquals(before, savedEvents)
+    }
+
     // Innings break and the end of the match (SCO-06, SCO-07)
 
     @Test
@@ -494,6 +519,36 @@ class ScorepadViewModelTest {
         open(readyScript().bowl(Runs(1)).startChase().bowl(Runs(4)))
 
         assertEquals(listOf(ScorepadEffect.NavigateToSummary(MATCH_ID)), effects)
+    }
+
+    @Test
+    fun `when the match is over, its panel button and the summary tab open the summary`() =
+        runTest {
+            val viewModel = open(readyScript().bowl(Runs(1)).startChase().bowl(Runs(4)))
+            effects.clear()
+
+            tap(
+                viewModel,
+                ScorepadAction.ViewSummaryClicked,
+                ScorepadAction.TabSelected(AppTab.SUMMARY)
+            )
+
+            assertEquals(
+                listOf(
+                    ScorepadEffect.NavigateToSummary(MATCH_ID),
+                    ScorepadEffect.NavigateToSummary(MATCH_ID)
+                ),
+                effects
+            )
+        }
+
+    @Test
+    fun `while the match is on, the summary button does nothing`() = runTest {
+        val viewModel = open(readyScript())
+
+        tap(viewModel, ScorepadAction.ViewSummaryClicked)
+
+        assertTrue(effects.isEmpty())
     }
 
     // Top bar and tabs

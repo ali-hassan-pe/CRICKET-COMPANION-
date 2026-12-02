@@ -1,6 +1,6 @@
+// Android Gradle Plugin 9 compiles Kotlin itself, so there is no Kotlin Android plugin here.
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.parcelize)
@@ -12,12 +12,12 @@ plugins {
 
 android {
     namespace = "com.gullycricket"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.gullycricket"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "com.gullycricket.HiltTestRunner"
@@ -26,6 +26,8 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            // Drops resources nothing references (libraries ship many), after R8 drops the code.
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -54,6 +56,14 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
         animationsDisabled = true
+    }
+
+    // The app is English only and sets English text rules itself (core/ui/EnglishText.kt), so
+    // the bundle keeps its one language in the base APK instead of splitting it out.
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     lint {
@@ -111,7 +121,6 @@ kover {
 dependencies {
     implementation(project(":domain"))
     implementation(project(":data:local"))
-    implementation(project(":core"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.core.ktx)
@@ -121,7 +130,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)

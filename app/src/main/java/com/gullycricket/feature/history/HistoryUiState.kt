@@ -15,9 +15,9 @@ sealed interface HistoryUiState {
     @Immutable
     data object Error : HistoryUiState
 
-    /** HIS-05: no finished match is saved yet. */
+    /** HIS-05: no finished match is saved yet. [undo] as in [Matches]. */
     @Immutable
-    data object Empty : HistoryUiState
+    data class Empty(val undo: String? = null) : HistoryUiState
 
     /** HIS-02: the saved matches, newest first, narrowed by the search and team filters. */
     @Immutable
@@ -28,9 +28,22 @@ sealed interface HistoryUiState {
         /** Empty when the search and filter leave nothing. */
         val cards: ImmutableList<MatchCardUi>,
         val isMenuOpen: Boolean,
-        val dialog: HistoryDialogUi?
+        val dialog: HistoryDialogUi?,
+        /**
+         * HIS-07: the match just deleted, while "Match deleted" with Undo shows; null otherwise.
+         * Kept in the state, so the message comes back when the screen is rebuilt (rotation).
+         */
+        val undo: String? = null
     ) : HistoryUiState
 }
+
+/** The match whose deletion can still be undone, whatever the screen shows. */
+val HistoryUiState.pendingUndo: String?
+    get() = when (this) {
+        is HistoryUiState.Empty -> undo
+        is HistoryUiState.Matches -> undo
+        HistoryUiState.Loading, HistoryUiState.Error -> null
+    }
 
 /** One team filter pill. */
 @Immutable

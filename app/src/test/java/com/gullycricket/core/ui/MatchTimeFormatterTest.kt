@@ -1,42 +1,43 @@
 package com.gullycricket.core.ui
 
+import com.gullycricket.R
 import java.util.Locale
 import java.util.TimeZone
-import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertTrue
+import kotlinx.collections.immutable.persistentListOf
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The finish time follows the phone's language and time zone (Screen 4 reuses this). */
+/** The Summary's finish time follows the phone's region, time zone and clock. */
 class MatchTimeFormatterTest {
 
     /** 26 November 2026, 16:45 UTC. */
     private val time = 1_795_711_500_000L
 
-    private fun formatter(zone: String) =
-        LocalMatchTimeFormatter({ Locale.US }, { TimeZone.getTimeZone(zone) })
+    private fun formatter(zone: String = "UTC", is24Hour: Boolean = false) =
+        LocalMatchTimeFormatter({ Locale.US }, { TimeZone.getTimeZone(zone) }, { is24Hour })
 
     @Test
     fun `the time shows the date and the time of day`() {
-        val text = formatter("UTC").format(time)
-
-        assertTrue(text, text.contains("Nov 26, 2026"))
-        assertTrue(text, text.contains("4:45"))
-        assertTrue(text, text.contains("PM"))
+        assertEquals(
+            UiText.StringResource(
+                R.string.match_date_time,
+                persistentListOf("Nov 26, 2026", "4:45 PM")
+            ),
+            formatter().format(time)
+        )
     }
 
     @Test
     fun `the time is shown in the phone's time zone`() {
-        val utc = formatter("UTC").format(time)
-        val karachi = formatter("Asia/Karachi").format(time)
+        val karachi = formatter("Asia/Karachi").format(time) as UiText.StringResource
 
-        assertNotEquals(utc, karachi)
-        assertTrue(karachi, karachi.contains("9:45"))
+        assertEquals(persistentListOf("Nov 26, 2026", "9:45 PM"), karachi.args)
     }
 
     @Test
-    fun `the default formatter uses the phone's own settings`() {
-        val text = LocalMatchTimeFormatter().format(time)
+    fun `a phone on the 24-hour clock gets a 24-hour time`() {
+        val text = formatter(is24Hour = true).format(time) as UiText.StringResource
 
-        assertTrue(text, text.contains("2026"))
+        assertEquals(persistentListOf("Nov 26, 2026", "16:45"), text.args)
     }
 }

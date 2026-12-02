@@ -71,6 +71,18 @@ internal val AppTypography = Typography(
     labelSmall = style(JetBrainsMono, FontWeight.Bold, 10f, 12f, 0.5f)
 )
 
+/**
+ * The smallest a bottom-bar tab label shrinks to when the phone's large text would not fit it on
+ * one line. Even then it is bigger than at normal text size.
+ */
+val TabLabelMinFontSize = 6.sp
+
+/** The smallest a scoring key's label ("+1 WD") shrinks to before it would wrap or be cut. */
+val KeyLabelMinFontSize = 7.sp
+
+/** The smallest a screen's title shrinks to before it would be cut short. */
+val ScreenTitleMinFontSize = 14.sp
+
 /** Styles Material's type scale has no slot for: the design's big numbers, badges and CTA. */
 @Immutable
 data class ExtendedTypography(

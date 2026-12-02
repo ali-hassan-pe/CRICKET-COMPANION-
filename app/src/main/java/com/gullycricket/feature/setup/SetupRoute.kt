@@ -6,8 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.ui.platform.LocalResources
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gullycricket.core.ui.ObserveEffects
 import com.gullycricket.core.ui.asString
@@ -25,7 +25,7 @@ fun SetupRoute(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     ObserveEffects(viewModel.effects) { effect ->
         when (effect) {
@@ -36,7 +36,7 @@ fun SetupRoute(
             SetupEffect.NavigateToHistory -> onNavigateToHistory()
 
             is SetupEffect.ShowSnackbar -> scope.launch {
-                snackbarHostState.showSnackbar(effect.message.asString(context))
+                snackbarHostState.showSnackbar(effect.message.asString(resources))
             }
         }
     }

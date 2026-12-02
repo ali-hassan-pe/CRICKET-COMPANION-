@@ -1,8 +1,10 @@
 package com.gullycricket.data.local.history
 
 import com.gullycricket.domain.match.TeamSide
+import com.gullycricket.domain.result.MatchResult
 import com.gullycricket.domain.scoring.BatterEnd
 import com.gullycricket.domain.scoring.Dismissal
+import com.gullycricket.domain.scoring.InningsEnd
 import com.gullycricket.domain.scoring.MatchEvent
 import com.gullycricket.domain.scoring.MatchEvent.Runs
 import com.gullycricket.testing.completed
@@ -115,6 +117,36 @@ class CompletedMatchMapperTest {
             entity.copy(firstInnings = entity.firstInnings.copy(endReason = "rain"))
         ).forEach { unreadable ->
             assertThrows(IllegalArgumentException::class.java) { unreadable.toDomain() }
+        }
+    }
+
+    /**
+     * The codes the first version wrote into the table. Never edit them: rows saved then must
+     * always read the same.
+     */
+    @Test
+    fun `codes saved by the first version still read the same`() {
+        assertEquals(TeamSide.TEAM_ONE, teamSide("team_one"))
+        assertEquals(TeamSide.TEAM_TWO, teamSide("team_two"))
+        assertEquals(
+            MatchResult.WonByRuns(TeamSide.TEAM_ONE, 6),
+            matchResult("won_by_runs", "team_one", 6)
+        )
+        assertEquals(
+            MatchResult.WonByWickets(TeamSide.TEAM_TWO, 3),
+            matchResult("won_by_wickets", "team_two", 3)
+        )
+        assertEquals(MatchResult.Tied, matchResult("tied", null, 0))
+
+        val row = wonByWickets.toEntity()
+        mapOf(
+            "overs_complete" to InningsEnd.OVERS_COMPLETE,
+            "all_out" to InningsEnd.ALL_OUT,
+            "target_reached" to InningsEnd.TARGET_REACHED,
+            "ended_by_umpire" to InningsEnd.ENDED_BY_UMPIRE
+        ).forEach { (code, end) ->
+            val saved = row.copy(firstInnings = row.firstInnings.copy(endReason = code))
+            assertEquals(end, saved.toDomain().firstInnings.end)
         }
     }
 }

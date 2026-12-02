@@ -3,7 +3,7 @@ package com.gullycricket.feature.history
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -189,6 +189,21 @@ class HistoryIntegrationTest {
 
         composeTestRule.onNodeWithText(context.getString(R.string.history_undo)).performClick()
 
+        node(HistoryTestTags.card("match-3")).assertIsDisplayed()
+        assertEquals(setOf(oldest, newest), history.storedMatches.toSet())
+    }
+
+    @Test
+    fun turningThePhone_whileUndoShows_keepsUndo() {
+        save(oldest, newest)
+        openHistoryFromSetup()
+        node(HistoryTestTags.card("match-3")).performTouchInput { swipeLeft() }
+        composeTestRule.onNodeWithText(context.getString(R.string.history_deleted))
+            .assertIsDisplayed()
+
+        composeTestRule.activityRule.scenario.recreate()
+
+        composeTestRule.onNodeWithText(context.getString(R.string.history_undo)).performClick()
         node(HistoryTestTags.card("match-3")).assertIsDisplayed()
         assertEquals(setOf(oldest, newest), history.storedMatches.toSet())
     }

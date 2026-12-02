@@ -2,6 +2,7 @@ package com.gullycricket.core.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -74,8 +75,12 @@ fun CricketCompanionNavHost(navController: NavHostController, modifier: Modifier
     }
 }
 
-/** Back to the setup screen, which is always at the bottom of the back stack. */
+/**
+ * Back to the setup screen, which is always at the bottom of the back stack. Calling it again
+ * (a double tap, or a second queued effect) changes nothing: it never stacks a second Setup.
+ */
 private fun NavHostController.backToSetup() {
+    if (currentDestination?.hasRoute<SetupRoute>() == true) return
     if (!popBackStack<SetupRoute>(inclusive = false)) {
         navigate(SetupRoute)
     }
@@ -83,11 +88,14 @@ private fun NavHostController.backToSetup() {
 
 /**
  * History is a top-level tab: it always sits straight above Setup, whatever was open before, so
- * back from it is Setup and a Summary opened from it never stacks up.
+ * back from it is Setup and a Summary opened from it never stacks up. If History is already open
+ * under this screen (a Summary opened from it), it is brought back as it was, with its search,
+ * team filter and scroll position.
  */
 private fun NavHostController.navigateToHistory() {
+    if (currentDestination?.hasRoute<HistoryRoute>() == true) return
+    if (popBackStack<HistoryRoute>(inclusive = false)) return
     navigate(HistoryRoute) {
         popUpTo<SetupRoute>()
-        launchSingleTop = true
     }
 }

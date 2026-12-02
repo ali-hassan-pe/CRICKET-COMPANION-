@@ -139,7 +139,7 @@ class HistoryViewModelTest {
 
         val viewModel = watch()
 
-        assertEquals(HistoryUiState.Empty, viewModel.uiState.value)
+        assertEquals(HistoryUiState.Empty(), viewModel.uiState.value)
     }
 
     @Test
@@ -190,7 +190,7 @@ class HistoryViewModelTest {
 
         tap(viewModel, HistoryAction.ClearConfirmed)
 
-        assertEquals(HistoryUiState.Empty, viewModel.uiState.value)
+        assertEquals(HistoryUiState.Empty(), viewModel.uiState.value)
         assertTrue(history.storedMatches.isEmpty())
     }
 
@@ -284,7 +284,8 @@ class HistoryViewModelTest {
 
         assertEquals(listOf("match-3", "match-1"), viewModel.shownIds)
         assertEquals(listOf(newest, oldest).toSet(), history.storedMatches.toSet())
-        assertEquals(listOf(HistoryEffect.ShowUndoSnackbar("match-2")), effects)
+        assertEquals("match-2", viewModel.uiState.value.pendingUndo)
+        assertTrue(effects.isEmpty())
     }
 
     @Test
@@ -296,14 +297,14 @@ class HistoryViewModelTest {
 
         assertEquals(listOf("match-3", "match-1"), viewModel.shownIds)
         assertEquals("Not deleted yet", 3, history.storedMatches.size)
-        assertTrue("No Undo before it is deleted", effects.isEmpty())
+        assertNull("No Undo before it is deleted", viewModel.uiState.value.pendingUndo)
 
         slowStorage.finish()
         advanceUntilIdle()
 
         assertEquals(listOf("match-3", "match-1"), viewModel.shownIds)
         assertEquals(2, history.storedMatches.size)
-        assertEquals(listOf(HistoryEffect.ShowUndoSnackbar("match-2")), effects)
+        assertEquals("match-2", viewModel.uiState.value.pendingUndo)
     }
 
     @Test
@@ -315,7 +316,39 @@ class HistoryViewModelTest {
 
         assertEquals(listOf("match-3", "match-2", "match-1"), viewModel.shownIds)
         assertTrue(middle in history.storedMatches)
+        assertNull("Undo is no longer offered", viewModel.uiState.value.pendingUndo)
     }
+
+    @Test
+    fun `when the Undo message closes on its own, the deletion is final`() = runTest {
+        val viewModel = watch()
+        tap(viewModel, HistoryAction.DeleteMatchClicked("match-2"))
+
+        tap(viewModel, HistoryAction.UndoExpired("match-2"))
+        tap(viewModel, HistoryAction.UndoDeleteClicked("match-2"))
+
+        assertNull(viewModel.uiState.value.pendingUndo)
+        assertEquals(listOf("match-3", "match-1"), viewModel.shownIds)
+        assertTrue(history.savedMatches.isEmpty())
+    }
+
+    @Test
+    fun `a newer deletion takes over the Undo, and the older message closing changes nothing`() =
+        runTest {
+            val viewModel = watch()
+            tap(
+                viewModel,
+                HistoryAction.DeleteMatchClicked(middle.key),
+                HistoryAction.DeleteMatchClicked(oldest.key)
+            )
+            assertEquals(oldest.key, viewModel.uiState.value.pendingUndo)
+
+            tap(viewModel, HistoryAction.UndoExpired(middle.key))
+            assertEquals(oldest.key, viewModel.uiState.value.pendingUndo)
+
+            tap(viewModel, HistoryAction.UndoDeleteClicked(oldest.key))
+            assertEquals(listOf("match-3", "match-1"), viewModel.shownIds)
+        }
 
     @Test
     fun `only the last deleted match can be brought back`() = runTest {
@@ -344,7 +377,9 @@ class HistoryViewModelTest {
         viewModel.onAction(HistoryAction.DeleteMatchClicked("match-2"))
         advanceUntilIdle()
 
-        assertEquals(listOf(HistoryEffect.ShowUndoSnackbar("match-2")), effects)
+        assertEquals(listOf(newest, oldest).toSet(), history.storedMatches.toSet())
+        assertEquals("match-2", viewModel.uiState.value.pendingUndo)
+        assertTrue(effects.isEmpty())
     }
 
     @Test
@@ -388,7 +423,7 @@ class HistoryViewModelTest {
         val viewModel = watch()
 
         tap(viewModel, HistoryAction.DeleteMatchClicked("match-1"))
-        assertEquals(HistoryUiState.Empty, viewModel.uiState.value)
+        assertEquals(HistoryUiState.Empty(undo = "match-1"), viewModel.uiState.value)
 
         tap(viewModel, HistoryAction.UndoDeleteClicked("match-1"))
         assertEquals(listOf("match-1"), viewModel.shownIds)

@@ -13,10 +13,16 @@ import com.gullycricket.testing.matchSettings
 import com.gullycricket.testing.script
 import java.io.File
 import java.io.IOException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -35,6 +41,45 @@ class DataStoreActiveMatchRepositoryTest {
             produceFile = { File(temporaryFolder.root, "active_match.json") }
         )
     )
+
+    private val file: File
+        get() = File(temporaryFolder.root, "active_match.json")
+
+    @OptIn(ExperimentalCoroutinesApi::class) // advanceUntilIdle
+    @Test
+    fun `the unfinished match survives the app being closed and opened again`() = runTest {
+        val saved = match(
+            id = "match-8",
+            settings = matchSettings(oversPerInnings = 3, playersPerSide = 5),
+            events = matchSettings(oversPerInnings = 3, playersPerSide = 5).script()
+                .bowl(MatchEvent.Runs(4), MatchEvent.Wide, MatchEvent.Wicket(Dismissal.CAUGHT))
+                .events
+        )
+        // The first run of the app: its store lives as long as the app does.
+        val firstRun = CoroutineScope(StandardTestDispatcher(testScheduler) + Job())
+        DataStoreActiveMatchRepository(activeMatchDataStore(file, firstRun)).saveActiveMatch(saved)
+        firstRun.cancel()
+        advanceUntilIdle()
+
+        // The app is opened again: a new store reads the same file from disk.
+        val reopened = DataStoreActiveMatchRepository(activeMatchDataStore(file, backgroundScope))
+
+        assertEquals(DataResult.Success(saved), reopened.observeActiveMatch().first())
+    }
+
+    @Test
+    fun `a file this version can't read starts again with no match, and is kept aside`() = runTest {
+        // Written by a newer version that knows a kind of ball this one doesn't.
+        val newer = """{"match":{"id":"m-1","teamOneName":"A","teamTwoName":"B",""" +
+            """"oversPerInnings":1,"playersPerSide":2,"battingFirst":"team_one",""" +
+            """"events":[{"type":"leg_byes","runs":1}]}}"""
+        file.writeText(newer)
+        val repository =
+            DataStoreActiveMatchRepository(activeMatchDataStore(file, backgroundScope))
+
+        assertEquals(DataResult.Success(null), repository.observeActiveMatch().first())
+        assertEquals(newer, File(temporaryFolder.root, UNREADABLE_COPY).readText())
+    }
 
     @Test
     fun `no unfinished match is read as null`() = runTest {

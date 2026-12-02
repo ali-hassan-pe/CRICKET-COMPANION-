@@ -90,8 +90,19 @@ class MatchHistoryUseCasesTest {
     }
 
     @Test
-    fun `a match that can't be read is not deleted`() = runTest {
+    fun `a match that can't be read can still be deleted, with nothing to undo`() = runTest {
         history.readError = AppError.Storage
+
+        val result = DeleteMatchUseCase(history, history)(middle.id)
+
+        assertEquals(DataResult.Success(null), result)
+        assertEquals(listOf(newest, oldest).toSet(), history.storedMatches.toSet())
+    }
+
+    @Test
+    fun `a match that can't be read and can't be deleted reports the error`() = runTest {
+        history.readError = AppError.Storage
+        history.deleteError = AppError.Storage
 
         val result = DeleteMatchUseCase(history, history)(middle.id)
 

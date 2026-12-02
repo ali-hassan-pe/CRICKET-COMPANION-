@@ -55,7 +55,7 @@ class SummaryUiStateMapperTest {
     ): SummaryUiState.Ready {
         val session = SummarySession.Loaded(
             summary = builder.build(completed()),
-            finishedAt = FINISHED_AT,
+            finishedAt = UiText.Dynamic(FINISHED_AT),
             dialog = dialog,
             isUndoing = isUndoing
         )

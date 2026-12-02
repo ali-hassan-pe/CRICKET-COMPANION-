@@ -6,7 +6,7 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
@@ -19,6 +19,7 @@ import com.gullycricket.core.designsystem.components.AppBottomBarTestTags
 import com.gullycricket.core.designsystem.theme.CricketCompanionTheme
 import com.gullycricket.core.designsystem.theme.Dimensions
 import com.gullycricket.core.navigation.AppTab
+import com.gullycricket.core.ui.UiText
 import com.gullycricket.domain.scoring.Dismissal
 import com.gullycricket.domain.scoring.MatchEvent
 import com.gullycricket.domain.scoring.MatchEvent.Runs
@@ -77,7 +78,7 @@ class SummaryResponsiveTest(private val screen: ScreenConfig) {
         val state = buildSummaryUiState(
             SummarySession.Loaded(
                 builder.build(match.completed()),
-                finishedAt = "Nov 26, 2026, 4:45 PM"
+                finishedAt = UiText.Dynamic("Nov 26, 2026, 4:45 PM")
             ),
             undoAllowed = true
         )

@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.window.DialogProperties
 import com.gullycricket.R
 import com.gullycricket.core.designsystem.components.NeonConfirmDialog
 import com.gullycricket.core.designsystem.theme.CricketCompanionTheme
@@ -69,6 +70,8 @@ private fun TossResultDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.testTag(SetupTestTags.TOSS_DIALOG),
+        // A stray tap beside the dialog must not throw the toss away; Back still closes it.
+        properties = DialogProperties(dismissOnClickOutside = false),
         icon = {
             Icon(
                 painter = painterResource(R.drawable.ic_coin),

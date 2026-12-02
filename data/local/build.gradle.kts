@@ -1,15 +1,16 @@
+// Android Gradle Plugin 9 compiles Kotlin itself, so there is no Kotlin Android plugin here.
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt.kotlin.android)
+    alias(libs.plugins.room)
     alias(libs.plugins.ktlint)
 }
 
 android {
     namespace = "com.gullycricket.data.local"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 24
@@ -22,24 +23,24 @@ android {
     }
 
     lint {
-        targetSdk = 35
+        targetSdk = 37
         warningsAsErrors = true
         abortOnError = true
         lintConfig = rootProject.file("lint.xml")
     }
 
     testOptions {
-        targetSdk = 35
+        targetSdk = 37
         // Lets JVM tests create Android types such as SQLiteException.
         unitTests.isReturnDefaultValues = true
     }
 }
 
-// Room writes each database version's schema here, so future versions can test their
-// migrations against it. The JSON files are committed.
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
-    arg("room.generateKotlin", "true")
+// Room writes each database version's schema here (the JSON files are committed), so a future
+// version can test its migration from every older one.
+room {
+    schemaDirectory("$projectDir/schemas")
+    generateKotlin = true
 }
 
 kotlin {
@@ -65,6 +66,7 @@ dependencies {
     androidTestImplementation(project(":testing"))
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.turbine)
 }

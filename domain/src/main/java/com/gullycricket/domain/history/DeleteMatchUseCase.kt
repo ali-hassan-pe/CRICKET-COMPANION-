@@ -6,8 +6,8 @@ import javax.inject.Inject
 
 /**
  * HIS-07: deletes one finished match and hands it back whole, events included, so Undo can put it
- * back exactly as it was. Succeeds with null when the match was already gone. If it can't be
- * read, nothing is deleted.
+ * back exactly as it was. Succeeds with null when there is nothing to put back: the match was
+ * already gone, or it couldn't be read (a damaged row can still be deleted, just not undone).
  */
 class DeleteMatchUseCase @Inject constructor(
     private val reader: CompletedMatchReader,
@@ -16,7 +16,7 @@ class DeleteMatchUseCase @Inject constructor(
     suspend operator fun invoke(id: MatchId): DataResult<CompletedMatch?> {
         val match = when (val found = reader.findCompletedMatch(id)) {
             is DataResult.Success -> found.data ?: return DataResult.Success(null)
-            is DataResult.Error -> return found
+            is DataResult.Error -> null
         }
         return when (val deleted = remover.deleteCompletedMatch(id)) {
             is DataResult.Success -> DataResult.Success(match)
